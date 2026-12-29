@@ -217,3 +217,28 @@ def test_activation_image_copies_every_module_it_imports():
         todo += re.findall(r"^from services import ([a-z_]+)", text, flags=re.M)
     for mod in seen:
         assert f"src/services/{mod}.py" in dockerfile, mod
+
+
+def test_every_format_agrees_with_the_saved_results():
+    """Section 11: no report, roll-up, model card, README or site page contradicts a saved result."""
+    out = subprocess.run(
+        [sys.executable, "scripts/check_report_consistency.py", "--check"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert out.returncode == 0, out.stdout + out.stderr
+
+
+def test_suite_manifest_records_only_project_relative_paths():
+    manifest = (
+        ROOT / "notebooks/00_suite_executive_rollup/artifacts/suite_executive_rollup_manifest.json"
+    ).read_text(encoding="utf-8")
+    assert "/home/" not in manifest and ":\\\\" not in manifest
+    sys.path.insert(0, str(ROOT / "src"))
+    from reporting.suite_rollup_helpers import portable_paths
+
+    root = Path("/x/repo")
+    assert portable_paths({"/x/repo/a/b.json": {"path": "/x/repo/a/b.json"}}, root) == {
+        "a/b.json": {"path": "a/b.json"}
+    }

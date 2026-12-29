@@ -1826,4 +1826,22 @@ def suite_rollup_manifest(
     }
     if pdf_result is not None:
         result["report_pdf"] = pdf_result
-    return result
+    return portable_paths(result)
+
+
+def portable_paths(obj: Any, root: Optional[Path] = None) -> Any:
+    """v1.2.0: every path the manifest records is written relative to the project root (POSIX separators), so a
+    committed manifest never carries a machine-specific absolute path or username. Applied to keys and values.
+    """
+    root_str = str(root or os.environ.get("C360_PROJECT_ROOT") or "")
+
+    def fix(v: Any) -> Any:
+        if isinstance(v, str) and root_str and v.startswith(root_str):
+            return v[len(root_str) :].lstrip("/\\").replace("\\", "/")
+        return v
+
+    if isinstance(obj, dict):
+        return {fix(k): portable_paths(v, root) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [portable_paths(v, root) for v in obj]
+    return fix(obj)

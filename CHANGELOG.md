@@ -3,6 +3,18 @@
 Repo-level build history. Per-BP changelogs (model/gate-level detail) live in `reports/<bp>/CHANGELOG.md`.
 Every entry below corresponds to a real milestone logged in `docs/evidence_ledger/EVIDENCE_LEDGER.md`.
 
+## 1.2.1 - 2026-12-29 (cross-format consistency)
+- `scripts/check_report_consistency.py`: every BP's headline KPIs are read from the saved results and checked in
+  every format (HTML dashboard, Word, Excel, PowerPoint, model card, README, site) and the suite roll-up's per-BP
+  statements (tier, champion, decision records, BP8 Gold tables) against each BP's own results; table in
+  `reports/consistency_report.md`; CI step + test fail on any CONFLICT or a missing headline KPI.
+- Fixed at the root: the committed suite roll-up (generated 2026-09-25) said "None Gold tables written" for BP8 while
+  BP8's own Gate 2 manifest lists 7 - the helper had since been fixed, the report never regenerated. The suite
+  roll-up notebook reads only saved results, so it was re-run in the cloud with the repository's own code: Word,
+  PowerPoint, Excel, HTML and - new, via LibreOffice - PDF now all say 7. Its manifest now records project-relative
+  paths only (`portable_paths`), instead of the machine path it would otherwise write.
+- README/site report table gains the suite PDF.
+
 ## 1.2.0 - 2026-12-29 (platform standard pass)
 **Fixed**
 - `Docker Build & Run Verification` had failed on `main` since 2 Nov 2026, for two stacked reasons:

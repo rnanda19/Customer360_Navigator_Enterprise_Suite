@@ -46,6 +46,7 @@ BP = {
 FORMATS = (
     ("dashboard.html", "Dashboard"),
     ("report.docx", "Report"),
+    ("report.pdf", "PDF"),
     ("workbook.xlsx", "Workbook"),
     ("deck.pptx", "Deck"),
 )
@@ -217,8 +218,8 @@ def readme_block() -> str:
         "",
         f"**Live reports** - dashboards open in the browser, Office files download ([all reports]({PAGES}/reports/)):",
         "",
-        "| Business problem | Dashboard | Report | Workbook | Deck |",
-        "|---|---|---|---|---|",
+        "| Business problem | Dashboard | Report | PDF | Workbook | Deck |",
+        "|---|---|---|---|---|---|",
     ]
     by_group: dict[str, dict[str, str]] = {}
     for group, _title, fmt, rel in report_files():
@@ -227,7 +228,7 @@ def readme_block() -> str:
         cells = []
         for _s, label in FORMATS:
             link = fmts.get(label)
-            act = "▶ open" if label == "Dashboard" else "download"
+            act = "▶ open" if label in ("Dashboard", "PDF") else "download"
             cells.append(f"[{act}]({PAGES}/{link})" if link else "-")
         if any(c != "-" for c in cells):
             lines.append(f"| {group} | " + " | ".join(cells) + " |")
@@ -313,7 +314,7 @@ def index_page() -> str:
         c = PRIMARY if i % 2 == 0 else SECONDARY
         btns = "".join(
             f'<a class="btn{" primary" if fmt == "Dashboard" else ""}" style="--c:{c}" href="{e(rel)}" '
-            f'{"target=_blank rel=noopener" if rel.endswith(".html") else "download"}>{e(fmt)}</a>'
+            f'{"target=_blank rel=noopener" if rel.endswith((".html", ".pdf")) else "download"}>{e(fmt)}</a>'
             for title, fmt, rel in items
         )
         cards += f'<article class="card" style="--c:{c}"><div class="bp">Executive rollup</div><h3>{e(g)}</h3><div class="btns">{btns}</div></article>'
@@ -437,8 +438,8 @@ def pages() -> dict[str, str]:
     out["architecture.html"] = _site_page("System architecture", viewer)
     rows = "".join(
         f'<tr><td>{e(g)}</td><td><b>{e(t)}</b><br><span style="color:#a9b2c8;font-size:13px">{e(fmt)}</span></td>'
-        f'<td><a class="btn" href="../{e(rel)}" {"target=_blank rel=noopener" if rel.endswith((".html", ".md")) else "download"}>'
-        f'{"Open" if rel.endswith((".html", ".md")) else "Download"}</a></td></tr>'
+        f'<td><a class="btn" href="../{e(rel)}" {"target=_blank rel=noopener" if rel.endswith((".html", ".md", ".pdf")) else "download"}>'
+        f'{"Open" if rel.endswith((".html", ".md", ".pdf")) else "Download"}</a></td></tr>'
         for g, t, fmt, rel in report_files()
     )
     out["reports/index.html"] = _site_page(
@@ -451,7 +452,8 @@ def pages() -> dict[str, str]:
     found = {
         _rel(p)
         for p in list((ROOT / "reports").rglob("*")) + list((ROOT / "docs").rglob("*"))
-        if p.is_file() and p.suffix in (".html", ".docx", ".xlsx", ".pptx", ".md", ".svg", ".png", ".json")
+        if p.is_file()
+        and p.suffix in (".html", ".pdf", ".docx", ".xlsx", ".pptx", ".md", ".svg", ".png", ".json")
     }
     files = sorted(found | {"index.html", "architecture.html", "reports/index.html"})
     out["404.html"] = _site_page(
