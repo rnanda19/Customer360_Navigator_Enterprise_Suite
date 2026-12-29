@@ -388,9 +388,7 @@ python agents/mcp_server.py</pre></div></div></div></section>
 Data: the public CFPB Consumer Complaint Database and the public Banking77 dataset - not any institution's live data.
 Independent portfolio project, not affiliated with any financial institution. Outputs are decision support for human reviewers.</div></footer>
 </body></html>
-""".replace(
-    "CSS_PLACEHOLDER", CSS.replace("{", "{{").replace("}", "}}")
-)
+""".replace("CSS_PLACEHOLDER", CSS.replace("{", "{{").replace("}", "}}"))
 
 
 def _site_page(title: str, body: str) -> str:

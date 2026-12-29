@@ -80,8 +80,7 @@ def _get_conn() -> sqlite3.Connection:
     global _CONN
     if _CONN is None:
         _CONN = sqlite3.connect(":memory:", check_same_thread=False)
-        _CONN.execute(
-            """
+        _CONN.execute("""
             CREATE TABLE activation_log (
                 event_id TEXT PRIMARY KEY,
                 event_type TEXT NOT NULL,
@@ -90,8 +89,7 @@ def _get_conn() -> sqlite3.Connection:
                 payload_json TEXT NOT NULL,
                 created_at_utc TEXT NOT NULL
             )
-            """
-        )
+            """)
     return _CONN
 
 
