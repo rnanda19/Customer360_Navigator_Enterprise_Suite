@@ -275,14 +275,18 @@ def model_inventory() -> dict:
                 or m.get("champion_rule_scheme")
                 or ("logistic regression (one per outcome)" if bp == "bp5" else None)
             )
-        meta = sorted((ROOT / "models" / folder).glob("*_metadata.json"))
-        if meta:
-            md = _j(meta[0])
-            e["committed_model_file"] = (
-                "synthetic CI fixture only - the trained bundle is gitignored (ADR 0007)"
-                if md.get("synthetic_fixture")
-                else meta[0].relative_to(ROOT).as_posix()
+        # Only what the repository tracks: the trained files are gitignored, and the metadata files a checkout may
+        # hold are CI fixtures written by scripts/make_ci_fixtures.py, so local files are never read here.
+        e["committed_model_file"] = (
+            "none - trained bundle gitignored; CI writes labelled synthetic fixtures (scripts/make_ci_fixtures.py, "
+            "ADR 0007)"
+            if bp in ("bp1", "bp2", "bp3", "bp4")
+            else (
+                "none - the service reads the committed saved results"
+                if bp in ("bp5", "bp6", "bp7")
+                else "none"
             )
+        )
         e["tier"] = __import__("reporting.c360_feeds", fromlist=["tier"]).tier(ROOT, bp)
         met, total = totals(scorecard(ROOT, bp))
         e["documented_thresholds"] = f"{met} of {total}"

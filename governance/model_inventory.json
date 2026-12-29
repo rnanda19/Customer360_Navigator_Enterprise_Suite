@@ -10,7 +10,7 @@
       "n_train_rows": 10003,
       "n_test_rows": 3080,
       "generated_at_utc": "2026-09-22T05:39:07.988130+00:00",
-      "committed_model_file": "synthetic CI fixture only - the trained bundle is gitignored (ADR 0007)",
+      "committed_model_file": "none - trained bundle gitignored; CI writes labelled synthetic fixtures (scripts/make_ci_fixtures.py, ADR 0007)",
       "tier": "RECOMMENDED FOR PRODUCTION",
       "documented_thresholds": "7 of 7"
     },
@@ -23,7 +23,7 @@
       "n_train_rows": 653373,
       "n_test_rows": 163344,
       "generated_at_utc": "2026-09-22T14:58:50.729269+00:00",
-      "committed_model_file": "synthetic CI fixture only - the trained bundle is gitignored (ADR 0007)",
+      "committed_model_file": "none - trained bundle gitignored; CI writes labelled synthetic fixtures (scripts/make_ci_fixtures.py, ADR 0007)",
       "tier": "RECOMMENDED FOR PRODUCTION",
       "documented_thresholds": "7 of 7"
     },
@@ -36,7 +36,7 @@
       "n_train_rows": 652362,
       "n_test_rows": 163091,
       "generated_at_utc": "2026-09-23T07:43:50.243503+00:00",
-      "committed_model_file": "synthetic CI fixture only - the trained bundle is gitignored (ADR 0007)",
+      "committed_model_file": "none - trained bundle gitignored; CI writes labelled synthetic fixtures (scripts/make_ci_fixtures.py, ADR 0007)",
       "tier": "CONDITIONAL - GOVERNANCE REVIEW REQUIRED",
       "documented_thresholds": "7 of 8"
     },
@@ -44,7 +44,7 @@
       "unit": "BP4",
       "title": "Customer Journey Analytics",
       "model_name": "polars_lazy_streaming",
-      "committed_model_file": "synthetic CI fixture only - the trained bundle is gitignored (ADR 0007)",
+      "committed_model_file": "none - trained bundle gitignored; CI writes labelled synthetic fixtures (scripts/make_ci_fixtures.py, ADR 0007)",
       "tier": "RECOMMENDED FOR PRODUCTION",
       "documented_thresholds": "5 of 5"
     },
@@ -52,6 +52,7 @@
       "unit": "BP5",
       "title": "Root-Cause and Driver Analytics",
       "model_name": "logistic regression (one per outcome)",
+      "committed_model_file": "none - the service reads the committed saved results",
       "tier": "Recommended for Decision-Support Use, With Monitoring",
       "documented_thresholds": "5 of 5"
     },
@@ -61,6 +62,7 @@
       "model_name": "taxonomy_bucket_match",
       "model_family": "retrieval strategy + GenAI drafting (human approval required)",
       "generated_at_utc": "2026-09-24T15:44:05.107516+00:00",
+      "committed_model_file": "none - the service reads the committed saved results",
       "tier": "RECOMMENDED FOR PRODUCTION",
       "documented_thresholds": "7 of 7"
     },
@@ -68,6 +70,7 @@
       "unit": "BP7",
       "title": "Customer Navigator Decision Engine",
       "model_name": "correlation_aware_plus_lr_diagnostic",
+      "committed_model_file": "none - the service reads the committed saved results",
       "tier": "RECOMMENDED FOR PRODUCTION",
       "documented_thresholds": "7 of 7"
     },
@@ -76,6 +79,7 @@
       "title": "Executive / Product Analytics",
       "model_name": null,
       "model_family": "Gold-layer aggregation (no model)",
+      "committed_model_file": "none",
       "tier": "Build complete (Gold layer + Power BI)",
       "documented_thresholds": "3 of 3"
     }
