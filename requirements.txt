@@ -30,6 +30,7 @@ statsmodels>=0.15.0
 python-docx>=1.1
 openpyxl>=3.1
 python-pptx>=1.0
+pypdf>=6.0
 matplotlib>=3.9
 
 # Service layer (optional, BP6/BP7)
