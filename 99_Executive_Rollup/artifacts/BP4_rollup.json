@@ -1,0 +1,36 @@
+{
+  "business_problem": "BP4",
+  "title": "Customer Journey Analytics",
+  "tier": "RECOMMENDED FOR PRODUCTION",
+  "kpis": [
+    {
+      "label": "Total issue clusters scored",
+      "value": "37,160"
+    },
+    {
+      "label": "Speedup vs pandas",
+      "value": "29.5x"
+    },
+    {
+      "label": "HIGH-priority clusters",
+      "value": "2,284"
+    },
+    {
+      "label": "Complaint rows covered",
+      "value": "1,048,575"
+    },
+    {
+      "label": "Documented thresholds met",
+      "value": "5 of 5"
+    }
+  ],
+  "headline_kpi": {
+    "label": "Total issue clusters scored",
+    "value": "37,160"
+  },
+  "champion": "polars_lazy_streaming",
+  "documented_thresholds_met": 5,
+  "documented_thresholds_total": 5,
+  "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp4_customer_journey_analytics/html/BP4_Executive_Report.html",
+  "source": "notebooks/bp4_customer_journey_analytics/artifacts"
+}

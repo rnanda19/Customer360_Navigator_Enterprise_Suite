@@ -1,0 +1,4 @@
+correction_id,release,where,figure,old,new,why,source_of_truth
+C-01,1.2.1,reports/00_suite_executive_rollup (all formats),BP8 Gold tables written,None,7,Helper fixed after the report was rendered; suite roll-up re-run from saved results,notebooks/bp8_executive_product_analytics/artifacts/gate2_gold_table_manifest.json
+C-02,1.2.0,README.md,test count,646 tests (hand-written),generated count of test functions (scripts/build_site.py),Stale hand-written figure,tests/**/test_*.py
+C-03,1.2.0,README.md,notebook count,(previous figure not recorded in CHANGELOG 1.2.0),66 files = 63 gate notebooks + 3 preserved backups,Backups were counted as gate notebooks,notebooks/**/*.ipynb

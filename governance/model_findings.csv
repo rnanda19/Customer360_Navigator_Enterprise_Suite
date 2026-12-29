@@ -1,0 +1,13 @@
+finding_id,unit,severity (assigned in this register),finding,evidence,status
+F-01,BP3,High,Adverse impact ratio (Tags) 0.139 below the four-fifths floor,notebooks/bp3_complaint_escalation_prediction/artifacts/gate6_governance_summary.json,Accepted and disclosed; tier CONDITIONAL - governance review (configs/bp3 governance decision)
+F-02,BP3,Low,2 Gate 3 candidates with near-zero recall,notebooks/bp3_complaint_escalation_prediction/artifacts/gate6_governance_summary.json,Informational - candidates not selected
+F-03,BP1,Low,1 near-random and 2 high-variance Gate 3 candidates,notebooks/bp1_customer_intent_classification/artifacts/gate6_governance_summary.json,Informational - candidates not selected
+F-04,BP2,Low,Champion vs runner-up not statistically different (paired t-test p = 0.2371),notebooks/bp2_customer_friction_classification/artifacts/gate4_statistical_validation.json,Disclosed in the report
+F-05,BP4,Info,2 slow-but-correct aggregation candidates,notebooks/bp4_customer_journey_analytics/artifacts/gate6_governance_summary.json,Re-benchmark on data growth
+F-06,BP5,Medium,Near-zero precision on outcome_2_timely_response_failure at the default threshold,notebooks/bp5_root_cause_driver_analytics/artifacts/gate6_governance_summary.json,Open - read with the base rate
+F-07,BP5,Low,2 driver fields of negligible association strength,notebooks/bp5_root_cause_driver_analytics/artifacts/gate6_governance_summary.json,Informational
+F-08,BP6,Medium,Low citation reuse ratio 0.1429,notebooks/bp6_genai_resolution_assistant/artifacts/gate6_governance_summary.json,Open item
+F-09,BP6,Medium,Generative model differs from the one that produced the saved Gate 5 artifact (gemini-3.6-flash at Gate 6),notebooks/bp6_genai_resolution_assistant/artifacts/gate6_governance_summary.json,Open item - human review gate unchanged
+F-10,BP7,Low,BP4 unscored rate 0.024632,notebooks/bp7_customer_navigator_decision_engine/artifacts/gate6_governance_summary.json,Open item
+F-11,BP7,Medium,Agreement with BP3 alone 0.285865 (low by design),notebooks/bp7_customer_navigator_decision_engine/artifacts/gate6_governance_summary.json,Disclosed open item
+F-12,BP7,Low,BP1 optional context coverage 6.5527%,notebooks/bp7_customer_navigator_decision_engine/artifacts/gate6_governance_summary.json,Open item

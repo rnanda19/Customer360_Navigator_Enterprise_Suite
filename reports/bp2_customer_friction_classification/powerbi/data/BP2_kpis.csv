@@ -1,0 +1,6 @@
+indicator,value,note
+Held-out test F1-macro,0.4559,bootstrap 95% CI 0.4452 to 0.4666
+Overall accuracy on the test split,0.7558,dominated by the two large classes
+OvR macro ROC-AUC,0.8857,4 classes
+Test complaints scored,"163,344",Gate 5 decision layer
+Documented thresholds met,7 of 7,see the criteria table

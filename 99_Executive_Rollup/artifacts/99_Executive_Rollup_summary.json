@@ -1,0 +1,307 @@
+{
+  "documented_thresholds_met": 48,
+  "documented_thresholds_total": 49,
+  "recommended_for_production": 5,
+  "governance_review": [
+    "BP3"
+  ],
+  "total_decision_or_gold_records": "1,048,575",
+  "units": [
+    {
+      "business_problem": "BP1",
+      "title": "Customer Intent Classification",
+      "tier": "RECOMMENDED FOR PRODUCTION",
+      "kpis": [
+        {
+          "label": "Held-out test accuracy",
+          "value": "0.8224"
+        },
+        {
+          "label": "ROC-AUC (OvR macro)",
+          "value": "0.9933"
+        },
+        {
+          "label": "Held-out test F1-macro",
+          "value": "0.8221"
+        },
+        {
+          "label": "5-fold CV F1-macro",
+          "value": "0.8040"
+        },
+        {
+          "label": "Test messages scored",
+          "value": "3,080"
+        },
+        {
+          "label": "Documented thresholds met",
+          "value": "7 of 7"
+        }
+      ],
+      "headline_kpi": {
+        "label": "Held-out test accuracy",
+        "value": "0.8224"
+      },
+      "champion": "logistic_regression",
+      "documented_thresholds_met": 7,
+      "documented_thresholds_total": 7,
+      "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp1_customer_intent_classification/html/BP1_Executive_Report.html",
+      "source": "notebooks/bp1_customer_intent_classification/artifacts"
+    },
+    {
+      "business_problem": "BP2",
+      "title": "Customer Friction Classification",
+      "tier": "RECOMMENDED FOR PRODUCTION",
+      "kpis": [
+        {
+          "label": "Held-out test F1-macro",
+          "value": "0.4559"
+        },
+        {
+          "label": "Overall accuracy on the test split",
+          "value": "0.7558"
+        },
+        {
+          "label": "OvR macro ROC-AUC",
+          "value": "0.8857"
+        },
+        {
+          "label": "Test complaints scored",
+          "value": "163,344"
+        },
+        {
+          "label": "Documented thresholds met",
+          "value": "7 of 7"
+        }
+      ],
+      "headline_kpi": {
+        "label": "Held-out test F1-macro",
+        "value": "0.4559"
+      },
+      "champion": "xgboost",
+      "documented_thresholds_met": 7,
+      "documented_thresholds_total": 7,
+      "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp2_customer_friction_classification/html/BP2_Executive_Report.html",
+      "source": "notebooks/bp2_customer_friction_classification/artifacts"
+    },
+    {
+      "business_problem": "BP3",
+      "title": "Complaint Escalation Prediction",
+      "tier": "CONDITIONAL - GOVERNANCE REVIEW REQUIRED",
+      "kpis": [
+        {
+          "label": "Held-out test PR-AUC",
+          "value": "0.3496"
+        },
+        {
+          "label": "Held-out test recall",
+          "value": "0.9424"
+        },
+        {
+          "label": "Adverse impact ratio (Tags)",
+          "value": "0.139"
+        },
+        {
+          "label": "Brier score",
+          "value": "0.0533"
+        },
+        {
+          "label": "Test complaints scored",
+          "value": "163,091"
+        },
+        {
+          "label": "Documented thresholds met",
+          "value": "7 of 8"
+        }
+      ],
+      "headline_kpi": {
+        "label": "Held-out test PR-AUC",
+        "value": "0.3496"
+      },
+      "champion": "xgboost",
+      "documented_thresholds_met": 7,
+      "documented_thresholds_total": 8,
+      "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp3_complaint_escalation_prediction/html/BP3_Executive_Report.html",
+      "source": "notebooks/bp3_complaint_escalation_prediction/artifacts"
+    },
+    {
+      "business_problem": "BP4",
+      "title": "Customer Journey Analytics",
+      "tier": "RECOMMENDED FOR PRODUCTION",
+      "kpis": [
+        {
+          "label": "Total issue clusters scored",
+          "value": "37,160"
+        },
+        {
+          "label": "Speedup vs pandas",
+          "value": "29.5x"
+        },
+        {
+          "label": "HIGH-priority clusters",
+          "value": "2,284"
+        },
+        {
+          "label": "Complaint rows covered",
+          "value": "1,048,575"
+        },
+        {
+          "label": "Documented thresholds met",
+          "value": "5 of 5"
+        }
+      ],
+      "headline_kpi": {
+        "label": "Total issue clusters scored",
+        "value": "37,160"
+      },
+      "champion": "polars_lazy_streaming",
+      "documented_thresholds_met": 5,
+      "documented_thresholds_total": 5,
+      "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp4_customer_journey_analytics/html/BP4_Executive_Report.html",
+      "source": "notebooks/bp4_customer_journey_analytics/artifacts"
+    },
+    {
+      "business_problem": "BP5",
+      "title": "Root-Cause and Driver Analytics",
+      "tier": "Recommended for Decision-Support Use, With Monitoring",
+      "kpis": [
+        {
+          "label": "Held-out ROC-AUC, outcome 1 (intervention)",
+          "value": "0.9705"
+        },
+        {
+          "label": "Held-out ROC-AUC, outcome 2 (untimely response)",
+          "value": "0.9526"
+        },
+        {
+          "label": "Held-out PR-AUC, outcome 1 / 2",
+          "value": "0.2533 / 0.0703"
+        },
+        {
+          "label": "Strongest driver (Cram\u00e9r's V)",
+          "value": "Sub-issue 0.416"
+        },
+        {
+          "label": "Documented thresholds met",
+          "value": "5 of 5"
+        }
+      ],
+      "headline_kpi": {
+        "label": "Held-out ROC-AUC, outcome 1 (intervention)",
+        "value": "0.9705"
+      },
+      "champion": "logistic regression per outcome (association study)",
+      "documented_thresholds_met": 5,
+      "documented_thresholds_total": 5,
+      "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp5_root_cause_driver_analytics/html/BP5_Executive_Report.html",
+      "source": "notebooks/bp5_root_cause_driver_analytics/artifacts"
+    },
+    {
+      "business_problem": "BP6",
+      "title": "GenAI Resolution Assistant",
+      "tier": "RECOMMENDED FOR PRODUCTION",
+      "kpis": [
+        {
+          "label": "Champion retrieval coverage",
+          "value": "0.333"
+        },
+        {
+          "label": "Rows PII-screened",
+          "value": "13,083"
+        },
+        {
+          "label": "Evidence citations used",
+          "value": "4 of 28"
+        },
+        {
+          "label": "Approval status",
+          "value": "PENDING HUMAN REVIEW"
+        },
+        {
+          "label": "Documented thresholds met",
+          "value": "7 of 7"
+        }
+      ],
+      "headline_kpi": {
+        "label": "Champion retrieval coverage",
+        "value": "0.333"
+      },
+      "champion": "taxonomy_bucket_match",
+      "documented_thresholds_met": 7,
+      "documented_thresholds_total": 7,
+      "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp6_genai_resolution_assistant/html/BP6_Executive_Report.html",
+      "source": "notebooks/bp6_genai_resolution_assistant/artifacts"
+    },
+    {
+      "business_problem": "BP7",
+      "title": "Customer Navigator Decision Engine",
+      "tier": "RECOMMENDED FOR PRODUCTION",
+      "kpis": [
+        {
+          "label": "Adverse impact ratio",
+          "value": "0.908"
+        },
+        {
+          "label": "Full-population decision records",
+          "value": "1,048,575"
+        },
+        {
+          "label": "Intervention flag rate",
+          "value": "76.84%"
+        },
+        {
+          "label": "Agreement with BP3 alone",
+          "value": "28.59%"
+        },
+        {
+          "label": "Documented thresholds met",
+          "value": "7 of 7"
+        }
+      ],
+      "headline_kpi": {
+        "label": "Adverse impact ratio",
+        "value": "0.908"
+      },
+      "champion": "correlation_aware_plus_lr_diagnostic",
+      "documented_thresholds_met": 7,
+      "documented_thresholds_total": 7,
+      "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp7_customer_navigator_decision_engine/html/BP7_Executive_Report.html",
+      "source": "notebooks/bp7_customer_navigator_decision_engine/artifacts"
+    },
+    {
+      "business_problem": "BP8",
+      "title": "Executive / Product Analytics",
+      "tier": "Build complete (Gold layer + Power BI)",
+      "kpis": [
+        {
+          "label": "Gold Parquet tables",
+          "value": "11"
+        },
+        {
+          "label": "KPI categories ready at Gate 2",
+          "value": "5 of 7"
+        },
+        {
+          "label": "Decision-engine KPI tables (Gate 3)",
+          "value": "4"
+        },
+        {
+          "label": "Upstream BPs at Gate 6",
+          "value": "7 of 7"
+        },
+        {
+          "label": "Documented thresholds met",
+          "value": "3 of 3"
+        }
+      ],
+      "headline_kpi": {
+        "label": "Gold Parquet tables",
+        "value": "11"
+      },
+      "champion": "Gold layer + Power BI (no model)",
+      "documented_thresholds_met": 3,
+      "documented_thresholds_total": 3,
+      "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp8_executive_product_analytics/html/BP8_Executive_Report.html",
+      "source": "notebooks/bp8_executive_product_analytics/artifacts"
+    }
+  ]
+}

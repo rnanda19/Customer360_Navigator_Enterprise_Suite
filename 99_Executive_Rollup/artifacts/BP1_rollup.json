@@ -1,0 +1,40 @@
+{
+  "business_problem": "BP1",
+  "title": "Customer Intent Classification",
+  "tier": "RECOMMENDED FOR PRODUCTION",
+  "kpis": [
+    {
+      "label": "Held-out test accuracy",
+      "value": "0.8224"
+    },
+    {
+      "label": "ROC-AUC (OvR macro)",
+      "value": "0.9933"
+    },
+    {
+      "label": "Held-out test F1-macro",
+      "value": "0.8221"
+    },
+    {
+      "label": "5-fold CV F1-macro",
+      "value": "0.8040"
+    },
+    {
+      "label": "Test messages scored",
+      "value": "3,080"
+    },
+    {
+      "label": "Documented thresholds met",
+      "value": "7 of 7"
+    }
+  ],
+  "headline_kpi": {
+    "label": "Held-out test accuracy",
+    "value": "0.8224"
+  },
+  "champion": "logistic_regression",
+  "documented_thresholds_met": 7,
+  "documented_thresholds_total": 7,
+  "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp1_customer_intent_classification/html/BP1_Executive_Report.html",
+  "source": "notebooks/bp1_customer_intent_classification/artifacts"
+}

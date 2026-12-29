@@ -1,7 +1,7 @@
 # pre-commit install  ->  these checks run on every commit (the same tools and versions as CI)
 default_language_version:
   python: python3
-exclude: ^(data|reports|powerbi)/
+exclude: ^(data|reports|powerbi|99_Executive_Rollup|src/runtime)/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -25,7 +25,7 @@ repos:
     hooks:
       - id: black
   - repo: https://github.com/PyCQA/isort
-    rev: 9.0.1
+    rev: 9.0.2
     hooks:
       - id: isort
   - repo: https://github.com/PyCQA/flake8

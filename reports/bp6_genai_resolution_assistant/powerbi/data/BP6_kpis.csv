@@ -1,0 +1,6 @@
+indicator,value,note
+Champion retrieval coverage,0.333,3 of 9 buckets
+Rows PII-screened,"13,083",0 flagged
+Evidence citations used,4 of 28,every claim cites saved evidence
+Approval status,PENDING HUMAN REVIEW,never auto-applied
+Documented thresholds met,7 of 7,see the criteria table

@@ -1,0 +1,83 @@
+{
+  "generated_from": "notebooks/*/artifacts + models/*/*_metadata.json",
+  "models": [
+    {
+      "unit": "BP1",
+      "title": "Customer Intent Classification",
+      "model_name": "logistic_regression",
+      "model_family": "TF-IDF + logistic_regression",
+      "target_variable": "category",
+      "n_train_rows": 10003,
+      "n_test_rows": 3080,
+      "generated_at_utc": "2026-09-22T05:39:07.988130+00:00",
+      "committed_model_file": "synthetic CI fixture only - the trained bundle is gitignored (ADR 0007)",
+      "tier": "RECOMMENDED FOR PRODUCTION",
+      "documented_thresholds": "7 of 7"
+    },
+    {
+      "unit": "BP2",
+      "title": "Customer Friction Classification",
+      "model_name": "xgboost",
+      "model_family": "one-hot/frequency-encoded structured features + xgboost",
+      "target_variable": "friction_severity_class",
+      "n_train_rows": 653373,
+      "n_test_rows": 163344,
+      "generated_at_utc": "2026-09-22T14:58:50.729269+00:00",
+      "committed_model_file": "synthetic CI fixture only - the trained bundle is gitignored (ADR 0007)",
+      "tier": "RECOMMENDED FOR PRODUCTION",
+      "documented_thresholds": "7 of 7"
+    },
+    {
+      "unit": "BP3",
+      "title": "Complaint Escalation Prediction",
+      "model_name": "xgboost",
+      "model_family": "one-hot/frequency-encoded structured features + xgboost",
+      "target_variable": "intervention_required",
+      "n_train_rows": 652362,
+      "n_test_rows": 163091,
+      "generated_at_utc": "2026-09-23T07:43:50.243503+00:00",
+      "committed_model_file": "synthetic CI fixture only - the trained bundle is gitignored (ADR 0007)",
+      "tier": "CONDITIONAL - GOVERNANCE REVIEW REQUIRED",
+      "documented_thresholds": "7 of 8"
+    },
+    {
+      "unit": "BP4",
+      "title": "Customer Journey Analytics",
+      "model_name": "polars_lazy_streaming",
+      "committed_model_file": "synthetic CI fixture only - the trained bundle is gitignored (ADR 0007)",
+      "tier": "RECOMMENDED FOR PRODUCTION",
+      "documented_thresholds": "5 of 5"
+    },
+    {
+      "unit": "BP5",
+      "title": "Root-Cause and Driver Analytics",
+      "model_name": "logistic regression (one per outcome)",
+      "tier": "Recommended for Decision-Support Use, With Monitoring",
+      "documented_thresholds": "5 of 5"
+    },
+    {
+      "unit": "BP6",
+      "title": "GenAI Resolution Assistant",
+      "model_name": "taxonomy_bucket_match",
+      "model_family": "retrieval strategy + GenAI drafting (human approval required)",
+      "generated_at_utc": "2026-09-24T15:44:05.107516+00:00",
+      "tier": "RECOMMENDED FOR PRODUCTION",
+      "documented_thresholds": "7 of 7"
+    },
+    {
+      "unit": "BP7",
+      "title": "Customer Navigator Decision Engine",
+      "model_name": "correlation_aware_plus_lr_diagnostic",
+      "tier": "RECOMMENDED FOR PRODUCTION",
+      "documented_thresholds": "7 of 7"
+    },
+    {
+      "unit": "BP8",
+      "title": "Executive / Product Analytics",
+      "model_name": null,
+      "model_family": "Gold-layer aggregation (no model)",
+      "tier": "Build complete (Gold layer + Power BI)",
+      "documented_thresholds": "3 of 3"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+id,criterion,threshold,observed,result,documented_in
+BP1-G6-TESTS,Gate 6 test suite passes,0 failed tests,"52 passed, 0 failed",PASS,gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()
+BP1-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS,gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()
+BP1-PERF-ACCURACY,Registry minimum: held out test accuracy,>= 0.80,0.8224,PASS,src/mlops/governance.py MODEL_PERFORMANCE_THRESHOLDS (registry promotion minimums)
+BP1-PERF-F1_MACRO,Registry minimum: held out test f1 macro,>= 0.78,0.8221,PASS,src/mlops/governance.py MODEL_PERFORMANCE_THRESHOLDS (registry promotion minimums)
+BP1-G4-REPRO,Gate 4 reproduces Gate 3 CV F1-macro,|diff| <= 1e-4,1.5e-05,PASS,src/deployment/readiness_verdict.py ACCURACY_TOLERANCE = 1e-4
+BP1-G5-REPRO,Gate 5 reproduces Gate 3 test accuracy,|diff| <= 1e-4,3e-06,PASS,src/deployment/readiness_verdict.py ACCURACY_TOLERANCE = 1e-4
+BP1-G5-GROUND,Every reason code grounded in the model,0 grounding failures,0,PASS,gate5_decision_layer_summary.json reason_code_grounding_failures (Gate 5 rule: must be 0)

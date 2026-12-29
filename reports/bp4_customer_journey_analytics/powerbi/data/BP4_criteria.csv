@@ -1,0 +1,6 @@
+id,criterion,threshold,observed,result,documented_in
+BP4-G6-TESTS,Gate 6 test suite passes,0 failed tests,"219 passed, 0 failed",PASS,gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()
+BP4-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS,gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()
+BP4-G3-CORRECT,Every aggregation candidate returns the reference result,all candidates CORRECT,5 of 5 CORRECT,PASS,gate3_benchmark_results.csv status column (Gate 3 correctness gate)
+BP4-G5-COVER,Clusters cover every complaint row of Gate 1,rows covered == Gate 1 rows,"1,048,575",PASS,gate5_decision_layer_summary.json total_rows_covered_matches_gate1
+BP4-G5-GROUND,Every reason code grounded,0 grounding failures,0,PASS,gate5_decision_layer_summary.json reason_code_grounding_failures (Gate 5 rule: must be 0)

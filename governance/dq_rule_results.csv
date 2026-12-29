@@ -1,0 +1,15 @@
+rule_id,dataset,column,rule,expected,observed,result,documented_in
+CFPB-ROWS,cfpb,,row count equals the profiled extract,1048575,1048575,PASS,BP4 Gate 5 total_rows_covered_matches_gate1
+CFPB-ID-UNIQUE,cfpb,,Complaint ID has no duplicate groups,0,0,PASS,BP4 policy.json (Complaint ID 1:1 with rows)
+CFPB-NOTNULL-1,cfpb,Complaint ID,no nulls,0,0,PASS,notebooks/01_data_acquisition_profiling (data_profile_summary.json)
+CFPB-NOTNULL-2,cfpb,Date received,no nulls,0,0,PASS,notebooks/01_data_acquisition_profiling (data_profile_summary.json)
+CFPB-NOTNULL-3,cfpb,Date sent to company,no nulls,0,0,PASS,notebooks/01_data_acquisition_profiling (data_profile_summary.json)
+CFPB-NOTNULL-4,cfpb,Product,no nulls,0,0,PASS,notebooks/01_data_acquisition_profiling (data_profile_summary.json)
+CFPB-NOTNULL-5,cfpb,Issue,no nulls,0,0,PASS,notebooks/01_data_acquisition_profiling (data_profile_summary.json)
+CFPB-NOTNULL-6,cfpb,Company,no nulls,0,0,PASS,notebooks/01_data_acquisition_profiling (data_profile_summary.json)
+CFPB-NOTNULL-7,cfpb,Timely response?,no nulls,0,0,PASS,notebooks/01_data_acquisition_profiling (data_profile_summary.json)
+CFPB-RESP-NULL,cfpb,Company response to consumer,null outcome rows equal the documented exclusion count,2,2,PASS,BP3 policy.json exclusion_reasons (2 rows)
+B77-CATS,banking77,,every expected intent is present,77,77,PASS,notebooks/01_data_acquisition_profiling (data_profile_summary.json)
+B77-NOTNULL,banking77,,no nulls in text or category,0,0,PASS,notebooks/01_data_acquisition_profiling (data_profile_summary.json)
+B77-DUP,banking77,,no duplicate text rows,0,0,PASS,notebooks/01_data_acquisition_profiling (data_profile_summary.json)
+B77-OVERLAP,banking77,,train/test exact-text overlap,0,0,PASS,BP1 policy.json leakage_rules (must be 0)

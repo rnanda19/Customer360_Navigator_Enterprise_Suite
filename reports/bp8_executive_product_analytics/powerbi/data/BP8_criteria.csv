@@ -1,0 +1,4 @@
+id,criterion,threshold,observed,result,documented_in
+BP8-G1-UPSTREAM,Every upstream BP reached Gate 6 before aggregation,7 of 7,7 of 7,PASS,bp8 policy.json aggregation_scope_definition
+BP8-G2-GOLD,Every Gold table in the manifests is committed,all present,11 of 11,PASS,bp8 policy.json power_bi_layer_scope
+BP8-G3-UNTOUCHED,Gate 3 left the Gate 1/2 files unchanged,verified untouched,verified,PASS,gate3_decision_engine_kpi_manifest.json gate1_gate2_files_verified_untouched

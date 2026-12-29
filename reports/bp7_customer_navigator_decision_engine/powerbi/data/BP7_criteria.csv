@@ -1,0 +1,8 @@
+id,criterion,threshold,observed,result,documented_in
+BP7-G6-TESTS,Gate 6 test suite passes,0 failed tests,"410 passed, 0 failed",PASS,gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()
+BP7-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS,gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()
+BP7-FAIR-45,Four-fifths rule on the full scored population,selection-rate ratio >= 0.80,0.908,PASS,src/reporting/bp3_rollup_helpers.py / bp7_rollup_helpers.py FOUR_FIFTHS_RULE_THRESHOLD = 0.8
+BP7-G5-COVER,Every in-scope complaint receives a decision,coverage 100%,100.0%,PASS,bp7 policy.json output_fields (one decision per complaint)
+BP7-G5-REPRO,Gate 5 matches Gate 3/4 on all four cross-checks,4 of 4 match,4 of 4,PASS,bp7 Gate 4 notebook TOLERANCE = 1e-6
+BP7-G4-DECOMP,Score equals the sum of its per-BP contributions,max error within 1e-6,0.0,PASS,bp7 Gate 4 notebook TOLERANCE = 1e-6
+BP7-G6-API,FastAPI self-test passes every check,all checks pass,all passed,PASS,gate6_governance_summary.json fastapi_self_test_all_checks_passed

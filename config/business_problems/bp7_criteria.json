@@ -1,0 +1,77 @@
+{
+  "unit": "BP7",
+  "set": "documented thresholds",
+  "note": "Thresholds already documented in the repository (cited per row); observed values come from the unit's saved results. Not pre-registered criteria.",
+  "criteria": [
+    {
+      "unit": "BP7",
+      "id": "BP7-G6-TESTS",
+      "criterion": "Gate 6 test suite passes",
+      "threshold": "0 failed tests",
+      "observed": "410 passed, 0 failed",
+      "result": "PASS",
+      "source": "notebooks/bp7_customer_navigator_decision_engine/artifacts/gate6_governance_summary.json",
+      "documented_in": "gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()"
+    },
+    {
+      "unit": "BP7",
+      "id": "BP7-G6-SYNTAX",
+      "criterion": "Gate 6 notebook syntax audit passes",
+      "threshold": "every notebook parses",
+      "observed": "all passed",
+      "result": "PASS",
+      "source": "notebooks/bp7_customer_navigator_decision_engine/artifacts/gate6_governance_summary.json",
+      "documented_in": "gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()"
+    },
+    {
+      "unit": "BP7",
+      "id": "BP7-FAIR-45",
+      "criterion": "Four-fifths rule on the full scored population",
+      "threshold": "selection-rate ratio >= 0.80",
+      "observed": "0.908",
+      "result": "PASS",
+      "source": "notebooks/bp7_customer_navigator_decision_engine/artifacts/gate5_decision_layer_summary.json",
+      "documented_in": "src/reporting/bp3_rollup_helpers.py / bp7_rollup_helpers.py FOUR_FIFTHS_RULE_THRESHOLD = 0.8"
+    },
+    {
+      "unit": "BP7",
+      "id": "BP7-G5-COVER",
+      "criterion": "Every in-scope complaint receives a decision",
+      "threshold": "coverage 100%",
+      "observed": "100.0%",
+      "result": "PASS",
+      "source": "notebooks/bp7_customer_navigator_decision_engine/artifacts/gate5_decision_layer_summary.json",
+      "documented_in": "bp7 policy.json output_fields (one decision per complaint)"
+    },
+    {
+      "unit": "BP7",
+      "id": "BP7-G5-REPRO",
+      "criterion": "Gate 5 matches Gate 3/4 on all four cross-checks",
+      "threshold": "4 of 4 match",
+      "observed": "4 of 4",
+      "result": "PASS",
+      "source": "notebooks/bp7_customer_navigator_decision_engine/artifacts/gate5_decision_layer_summary.json",
+      "documented_in": "bp7 Gate 4 notebook TOLERANCE = 1e-6"
+    },
+    {
+      "unit": "BP7",
+      "id": "BP7-G4-DECOMP",
+      "criterion": "Score equals the sum of its per-BP contributions",
+      "threshold": "max error within 1e-6",
+      "observed": "0.0",
+      "result": "PASS",
+      "source": "notebooks/bp7_customer_navigator_decision_engine/artifacts/gate5_decision_layer_summary.json",
+      "documented_in": "bp7 Gate 4 notebook TOLERANCE = 1e-6"
+    },
+    {
+      "unit": "BP7",
+      "id": "BP7-G6-API",
+      "criterion": "FastAPI self-test passes every check",
+      "threshold": "all checks pass",
+      "observed": "all passed",
+      "result": "PASS",
+      "source": "notebooks/bp7_customer_navigator_decision_engine/artifacts/gate6_governance_summary.json",
+      "documented_in": "gate6_governance_summary.json fastapi_self_test_all_checks_passed"
+    }
+  ]
+}

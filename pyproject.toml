@@ -78,6 +78,8 @@ line-length = 110
 # already-correctly-formatted file as "would reformat". Not a real formatting regression; pinning
 # this to the runner's actual Python version is the fix black's own warning names.
 target-version = ["py311"]
+# src/runtime/: the owner's laptop runtime files, copied byte-for-byte from Corporate Credit Risk IQ (see its README).
+extend-exclude = "(^|/)src/runtime/"
 
 # profile = "black" resolves the one real, well-documented isort/black conflict (import-wrapping
 # style) without any manual per-file fixing - the standard pairing, not a project-specific tweak.
@@ -99,6 +101,7 @@ target-version = ["py311"]
 # Python version, or whichever packages happen to already be installed elsewhere in a dev venv.
 [tool.isort]
 profile = "black"
+extend_skip_glob = ["src/runtime/*"]
 line_length = 110
 src_paths = ["src"]
 
@@ -113,6 +116,8 @@ src_paths = ["src"]
 # there, so flagging the bare `import subprocess` itself a second time is pure noise.
 [tool.bandit]
 skips = ["B101", "B404"]
+# laptop-only runtime utilities kept identical to the owner's originals (src/runtime/README.md)
+exclude_dirs = ["src/runtime"]
 
 # Hygiene pass (2026-09-26): mypy wired into CI as a real, non-blocking check (.github/workflows/
 # ci.yml's lint job) - a first real-run gauges the actual error count across this codebase before
@@ -159,6 +164,7 @@ exclude = ["^tests/"]
 # issue or this project's own deliberate convention (the way E203/W503 already were for flake8).
 [tool.ruff]
 line-length = 120
+extend-exclude = ["src/runtime"]
 target-version = "py311"
 
 [tool.ruff.lint]
@@ -166,4 +172,5 @@ select = ["E", "F", "W"]
 
 [tool.ruff.lint.per-file-ignores]
 "scripts/build_site.py" = ["E501"]
+"src/reporting/c360_feeds.py" = ["E501"]
 "docs/architecture/build_architecture.py" = ["E501"]

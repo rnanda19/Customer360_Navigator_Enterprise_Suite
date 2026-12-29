@@ -1,0 +1,6 @@
+indicator,value,note
+Gold Parquet tables,11,powerbi/gold_tables/
+KPI categories ready at Gate 2,5 of 7,decision-engine KPIs added at Gate 3
+Decision-engine KPI tables (Gate 3),4,from BP7 Gate 5
+Upstream BPs at Gate 6,7 of 7,checked before aggregation
+Documented thresholds met,3 of 3,see the criteria table

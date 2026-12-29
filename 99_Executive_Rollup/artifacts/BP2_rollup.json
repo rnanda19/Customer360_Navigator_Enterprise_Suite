@@ -1,0 +1,36 @@
+{
+  "business_problem": "BP2",
+  "title": "Customer Friction Classification",
+  "tier": "RECOMMENDED FOR PRODUCTION",
+  "kpis": [
+    {
+      "label": "Held-out test F1-macro",
+      "value": "0.4559"
+    },
+    {
+      "label": "Overall accuracy on the test split",
+      "value": "0.7558"
+    },
+    {
+      "label": "OvR macro ROC-AUC",
+      "value": "0.8857"
+    },
+    {
+      "label": "Test complaints scored",
+      "value": "163,344"
+    },
+    {
+      "label": "Documented thresholds met",
+      "value": "7 of 7"
+    }
+  ],
+  "headline_kpi": {
+    "label": "Held-out test F1-macro",
+    "value": "0.4559"
+  },
+  "champion": "xgboost",
+  "documented_thresholds_met": 7,
+  "documented_thresholds_total": 7,
+  "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp2_customer_friction_classification/html/BP2_Executive_Report.html",
+  "source": "notebooks/bp2_customer_friction_classification/artifacts"
+}

@@ -1,0 +1,77 @@
+{
+  "unit": "BP6",
+  "set": "documented thresholds",
+  "note": "Thresholds already documented in the repository (cited per row); observed values come from the unit's saved results. Not pre-registered criteria.",
+  "criteria": [
+    {
+      "unit": "BP6",
+      "id": "BP6-G6-TESTS",
+      "criterion": "Gate 6 test suite passes",
+      "threshold": "0 failed tests",
+      "observed": "363 passed, 0 failed",
+      "result": "PASS",
+      "source": "notebooks/bp6_genai_resolution_assistant/artifacts/gate6_governance_summary.json",
+      "documented_in": "gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()"
+    },
+    {
+      "unit": "BP6",
+      "id": "BP6-G6-SYNTAX",
+      "criterion": "Gate 6 notebook syntax audit passes",
+      "threshold": "every notebook parses",
+      "observed": "all passed",
+      "result": "PASS",
+      "source": "notebooks/bp6_genai_resolution_assistant/artifacts/gate6_governance_summary.json",
+      "documented_in": "gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()"
+    },
+    {
+      "unit": "BP6",
+      "id": "BP6-G2-PII",
+      "criterion": "No PII in the evidence text sent to the model",
+      "threshold": "0 rows flagged",
+      "observed": "0 of 13,083",
+      "result": "PASS",
+      "source": "notebooks/bp6_genai_resolution_assistant/artifacts/gate2_pii_screening_report.json",
+      "documented_in": "bp6 policy.json GenAI governance policy (PII screen)"
+    },
+    {
+      "unit": "BP6",
+      "id": "BP6-G4-REPRO",
+      "criterion": "Gate 4 independently reproduces Gate 3 coverage",
+      "threshold": "exact match",
+      "observed": "0.333333",
+      "result": "PASS",
+      "source": "notebooks/bp6_genai_resolution_assistant/artifacts/gate4_independent_validation_record.json",
+      "documented_in": "gate4_independent_validation_record.json"
+    },
+    {
+      "unit": "BP6",
+      "id": "BP6-G5-UDAAP",
+      "criterion": "UDAAP language check on generated text",
+      "threshold": "0 failing sentences",
+      "observed": "0",
+      "result": "PASS",
+      "source": "notebooks/bp6_genai_resolution_assistant/artifacts/gate5_recommendation_pending_human_review.json",
+      "documented_in": "bp6 policy.json (UDAAP review)"
+    },
+    {
+      "unit": "BP6",
+      "id": "BP6-G5-HITL",
+      "criterion": "Human approval before any recommendation is used",
+      "threshold": "auto_applied == false",
+      "observed": "PENDING_HUMAN_REVIEW",
+      "result": "PASS",
+      "source": "notebooks/bp6_genai_resolution_assistant/artifacts/gate5_recommendation_pending_human_review.json",
+      "documented_in": "bp6 policy.json scope_definition.purpose"
+    },
+    {
+      "unit": "BP6",
+      "id": "BP6-G6-API",
+      "criterion": "FastAPI self-test returns the saved recommendation",
+      "threshold": "identical",
+      "observed": "identical",
+      "result": "PASS",
+      "source": "notebooks/bp6_genai_resolution_assistant/artifacts/gate6_governance_summary.json",
+      "documented_in": "gate6_governance_summary.json fastapi_self_test_identical"
+    }
+  ]
+}

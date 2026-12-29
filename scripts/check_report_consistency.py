@@ -45,27 +45,68 @@ BP_DIRS = {
     "bp7": "bp7_customer_navigator_decision_engine",
     "bp8": "bp8_executive_product_analytics",
 }
-FORMATS = ("dashboard", "report", "workbook", "deck", "model_card", "readme", "site")
+FORMATS = (
+    "dashboard",
+    "report",
+    "workbook",
+    "deck",
+    "model_card",
+    "readme",
+    "site",
+    "pack_html",
+    "pack_pdf",
+    "pack_word",
+    "pack_excel",
+    "pack_pptx",
+    "pack_powerbi",
+)
+# The executive report pack (scripts/build_report_pack.py): one feed per BP -> six formats (section 12).
+PACK = (
+    ("pack_html", "html", "html"),
+    ("pack_pdf", "pdf", "pdf"),
+    ("pack_word", "word", "docx"),
+    ("pack_excel", "excel", "xlsx"),
+    ("pack_pptx", "powerpoint", "pptx"),
+)
+PACK_FORMATS = tuple(k for k, _, _ in PACK) + ("pack_powerbi",)
 NUM = r"(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)"
 
 
 # ------------------------------------------------------------------------------------------------ text extraction
 class _Text(HTMLParser):
+    """Visible text plus inline script data. An embedded chart library (e.g. the 1 MB ECharts bundle in the report
+    pack: a large script that starts like minified library code) is dropped, so digits inside library code can
+    never count as a MATCH."""
+
+    LIBRARY_SIZE = 200_000
+
     def __init__(self) -> None:
         super().__init__()
         self.out: list[str] = []
         self._skip = 0
+        self._script: list[str] | None = None
 
     def handle_starttag(self, tag, attrs):  # noqa: ANN001
         if tag == "style":
             self._skip += 1
+        if tag == "script":
+            self._script = []
 
     def handle_endtag(self, tag):  # noqa: ANN001
         if tag == "style":
             self._skip -= 1
+        if tag == "script" and self._script is not None:
+            body = "".join(self._script)
+            if len(body) < self.LIBRARY_SIZE or not body.lstrip().startswith(
+                ("!function", "/*!", "(function")
+            ):
+                self.out.append(body)
+            self._script = None
 
     def handle_data(self, data):  # noqa: ANN001
-        if not self._skip:
+        if self._script is not None:
+            self._script.append(data)
+        elif not self._skip:
             self.out.append(data)
 
 
@@ -150,7 +191,7 @@ def kpis() -> list[KPI]:
     bp6r = _j("bp6", "gate3_retrieval_strategy_inventory_entry.json")
     bp6p = _j("bp6", "gate2_pii_screening_report.json")
     bp7s = _j("bp7", "gate5_decision_layer_summary.json")
-    core = ("dashboard", "report", "deck")
+    core = ("dashboard", "report", "deck") + PACK_FORMATS
     return [
         KPI(
             "bp1",
@@ -359,7 +400,7 @@ def scope(text: str, bp: str, own: bool) -> str:
 def classify(k: KPI, text: str) -> tuple[str, list[str]]:
     present = any(equals(k, m.group(1), m.group(2)) for m in TOKEN.finditer(text))
     conflicts = []
-    patterns = [k.label + SEP + r"(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(%?)(?![\w.])"]
+    patterns = [k.label + SEP + r"(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(%?)(?![\w%]|\.\d)"]
     for pat in patterns:
         for m in re.finditer(pat, text):
             raw, pct = m.group(m.lastindex - 1), m.group(m.lastindex)
@@ -388,6 +429,11 @@ def files_for(bp: str) -> dict[str, Optional[Path]]:
     ):
         p = base / f"{bp}_executive_rollup_{suffix}"
         out[fmt] = p if p.exists() else None
+    for fmt, sub, ext in PACK:
+        p = ROOT / "reports" / folder / sub / f"{bp.upper()}_Executive_Report.{ext}"
+        out[fmt] = p if p.exists() else None
+    p = ROOT / "reports" / folder / "powerbi" / "data" / f"{bp.upper()}_kpis.csv"
+    out["pack_powerbi"] = p if p.exists() else None
     card = ROOT / "reports" / folder / "MODEL_CARD.md"
     out["model_card"] = card if card.exists() else None
     out["readme"] = ROOT / "README.md"
@@ -397,6 +443,9 @@ def files_for(bp: str) -> dict[str, Optional[Path]]:
 
 def suite_files() -> dict[str, Path]:
     base = ROOT / "reports/00_suite_executive_rollup"
+    roll = ROOT / "99_Executive_Rollup" / "reports"
+    pack = {fmt: roll / sub / f"ROLLUP_Executive_Report.{ext}" for fmt, sub, ext in PACK}
+    pack["pack_powerbi"] = roll / "powerbi" / "data" / "ROLLUP_kpis.csv"
     return {
         fmt: base / f"00_suite_executive_rollup_{s}"
         for fmt, s in (
@@ -407,7 +456,7 @@ def suite_files() -> dict[str, Path]:
             ("deck", "deck.pptx"),
         )
         if (base / f"00_suite_executive_rollup_{s}").exists()
-    }
+    } | {k: v for k, v in pack.items() if v.exists()}
 
 
 @dataclass
@@ -534,7 +583,8 @@ def render(rows, suite) -> str:
         "the notebooks' saved results. MATCH = the value appears as the reports format it; CONFLICT = the KPI's own",
         "label is followed by a different number; MISSING = not stated in that format; n/a = the format does not",
         "exist for",
-        "business problem (BP2/BP3 rollups have no workbook; BP8 is a Gold-layer + Power BI build).",
+        "business problem (BP8 has no Gate 7 rollup files). pack_* = the section-12 executive report pack",
+        "(one feed per BP -> HTML, PDF, Word, Excel, PowerPoint, Power BI KPI table), checked the same way.",
         "",
         "## Per business problem",
         "",

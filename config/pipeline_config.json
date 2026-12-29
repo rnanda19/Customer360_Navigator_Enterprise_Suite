@@ -1,0 +1,176 @@
+{
+  "suite": "Customer360 Navigator",
+  "order": [
+    "01_data_acquisition_profiling",
+    "BP1",
+    "BP2",
+    "BP3",
+    "BP4",
+    "BP5",
+    "BP6",
+    "BP7",
+    "BP8",
+    "99_Executive_Rollup"
+  ],
+  "runtime": {
+    "limits": "configs/resource_limits.yaml",
+    "notebook_runtime": "src/runtime/nb_runtime.py"
+  },
+  "orchestration": "orchestration/pipeline_flow.py (Prefect)",
+  "reporting": {
+    "pack": "scripts/build_report_pack.py",
+    "governance": "scripts/build_governance.py",
+    "consistency": "scripts/check_report_consistency.py",
+    "site": "scripts/build_site.py"
+  },
+  "units": {
+    "BP1": {
+      "title": "Customer Intent Classification",
+      "notebooks": "notebooks/bp1_customer_intent_classification/",
+      "gate_notebooks": [
+        "bp1_customer_intent_classification_executive_rollup_report.ipynb",
+        "bp1_customer_intent_classification_g1_business_understanding.ipynb",
+        "bp1_customer_intent_classification_g2_data_integration_taxonomy_mapping.ipynb",
+        "bp1_customer_intent_classification_g3_model_benchmark.ipynb",
+        "bp1_customer_intent_classification_g4_statistical_validation_explainability.ipynb",
+        "bp1_customer_intent_classification_g5_decision_layer_reporting.ipynb",
+        "bp1_customer_intent_classification_g6_productization_monitoring_governance.ipynb",
+        "bp1_customer_intent_classification_model_persistence.ipynb"
+      ],
+      "saved_results": "notebooks/bp1_customer_intent_classification/artifacts/",
+      "unit_config": "configs/bp1_customer_intent_classification.yaml",
+      "unit_criteria": "config/business_problems/bp1_criteria.json",
+      "models": "models/bp1_customer_intent_classification/",
+      "reports": "reports/bp1_customer_intent_classification/"
+    },
+    "BP2": {
+      "title": "Customer Friction Classification",
+      "notebooks": "notebooks/bp2_customer_friction_classification/",
+      "gate_notebooks": [
+        "bp2_customer_friction_classification_executive_rollup_report.ipynb",
+        "bp2_customer_friction_classification_g1_business_understanding.ipynb",
+        "bp2_customer_friction_classification_g2_data_verification_taxonomy.ipynb",
+        "bp2_customer_friction_classification_g3_model_benchmark.ipynb",
+        "bp2_customer_friction_classification_g4_statistical_validation_explainability.ipynb",
+        "bp2_customer_friction_classification_g5_decision_layer_reporting.ipynb",
+        "bp2_customer_friction_classification_g6_productization_monitoring_governance.ipynb",
+        "bp2_customer_friction_classification_model_persistence.ipynb"
+      ],
+      "saved_results": "notebooks/bp2_customer_friction_classification/artifacts/",
+      "unit_config": "configs/bp2_customer_friction_classification.yaml",
+      "unit_criteria": "config/business_problems/bp2_criteria.json",
+      "models": "models/bp2_customer_friction_classification/",
+      "reports": "reports/bp2_customer_friction_classification/"
+    },
+    "BP3": {
+      "title": "Complaint Escalation Prediction",
+      "notebooks": "notebooks/bp3_complaint_escalation_prediction/",
+      "gate_notebooks": [
+        "bp3_complaint_escalation_prediction_disparate_impact_investigation.ipynb",
+        "bp3_complaint_escalation_prediction_disparate_impact_proxy_feature_audit.ipynb",
+        "bp3_complaint_escalation_prediction_fairness_aware_retraining_candidate.ipynb",
+        "bp3_complaint_escalation_prediction_fairness_aware_retraining_candidate_v2.ipynb",
+        "bp3_complaint_escalation_prediction_g1_business_understanding.ipynb",
+        "bp3_complaint_escalation_prediction_g2_data_verification_taxonomy.ipynb",
+        "bp3_complaint_escalation_prediction_g3_model_benchmark_champion_selection.ipynb",
+        "bp3_complaint_escalation_prediction_g4_statistical_validation_explainability.ipynb",
+        "bp3_complaint_escalation_prediction_g5_decision_layer_reporting.ipynb",
+        "bp3_complaint_escalation_prediction_g6_productization_monitoring_governance.ipynb",
+        "bp3_complaint_escalation_prediction_g7_executive_rollup_report.ipynb",
+        "bp3_complaint_escalation_prediction_model_persistence.ipynb"
+      ],
+      "saved_results": "notebooks/bp3_complaint_escalation_prediction/artifacts/",
+      "unit_config": "configs/bp3_complaint_escalation_prediction.yaml",
+      "unit_criteria": "config/business_problems/bp3_criteria.json",
+      "models": "models/bp3_complaint_escalation_prediction/",
+      "reports": "reports/bp3_complaint_escalation_prediction/"
+    },
+    "BP4": {
+      "title": "Customer Journey Analytics",
+      "notebooks": "notebooks/bp4_customer_journey_analytics/",
+      "gate_notebooks": [
+        "bp4_customer_journey_analytics_decision_artifact_persistence.ipynb",
+        "bp4_customer_journey_analytics_g1_business_understanding.ipynb",
+        "bp4_customer_journey_analytics_g2_data_verification_taxonomy.ipynb",
+        "bp4_customer_journey_analytics_g3_aggregation_benchmark.ipynb",
+        "bp4_customer_journey_analytics_g4_statistical_validation.ipynb",
+        "bp4_customer_journey_analytics_g5_decision_layer_reporting.ipynb",
+        "bp4_customer_journey_analytics_g6_productization_monitoring_governance.ipynb",
+        "bp4_customer_journey_analytics_g7_executive_rollup_report.ipynb"
+      ],
+      "saved_results": "notebooks/bp4_customer_journey_analytics/artifacts/",
+      "unit_config": "configs/bp4_customer_journey_analytics.yaml",
+      "unit_criteria": "config/business_problems/bp4_criteria.json",
+      "models": "models/bp4_customer_journey_analytics/",
+      "reports": "reports/bp4_customer_journey_analytics/"
+    },
+    "BP5": {
+      "title": "Root-Cause and Driver Analytics",
+      "notebooks": "notebooks/bp5_root_cause_driver_analytics/",
+      "gate_notebooks": [
+        "bp5_root_cause_driver_analytics_g1_business_understanding.ipynb",
+        "bp5_root_cause_driver_analytics_g2_data_verification_feature_engineering.ipynb",
+        "bp5_root_cause_driver_analytics_g3_hypothesis_testing_regression_shap.ipynb",
+        "bp5_root_cause_driver_analytics_g4_statistical_validation.ipynb",
+        "bp5_root_cause_driver_analytics_g5_decision_layer_reporting.ipynb",
+        "bp5_root_cause_driver_analytics_g6_productization_monitoring_governance.ipynb",
+        "bp5_root_cause_driver_analytics_g7_executive_rollup_report.ipynb"
+      ],
+      "saved_results": "notebooks/bp5_root_cause_driver_analytics/artifacts/",
+      "unit_config": "configs/bp5_root_cause_driver_analytics.yaml",
+      "unit_criteria": "config/business_problems/bp5_criteria.json",
+      "models": "models/bp5_root_cause_driver_analytics/",
+      "reports": "reports/bp5_root_cause_driver_analytics/"
+    },
+    "BP6": {
+      "title": "GenAI Resolution Assistant",
+      "notebooks": "notebooks/bp6_genai_resolution_assistant/",
+      "gate_notebooks": [
+        "bp6_genai_resolution_assistant_g1_business_understanding.ipynb",
+        "bp6_genai_resolution_assistant_g2_pii_screening_evidence_registry.ipynb",
+        "bp6_genai_resolution_assistant_g3_retrieval_strategy_benchmark.ipynb",
+        "bp6_genai_resolution_assistant_g4_statistical_validation_explainability.ipynb",
+        "bp6_genai_resolution_assistant_g5_decision_genai_layer_reporting.ipynb",
+        "bp6_genai_resolution_assistant_g6_productization_monitoring_governance.ipynb",
+        "bp6_genai_resolution_assistant_g7_executive_rollup_report.ipynb"
+      ],
+      "saved_results": "notebooks/bp6_genai_resolution_assistant/artifacts/",
+      "unit_config": "configs/bp6_genai_resolution_assistant.yaml",
+      "unit_criteria": "config/business_problems/bp6_criteria.json",
+      "models": "models/bp6_genai_resolution_assistant/",
+      "reports": "reports/bp6_genai_resolution_assistant/"
+    },
+    "BP7": {
+      "title": "Customer Navigator Decision Engine",
+      "notebooks": "notebooks/bp7_customer_navigator_decision_engine/",
+      "gate_notebooks": [
+        "bp7_customer_navigator_decision_engine_g1_business_understanding.ipynb",
+        "bp7_customer_navigator_decision_engine_g2_data_verification_feature_engineering.ipynb",
+        "bp7_customer_navigator_decision_engine_g3_decision_rule_benchmark.ipynb",
+        "bp7_customer_navigator_decision_engine_g4_statistical_validation_explainability.ipynb",
+        "bp7_customer_navigator_decision_engine_g5_decision_layer_reporting.ipynb",
+        "bp7_customer_navigator_decision_engine_g6_productization_monitoring_governance.ipynb",
+        "bp7_customer_navigator_decision_engine_g7_executive_rollup_report.ipynb"
+      ],
+      "saved_results": "notebooks/bp7_customer_navigator_decision_engine/artifacts/",
+      "unit_config": "configs/bp7_customer_navigator_decision_engine.yaml",
+      "unit_criteria": "config/business_problems/bp7_criteria.json",
+      "models": "models/bp7_customer_navigator_decision_engine/",
+      "reports": "reports/bp7_customer_navigator_decision_engine/"
+    },
+    "BP8": {
+      "title": "Executive / Product Analytics",
+      "notebooks": "notebooks/bp8_executive_product_analytics/",
+      "gate_notebooks": [
+        "bp8_executive_product_analytics_g1_business_understanding.ipynb",
+        "bp8_executive_product_analytics_g2_data_verification_gold_table_aggregation.ipynb",
+        "bp8_executive_product_analytics_g3_decision_engine_kpi_extension.ipynb"
+      ],
+      "saved_results": "notebooks/bp8_executive_product_analytics/artifacts/",
+      "unit_config": "configs/bp8_executive_product_analytics.yaml",
+      "unit_criteria": "config/business_problems/bp8_criteria.json",
+      "models": "models/bp8_executive_product_analytics/",
+      "reports": "reports/bp8_executive_product_analytics/"
+    }
+  }
+}

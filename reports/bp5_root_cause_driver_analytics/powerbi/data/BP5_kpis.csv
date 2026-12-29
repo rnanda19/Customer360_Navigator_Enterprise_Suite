@@ -1,0 +1,6 @@
+indicator,value,note
+"Held-out ROC-AUC, outcome 1 (intervention)",0.9705,95% CI 0.9691 to 0.9720
+"Held-out ROC-AUC, outcome 2 (untimely response)",0.9526,95% CI 0.9474 to 0.9572
+"Held-out PR-AUC, outcome 1 / 2",0.2533 / 0.0703,rare positives - read with the base rate
+Strongest driver (Cramér's V),Sub-issue 0.416,outcome_1_intervention_required
+Documented thresholds met,5 of 5,see the criteria table

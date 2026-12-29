@@ -1,0 +1,6 @@
+indicator,value,note
+Adverse impact ratio,0.908,four-fifths floor 0.80 - not flagged
+Full-population decision records,"1,048,575",100% coverage
+Intervention flag rate,76.84%,threshold 0.5
+Agreement with BP3 alone,28.59%,low by design - disclosed open item
+Documented thresholds met,7 of 7,see the criteria table

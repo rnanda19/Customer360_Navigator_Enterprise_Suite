@@ -11,7 +11,10 @@
 # design - the standard, documented black+flake8 pairing.
 max-line-length = 120
 extend-ignore = E203, W503
+# src/runtime/: the owner's laptop runtime files, kept byte-identical (src/runtime/README.md)
+extend-exclude = src/runtime
 # HTML/CSS/SVG templates of the generated site and architecture diagram are long by nature.
 per-file-ignores =
     scripts/build_site.py: E501
+    src/reporting/c360_feeds.py: E501
     docs/architecture/build_architecture.py: E501

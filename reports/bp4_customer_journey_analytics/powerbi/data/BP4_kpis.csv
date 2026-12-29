@@ -1,0 +1,6 @@
+indicator,value,note
+Total issue clusters scored,"37,160",company x product x issue
+Speedup vs pandas,29.5x,polars_lazy_streaming (min time)
+HIGH-priority clusters,"2,284",review first
+Complaint rows covered,"1,048,575",matches Gate 1
+Documented thresholds met,5 of 5,see the criteria table

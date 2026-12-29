@@ -1,0 +1,8 @@
+kpi_category,ready_at_gate2
+friction_trends,True
+escalation_trends,True
+product_opportunity_flags,True
+customer_intent_and_volume,True
+root_cause_driver_kpis,True
+genai_resolution_kpis,False
+decision_engine_kpis,False

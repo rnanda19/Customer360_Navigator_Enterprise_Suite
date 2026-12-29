@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{color-scheme:light;--page:#fbf8f3;--surface:#fff;--surface-2:#fdf6ec;--ink:#1c1917;--ink-2:#57534e;--border:rgba(28,25,23,.12);
+--accent:#b45309;--s1:#d97706;--s2:#ea580c;--s3:#0f766e;--good:#15803d;--warning:#b45309;--critical:#b91c1c;
+--hero-a:#1c2541;--hero-b:#3a2a12;--hero-c:#b45309}
+:root[data-theme="dark"]{color-scheme:dark;--page:#070b18;--surface:#111827;--surface-2:#161f33;--ink:#f3f4f6;--ink-2:#a9b2c8;
+--border:rgba(255,255,255,.12);--accent:#fbbf24;--s1:#f59e0b;--s2:#fb923c;--s3:#2dd4bf;--good:#4ade80;--warning:#fbbf24;--critical:#f87171;
+--hero-a:#070b18;--hero-b:#2a1d07;--hero-c:#92400e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);line-height:1.45}
+.hero{color:#fff;padding:30px 40px 26px;background:linear-gradient(120deg,var(--hero-a),var(--hero-b),var(--hero-c));position:relative}
+.hero h1{margin:0 0 6px;font-size:28px}.hero p{margin:0;opacity:.9;max-width:980px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{padding:4px 10px;border-radius:999px;font-size:12.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+.verdict{display:inline-block;margin-top:14px;padding:7px 13px;border-radius:10px;font-weight:650;background:#fff;color:#111}
+.topbtns{position:absolute;right:28px;top:22px}.btn{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:9px;font:inherit;font-size:13px}
+.hero .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+main{max-width:1240px;margin:0 auto;padding:22px 24px 40px}
+.grid{display:grid;gap:14px}.k4{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.c2{grid-template-columns:repeat(auto-fill,minmax(520px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.kpi .lab{font-size:12.5px;color:var(--ink-2)}.kpi .val{font-size:26px;font-weight:700;color:var(--accent);margin:4px 0}.kpi .note{font-size:12px;color:var(--ink-2)}
+h2{font-size:18px;margin:26px 0 10px}.chart{height:340px}.cnote{font-size:12px;color:var(--ink-2)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+select,input{font:inherit;padding:6px 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--surface-2);position:sticky;top:0}.tw{max-height:460px;overflow:auto;border:1px solid var(--border);border-radius:10px}
+.about{background:var(--surface-2);border-left:4px solid var(--s2)}.truth{margin-top:26px;font-size:12px;color:var(--ink-2);word-break:break-all}
+footer{font-size:12px;color:var(--ink-2);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="topbtns"><button class="btn" id="theme">Light / dark</button></div>
+<h1 id="h1"></h1><p id="sub"></p><div class="verdict" id="verdict"></div><div class="chips" id="meta"></div></div>
+<main>
+<div id="about"></div>
+<h2>Executive summary</h2>
+<div class="card" id="headline"></div>
+<h2>Key indicators</h2>
+<div class="grid k4" id="kpis"></div>
+<h2>Findings</h2>
+<div id="findings"></div>
+<h2>Charts (from saved results only)</h2>
+<div class="grid c2" id="charts"></div>
+<h2>Tables</h2>
+<div class="filters"><label>Table <select id="tsel"></select></label><label>Filter <select id="fcol"></select></label>
+<select id="fval"></select><input id="q" placeholder="Search rows"></div>
+<div class="tw"><table id="tbl"></table></div>
+<p class="cnote" id="tcount"></p>
+<div class="truth" id="truth"></div>
+<footer id="foot"></footer>
+</main>
+<script>/*__ECHARTS__*/</script>
+<script>
+const D=/*__DATA__*/;
+const e=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+$('h1').textContent=D.title;$('sub').textContent=D.subtitle;$('verdict').textContent='Verdict: '+D.verdict;
+$('meta').innerHTML=(D.meta||[]).map(m=>`<span class="chip">${e(m)}</span>`).join('');
+if(D.data_source){const ds=D.data_source;$('about').innerHTML=`<div class="card about"><b>${e(ds.about_title)}</b><p>${e(ds.about)}</p>`+
+ (ds.facts||[]).map(f=>`<span class="chip" style="background:none;border-color:var(--border);color:var(--ink)">${e(f.label)}: <b>${e(f.value)}</b></span>`).join(' ')+`</div>`;}
+$('kpis').innerHTML=(D.kpis||[]).map(k=>`<div class="card kpi"><div class="lab">${e(k.label)}</div><div class="val">${e(k.value)}</div><div class="note">${e(k.note)}</div></div>`).join('');
+$('headline').textContent=D.headline||'';
+$('findings').innerHTML=(D.sections||[]).map((s,i)=>`<details class="card" style="margin:8px 0"${i<2?' open':''}><summary><b>${e(s.title)}</b></summary><ul>${s.bullets.map(b=>`<li>${e(b)}</li>`).join('')}</ul></details>`).join('')+((D.assumptions||[]).length?`<details class="card" style="margin:8px 0"><summary><b>Assumptions and wording</b></summary><ul>${D.assumptions.map(b=>`<li>${e(b)}</li>`).join('')}</ul></details>`:'');
+$('truth').textContent=D.same_truth||'';$('foot').textContent=(D.data_source&&D.data_source.footer)||'';
+const charts=[];
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function draw(){charts.forEach(c=>c.dispose());charts.length=0;$('charts').innerHTML='';
+ (D.charts||[]).forEach((c,i)=>{const box=document.createElement('div');box.className='card';
+  box.innerHTML=`<b>${e(c.title)}</b><div class="chart" id="ch${i}"></div><div class="cnote">${e(c.note||'')}</div>`;$('charts').appendChild(box);
+  const ink=css('--ink'),ink2=css('--ink-2'),pal=[css('--s1'),css('--s3'),css('--s2'),css('--accent')];
+  const ch=echarts.init($('ch'+i));charts.push(ch);
+  const opt={color:pal,animationDuration:900,tooltip:{trigger:c.type==='pie'?'item':'axis'},legend:{textStyle:{color:ink2},top:0},grid:{left:60,right:20,top:36,bottom:c.rotate?110:40,containLabel:true}};
+  if(c.type==='pie'){opt.series=[{type:'pie',radius:['38%','68%'],data:c.categories.map((n,j)=>({name:n,value:c.series[0].data[j]})),label:{color:ink}}]}
+  else{const horiz=!!c.horizontal;const cat={type:'category',data:c.categories,axisLabel:{color:ink2,rotate:horiz?0:(c.rotate||0),interval:0,width:horiz?180:undefined,overflow:'truncate'}};
+   const val={type:'value',name:c.y||'',nameTextStyle:{color:ink2},axisLabel:{color:ink2},splitLine:{lineStyle:{color:css('--border')}}};
+   opt.xAxis=horiz?val:cat;opt.yAxis=horiz?cat:val;
+   opt.series=c.series.map(s=>({name:s.name,type:c.type||'bar',data:s.data,smooth:true,emphasis:{focus:'series'}}));}
+  ch.setOption(opt);});}
+addEventListener('resize',()=>charts.forEach(c=>c.resize()));
+const T=D.tables||[];$('tsel').innerHTML=T.map((t,i)=>`<option value="${i}">${e(t.title)}</option>`).join('');
+function cur(){return T[+$('tsel').value||0]}
+function setCols(){const t=cur();if(!t){return}$('fcol').innerHTML='<option value="">(no filter)</option>'+t.cols.map(c=>`<option>${e(c)}</option>`).join('');setVals()}
+function setVals(){const t=cur(),c=$('fcol').value;if(!c){$('fval').innerHTML='<option value="">(all)</option>';render();return}
+ const vs=[...new Set(t.rows.map(r=>String(r[c]??'')))].sort().slice(0,500);$('fval').innerHTML='<option value="">(all)</option>'+vs.map(v=>`<option>${e(v)}</option>`).join('');render()}
+function render(){const t=cur();if(!t){return}const c=$('fcol').value,v=$('fval').value,q=$('q').value.toLowerCase();
+ const rows=t.rows.filter(r=>(!c||!v||String(r[c]??'')===v)&&(!q||t.cols.some(k=>String(r[k]??'').toLowerCase().includes(q))));
+ $('tbl').innerHTML='<tr>'+t.cols.map(k=>`<th>${e(k)}</th>`).join('')+'</tr>'+rows.slice(0,1000).map(r=>'<tr>'+t.cols.map(k=>`<td>${e(r[k])}</td>`).join('')+'</tr>').join('');
+ $('tcount').textContent=`${rows.length} of ${t.rows.length} rows`+(rows.length>1000?' (first 1,000 shown)':'');}
+$('tsel').onchange=setCols;$('fcol').onchange=setVals;$('fval').onchange=render;$('q').oninput=render;
+const root=document.documentElement;const saved=localStorage.getItem('c360-theme');if(saved){root.dataset.theme=saved}
+$('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('c360-theme',root.dataset.theme);draw()};
+setCols();draw();
+</script>
+</body>
+</html>

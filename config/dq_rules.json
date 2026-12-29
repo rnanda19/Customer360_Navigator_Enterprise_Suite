@@ -1,0 +1,110 @@
+{
+  "rules": [
+    {
+      "id": "CFPB-ROWS",
+      "dataset": "cfpb",
+      "rule": "row count equals the profiled extract",
+      "expect": 1048575,
+      "documented_in": "BP4 Gate 5 total_rows_covered_matches_gate1"
+    },
+    {
+      "id": "CFPB-ID-UNIQUE",
+      "dataset": "cfpb",
+      "rule": "Complaint ID has no duplicate groups",
+      "expect": 0,
+      "documented_in": "BP4 policy.json (Complaint ID 1:1 with rows)"
+    },
+    {
+      "id": "CFPB-NOTNULL-1",
+      "dataset": "cfpb",
+      "column": "Complaint ID",
+      "rule": "no nulls",
+      "expect": 0,
+      "documented_in": "notebooks/01_data_acquisition_profiling (data_profile_summary.json)"
+    },
+    {
+      "id": "CFPB-NOTNULL-2",
+      "dataset": "cfpb",
+      "column": "Date received",
+      "rule": "no nulls",
+      "expect": 0,
+      "documented_in": "notebooks/01_data_acquisition_profiling (data_profile_summary.json)"
+    },
+    {
+      "id": "CFPB-NOTNULL-3",
+      "dataset": "cfpb",
+      "column": "Date sent to company",
+      "rule": "no nulls",
+      "expect": 0,
+      "documented_in": "notebooks/01_data_acquisition_profiling (data_profile_summary.json)"
+    },
+    {
+      "id": "CFPB-NOTNULL-4",
+      "dataset": "cfpb",
+      "column": "Product",
+      "rule": "no nulls",
+      "expect": 0,
+      "documented_in": "notebooks/01_data_acquisition_profiling (data_profile_summary.json)"
+    },
+    {
+      "id": "CFPB-NOTNULL-5",
+      "dataset": "cfpb",
+      "column": "Issue",
+      "rule": "no nulls",
+      "expect": 0,
+      "documented_in": "notebooks/01_data_acquisition_profiling (data_profile_summary.json)"
+    },
+    {
+      "id": "CFPB-NOTNULL-6",
+      "dataset": "cfpb",
+      "column": "Company",
+      "rule": "no nulls",
+      "expect": 0,
+      "documented_in": "notebooks/01_data_acquisition_profiling (data_profile_summary.json)"
+    },
+    {
+      "id": "CFPB-NOTNULL-7",
+      "dataset": "cfpb",
+      "column": "Timely response?",
+      "rule": "no nulls",
+      "expect": 0,
+      "documented_in": "notebooks/01_data_acquisition_profiling (data_profile_summary.json)"
+    },
+    {
+      "id": "CFPB-RESP-NULL",
+      "dataset": "cfpb",
+      "column": "Company response to consumer",
+      "rule": "null outcome rows equal the documented exclusion count",
+      "expect": 2,
+      "documented_in": "BP3 policy.json exclusion_reasons (2 rows)"
+    },
+    {
+      "id": "B77-CATS",
+      "dataset": "banking77",
+      "rule": "every expected intent is present",
+      "expect": 77,
+      "documented_in": "notebooks/01_data_acquisition_profiling (data_profile_summary.json)"
+    },
+    {
+      "id": "B77-NOTNULL",
+      "dataset": "banking77",
+      "rule": "no nulls in text or category",
+      "expect": 0,
+      "documented_in": "notebooks/01_data_acquisition_profiling (data_profile_summary.json)"
+    },
+    {
+      "id": "B77-DUP",
+      "dataset": "banking77",
+      "rule": "no duplicate text rows",
+      "expect": 0,
+      "documented_in": "notebooks/01_data_acquisition_profiling (data_profile_summary.json)"
+    },
+    {
+      "id": "B77-OVERLAP",
+      "dataset": "banking77",
+      "rule": "train/test exact-text overlap",
+      "expect": 0,
+      "documented_in": "BP1 policy.json leakage_rules (must be 0)"
+    }
+  ]
+}
