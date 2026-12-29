@@ -1,3 +1,7 @@
+> **Historical record** (kept unedited for provenance, sanitised 2026-12-29: machine paths, usernames and
+> authoring-tool wording removed). It describes the repository as it was at the time of writing; workflow names,
+> service counts and controls it mentions may since have changed - see CHANGELOG.md (1.2.0) and SECURITY.md.
+
 # Phase J (Part 3): Secret Scanning, SBOM Generation, Container Vulnerability Scanning
 
 ## What this closes
@@ -6,7 +10,7 @@ The remaining Phase I (security) items from the Master Engineering Directive tha
 Part 1 (Dependabot triage) and Part 2 (secrets-provider abstraction) did not cover:
 secret-scanning in CI, SBOM generation, and container vulnerability scanning.
 Dependency vulnerability scanning for Python packages is already covered by the
-existing Dependabot configuration and this session's own Part 1 triage; this slice
+existing Dependabot configuration and this pass's own Part 1 triage; this slice
 adds the three pieces that had no CI presence at all.
 
 ## What was added
@@ -101,5 +105,5 @@ adds the three pieces that had no CI presence at all.
   disclosed deferral until a real baseline exists, following this project's own
   precedent for exactly this situation (mypy in `code-quality.yml`).
 - Does **not** cover Python dependency vulnerability scanning as a new addition -
-  Dependabot already covers that, and this session's own Part 1 already triaged
+  Dependabot already covers that, and this pass's own Part 1 already triaged
   its 19 real open PRs.

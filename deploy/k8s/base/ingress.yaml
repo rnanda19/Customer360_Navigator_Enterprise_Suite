@@ -1,0 +1,44 @@
+# One HTTPS entry point (TLS at the ingress controller) with a request-rate limit; /bpN/... is routed to service N
+# with the prefix stripped (nginx rewrite), so every service keeps its own paths.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: c360-services
+  namespace: customer360
+  annotations:
+    nginx.ingress.kubernetes.io/limit-rps: "100"
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [customer360.example.com]
+      secretName: customer360-tls
+  rules:
+    - host: customer360.example.com
+      http:
+        paths:
+          - path: /bp1(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend: {service: {name: c360-bp1-inference-service, port: {number: 8001}}}
+          - path: /bp2(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend: {service: {name: c360-bp2-inference-service, port: {number: 8002}}}
+          - path: /bp3(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend: {service: {name: c360-bp3-inference-service, port: {number: 8003}}}
+          - path: /bp4(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend: {service: {name: c360-bp4-decision-service, port: {number: 8004}}}
+          - path: /bp5(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend: {service: {name: c360-bp5-driver-service, port: {number: 8005}}}
+          - path: /bp6(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend: {service: {name: c360-bp6-resolution-service, port: {number: 8006}}}
+          - path: /bp7(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend: {service: {name: c360-bp7-decision-engine-service, port: {number: 8007}}}
+          - path: /activation(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend: {service: {name: c360-activation-service, port: {number: 8010}}}

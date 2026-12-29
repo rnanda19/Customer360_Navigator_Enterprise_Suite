@@ -1,0 +1,74 @@
+# Alert rules for the 8 Customer360 Navigator services (evaluated every 15 s).
+# Objectives: p95 latency under 50 ms, no server errors, verified artifacts loaded, and a BP7 decision mix close to
+# the validated Gate 5 operating point.
+groups:
+  - name: customer360
+    rules:
+      - alert: C360ServiceDown
+        expr: up{job=~"bp[1-7]|activation"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.job }} ({{ $labels.instance }}) is not answering"
+          description: "Prometheus could not scrape the service for 1 minute."
+      - alert: C360ArtifactNotLoaded
+        # the service is up but its model bundle / decision artifact is missing, unverified or refused
+        expr: max by (service) (c360_artifact_loaded) == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.service }} is running without its verified artifact"
+          description: "/ready answers 503 and protected routes answer 503. Check /ready's reason (docs/RUNBOOK.md)."
+      - alert: C360ModelIntegrityFailure
+        expr: increase(c360_model_integrity_failures_total[10m]) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: "A model bundle failed its SHA-256 fingerprint check on {{ $labels.service }}"
+          description: "Treat as a security incident: the deployed file is not the persisted one (docs/RUNBOOK.md)."
+      - alert: C360LatencyAboveSLO
+        expr: |
+          histogram_quantile(0.95, sum by (le, service) (rate(c360_request_seconds_bucket{route!~"/health|/ready|/metrics.*"}[5m]))) > 0.05
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.service }} p95 latency above 50 ms"
+          description: "p95 latency is {{ $value | humanizeDuration }} over the last 5 minutes (objective 50 ms)."
+      - alert: C360ServerErrors
+        expr: |
+          sum by (service) (rate(c360_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum by (service) (rate(c360_requests_total[5m])), 1e-9) > 0.01
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.service }} returns server errors"
+          description: "More than 1% of requests failed with 5xx in the last 5 minutes."
+      - alert: C360UnauthorisedSpike
+        expr: sum by (service) (rate(c360_unauthorised_total[5m])) > 1
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 1 rejected request per second on {{ $labels.service }}"
+          description: "Requests without a valid X-API-Key - a misconfigured client or a probing attempt."
+      - alert: C360ClientRateLimited
+        expr: sum by (service, client) (rate(c360_rate_limited_total[5m])) > 0.5
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Client {{ $labels.client }} is being rate limited on {{ $labels.service }}"
+          description: "A client keeps exceeding its per-client limit - a runaway job, a retry storm or abuse."
+      - alert: C360Bp7InterventionShareDrift
+        # validated BP7 Gate 5 intervention-flag rate: 0.768415 of 1,048,575 records (95% bootstrap CI
+        # 0.767609-0.769243, gate5_decision_layer_summary.json); alert when the share of served decisions that
+        # recommend intervention moves more than 15 points away from it for 30 minutes
+        expr: |
+          abs(
+            sum(rate(c360_decisions_total{service="bp7",outcome="intervene"}[30m]))
+              / clamp_min(sum(rate(c360_decisions_total{service="bp7"}[30m])), 1e-9)
+            - 0.768415
+          ) > 0.15
+          and sum(rate(c360_decisions_total{service="bp7"}[30m])) > 0.1
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "BP7 intervention share moved {{ $value | humanizePercentage }} away from the validated 76.84%"
+          description: "The served decision mix no longer matches Gate 5 - check which complaints are being looked up and the BP7 self-test."

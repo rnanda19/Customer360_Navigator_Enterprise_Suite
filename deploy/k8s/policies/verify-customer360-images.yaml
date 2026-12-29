@@ -1,0 +1,37 @@
+# Admission policy (Kyverno 1.13+): a Customer360 pod starts only if its image
+#   - comes from this repository's release workflow, signed keylessly with Sigstore cosign, and
+#   - is referenced by digest (Kyverno rewrites a tag to the verified digest).
+# Install Kyverno once per cluster, then: kubectl apply -f deploy/k8s/policies/verify-customer360-images.yaml
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-customer360-images
+  annotations:
+    policies.kyverno.io/title: Verify Customer360 Navigator image signatures
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >-
+      Only images signed by the Customer360 Navigator release workflow (GitHub OIDC identity, Sigstore
+      transparency log) may run in the customer360 namespaces.
+spec:
+  validationFailureAction: Enforce
+  background: false
+  webhookTimeoutSeconds: 30
+  rules:
+    - name: signed-by-release-workflow
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaces: [customer360, customer360-staging]
+      verifyImages:
+        - imageReferences: ["ghcr.io/rnanda19/c360-*"]
+          mutateDigest: true
+          verifyDigest: true
+          required: true
+          attestors:
+            - entries:
+                - keyless:
+                    subject: "https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/.github/workflows/release.yml@refs/tags/*"
+                    issuer: "https://token.actions.githubusercontent.com"
+                    rekor:
+                      url: https://rekor.sigstore.dev

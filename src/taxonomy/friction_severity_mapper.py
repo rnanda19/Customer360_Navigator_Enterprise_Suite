@@ -14,7 +14,7 @@ Standing rules this module follows:
     rationale and confidence level for every rule). This module never invents a mapping inline; it
     only applies the one already reviewed and versioned in the YAML config.
   - This module is import-only shared logic (HYPER). It performs no I/O side effects at import
-    time and is never executed by Claude - only the user runs it, per the execution-boundary rule.
+    time and is never executed by the authoring assistant - only the user runs it, per the execution-boundary rule.
 
 Public functions:
   load_severity_config(config_path)               -> dict

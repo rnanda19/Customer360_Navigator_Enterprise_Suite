@@ -1,45 +1,42 @@
+# Grouped, monthly updates: one pull request per ecosystem instead of one per package.
+# Security updates still arrive immediately (they ignore the schedule) once Dependabot security updates are on.
+# Major versions are excluded: a new major (pandas 4, XGBoost 4, transformers 5) can change model results, so it is
+# planned as a model change with re-validation, not merged as a routine update.
 version: 2
 updates:
-  - package-ecosystem: "pip"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    labels:
-      - "dependencies"
-
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    labels:
-      - "dependencies"
-
-  - package-ecosystem: "docker"
-    directory: "/src/services/docker/bp1_inference_service"
-    schedule:
-      interval: "weekly"
-  - package-ecosystem: "docker"
-    directory: "/src/services/docker/bp2_inference_service"
-    schedule:
-      interval: "weekly"
-  - package-ecosystem: "docker"
-    directory: "/src/services/docker/bp3_inference_service"
-    schedule:
-      interval: "weekly"
-  - package-ecosystem: "docker"
-    directory: "/src/services/docker/bp4_decision_service"
-    schedule:
-      interval: "weekly"
-  - package-ecosystem: "docker"
-    directory: "/src/services/docker/bp5_driver_service"
-    schedule:
-      interval: "weekly"
-  - package-ecosystem: "docker"
-    directory: "/src/services/docker/bp6_resolution_service"
-    schedule:
-      interval: "weekly"
-  - package-ecosystem: "docker"
-    directory: "/src/services/docker/bp7_decision_engine_service"
-    schedule:
-      interval: "weekly"
+  - package-ecosystem: pip
+    directory: /
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 1
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directories:
+      - /src/services/docker/bp1_inference_service
+      - /src/services/docker/bp2_inference_service
+      - /src/services/docker/bp3_inference_service
+      - /src/services/docker/bp4_decision_service
+      - /src/services/docker/bp5_driver_service
+      - /src/services/docker/bp6_resolution_service
+      - /src/services/docker/bp7_decision_engine_service
+      - /src/services/docker/bp_activation_service
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 1
+    ignore:
+      # python:3.11-slim -> 3.12+ changes the interpreter; the pinned ML wheels and bundles are verified for 3.11
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      base-images:
+        patterns: ["*"]

@@ -6,8 +6,9 @@ BP1 (Customer Intent Classification) shared model-pipeline definitions, extracte
 
 Why this module exists: BP1 Gates 3, 4, and 5 (already real-run confirmed) each independently
 define an identical TF-IDF + candidate-model pipeline inline, because notebooks are the unit of
-delivery for this project (Claude generates notebooks; the user runs them; nothing Claude
-generates is executed by Claude itself). Each of those three notebooks' own docstrings already
+delivery for this project (the authoring assistant generates notebooks; the user runs them;
+nothing the authoring assistant generates is executed by the authoring assistant itself).
+Each of those three notebooks' own docstrings already
 flags this duplication as a "single-source-of-truth risk," guarded only by a live consistency
 check (e.g. Gate 4/5 re-deriving a metric and comparing it back to Gate 3's recorded value).
 

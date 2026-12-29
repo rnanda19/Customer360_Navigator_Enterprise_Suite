@@ -5,7 +5,7 @@ Shared BP4 (Customer Journey Analytics) executive-rollup ("Gate 7") helper modul
 bp1_rollup_helpers.py / bp2_rollup_helpers.py / bp3_rollup_helpers.py (HYPER: same PALETTE /
 CATEGORICAL_SEQUENCE identity reused verbatim across every BP's executive rollup, never
 redefined per BP). This module is import-only shared logic — no I/O side effects at import time,
-never executed by Claude, only the user runs it in their own environment, per the project's
+never executed by the authoring assistant, only the user runs it in their own environment, per the project's
 execution-boundary rule.
 
 BP4 has no supervised target and trains no model, so this module looks structurally different

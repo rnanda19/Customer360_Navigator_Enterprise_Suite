@@ -761,7 +761,7 @@ def compute_fpr_targeted_sample_weights_v2(
     ratio only from 0.132381 to 0.139087 - a ~5% relative improvement, nowhere near the real 0.8
     four-fifths-style bar - despite that linear multiplier already injecting roughly a fifth of the
     real training set's total negative-row weighted mass toward the three non-reference Tags groups
-    (by Claude's own back-of-envelope estimate from the real train/test row counts). The v1 real
+    (by the authoring assistant's own back-of-envelope estimate from the real train/test row counts). The v1 real
     result implies the real ~457-dimensional one-hot/frequency feature space retains enough combined
     real predictive separation between Tags groups - individually weak per Tier C's real proxy-audit
     (max Cramer's V 0.1872), but evidently not weak enough in combination for a linear pull to

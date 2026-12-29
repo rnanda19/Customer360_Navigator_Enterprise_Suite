@@ -44,3 +44,15 @@ logs/**
 
 # Power BI local cache
 powerbi/**/*.pbix.bak
+
+# v1.2.0: SHA-256 sidecars and metadata written next to local/CI model bundles (never committed)
+models/**/*.sha256
+models/**/*metadata.json
+# Alertmanager webhook secret (docker compose)
+deploy/observability/alertmanager/secrets/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+orchestration/runs/
+mlops/mlruns/
+mlops/mlflow.db

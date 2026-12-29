@@ -32,7 +32,7 @@ be fabricating a component the real pipeline never fit. REQUIRED_KEYS below is t
 contract for each bp_id's bundle shape, checked on both save and load so a malformed or partial
 bundle fails loudly and immediately rather than failing confusingly at inference time.
 
-This module performs no execution of any BP's real data pipeline and is never run by Claude on
+This module performs no execution of any BP's real data pipeline and is never run by the authoring assistant on
 real project data - only imported and called by the user's own notebook runs (save side) and by
 the FastAPI services built in Step 3 (load side).
 """
@@ -40,8 +40,11 @@ the FastAPI services built in Step 3 (load side).
 from __future__ import annotations
 
 import hashlib
+import hmac
+import io
+import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 import joblib
 import numpy as np
@@ -95,6 +98,9 @@ REQUIRED_KEYS: dict[str, frozenset[str]] = {
 }
 
 
+SHA256_SIDECAR_SUFFIX = ".sha256"
+
+
 def _validate_bundle(bundle: dict[str, Any]) -> str:
     bp_id = bundle.get("bp_id")
     if bp_id not in REQUIRED_KEYS:
@@ -118,22 +124,68 @@ def save_model_bundle(bundle: dict[str, Any], path: Path) -> dict[str, Any]:
     path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(bundle, path, compress=3)
     file_bytes = path.read_bytes()
+    digest = hashlib.sha256(file_bytes).hexdigest()
+    # v1.2.0: a SHA-256 sidecar next to the bundle, checked by load_model_bundle() before the file
+    # is ever unpickled (joblib/pickle files can run code when opened).
+    Path(str(path) + SHA256_SIDECAR_SUFFIX).write_text(f"{digest}  {path.name}\n", encoding="utf-8")
     return {
         "path": str(path),
         "size_bytes": len(file_bytes),
-        "sha256": hashlib.sha256(file_bytes).hexdigest(),
+        "sha256": digest,
     }
 
 
-def load_model_bundle(path: Path) -> dict[str, Any]:
+class ModelIntegrityError(ValueError):
+    """The bundle on disk does not match its recorded SHA-256 fingerprint, or has none: refused
+    before unpickling."""
+
+
+def expected_sha256_for(path: Path, expected_sha256: Optional[str] = None) -> Optional[str]:
+    """Fingerprint source order: an explicit value (e.g. the metadata sidecar's joblib_sha256), the
+    C360_MODEL_SHA256 environment variable, then the `<bundle>.sha256` sidecar file."""
+    if expected_sha256:
+        return expected_sha256.strip().lower()
+    env = os.environ.get("C360_MODEL_SHA256", "").strip().lower()
+    if env:
+        return env
+    sidecar = Path(str(path) + SHA256_SIDECAR_SUFFIX)
+    if sidecar.exists():
+        text = sidecar.read_text(encoding="utf-8").split()
+        return text[0].strip().lower() if text else None
+    return None
+
+
+def verify_bundle_file(path: Path, expected_sha256: Optional[str] = None) -> bytes:
+    """Read the bundle bytes and check them against the recorded fingerprint (constant-time).
+    Raises ModelIntegrityError on a mismatch, or when no fingerprint exists unless
+    C360_ALLOW_UNVERIFIED_MODEL=1 (local development only)."""
+    data = Path(path).read_bytes()
+    actual = hashlib.sha256(data).hexdigest()
+    expected = expected_sha256_for(Path(path), expected_sha256)
+    if expected is None:
+        if os.environ.get("C360_ALLOW_UNVERIFIED_MODEL") != "1":
+            raise ModelIntegrityError(
+                "no fingerprint for the model bundle (add <bundle>.sha256 or set C360_MODEL_SHA256) - refused"
+            )
+        return data
+    if not hmac.compare_digest(actual, expected):
+        raise ModelIntegrityError(
+            f"model fingerprint mismatch: expected {expected[:12]}..., got {actual[:12]}..."
+        )
+    return data
+
+
+def load_model_bundle(path: Path, expected_sha256: Optional[str] = None) -> dict[str, Any]:
     """Load and validate a model bundle previously written by save_model_bundle(). Raises
-    FileNotFoundError if the path does not exist, and ValueError if the loaded object is not a
-    dict matching REQUIRED_KEYS for its own declared bp_id - never returns a partially-usable
-    bundle silently."""
+    FileNotFoundError if the path does not exist, ModelIntegrityError (a ValueError) if the file
+    does not match its recorded SHA-256 fingerprint - checked BEFORE unpickling - and ValueError if
+    the loaded object is not a dict matching REQUIRED_KEYS for its own declared bp_id. Never
+    returns a partially-usable bundle silently."""
     path = Path(path)
     if not path.exists():
         raise FileNotFoundError(f"Model bundle not found at {path}")
-    bundle = joblib.load(path)
+    data = verify_bundle_file(path, expected_sha256)
+    bundle = joblib.load(io.BytesIO(data))  # nosec B301 - fingerprint verified above
     if not isinstance(bundle, dict):
         raise ValueError(f"Loaded object at {path} is a {type(bundle).__name__}, not a dict bundle.")
     _validate_bundle(bundle)

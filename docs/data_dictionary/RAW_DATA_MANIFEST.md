@@ -99,7 +99,7 @@ Data Strategy, Section 4 BP Methodology, Section 9 Regulatory & Compliance).
 ## 5. Storage Location
 
 All four files live only under this project folder
-(`C:\Users\rnand\Documents\Customer360_Navigator_Enterprise_Suite\data\raw\` and
+(`<PROJECT_ROOT>\data\raw\` and
 `...\data\external\`), per the standing instruction to use no other location on
 this machine. No copies were left in the Downloads source folder's mount other
 than the originals the user provided, and no files were written to any other

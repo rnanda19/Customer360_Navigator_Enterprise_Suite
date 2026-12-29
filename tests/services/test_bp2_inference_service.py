@@ -24,6 +24,7 @@ from fastapi.testclient import TestClient
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import LabelEncoder, OneHotEncoder
+from tests.services.conftest import skip_if_synthetic_ci_fixture
 
 from features.bp2_friction_features import COMPANY_COL, FEATURE_COLS_CATEGORICAL
 from models.model_persistence import save_model_bundle
@@ -255,6 +256,7 @@ def test_real_bp2_champion_bundle_serves_predictions(real_project_root):
             "Real BP2 champion bundle not found - run "
             "bp2_customer_friction_classification_model_persistence.ipynb for real first."
         )
+    skip_if_synthetic_ci_fixture(joblib_path)
     if MODULE_PATH in importlib.sys.modules:
         del importlib.sys.modules[MODULE_PATH]
     module = importlib.import_module(MODULE_PATH)

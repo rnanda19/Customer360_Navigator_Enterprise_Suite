@@ -1,5 +1,11 @@
 # Monitoring
 
+> **v1.2.0:** the full-stack monitoring for all 8 services now lives in `deploy/observability/` (Prometheus scraping
+> each service's open metrics route, 8 unit-tested alert rules, Alertmanager, Grafana) and starts with the root
+> `docker compose up`. The `monitoring/` setup below is kept for scraping the single BP7 Render deployment with an
+> API key.
+
+
 ## Deployment-readiness verdicts (per BP)
 `src/deployment/{bp4,bp5,bp6,bp7,bp8}_readiness_verdict.py` (plus the shared `readiness_verdict.py` for
 BP1-3) are pure, read-only audits — they inspect what's actually on disk and re-derive a verdict, they

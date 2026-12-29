@@ -22,6 +22,7 @@ it - never silently returns a fabricated result.
 
 from __future__ import annotations
 
+import logging
 import os
 from pathlib import Path
 from typing import Any, Optional
@@ -29,7 +30,8 @@ from typing import Any, Optional
 import numpy as np
 from pydantic import BaseModel, Field
 
-from models.model_persistence import load_model_bundle
+from models.model_persistence import ModelIntegrityError, load_model_bundle
+from services.platform_security import INTEGRITY_FAILURES, log, public_path
 
 
 def resolve_project_root(marker_filename: str = "PROJECT_STRUCTURE_LOCKED.md") -> Path:
@@ -82,23 +84,8 @@ class ModelBundleHandle:
         self._load()
 
     def _load(self) -> None:
-        try:
-            self.bundle = load_model_bundle(self.joblib_path)
-        except FileNotFoundError as e:
-            self.error = (
-                f"Model bundle not found at {self.joblib_path}. Run the "
-                f"{self.bp_id}_..._model_persistence.ipynb notebook for real first. ({e})"
-            )
-            return
-        except ValueError as e:
-            self.error = f"Model bundle at {self.joblib_path} failed validation: {e}"
-            return
-        except Exception as e:  # noqa: BLE001 - any corrupt/unreadable bundle (e.g. EOFError on a
-            # zero-byte or truncated file) must degrade to a reported error, never crash startup -
-            # this is the class's own documented guarantee ("Never raises past __init__").
-            self.error = f"Model bundle at {self.joblib_path} could not be loaded: {e}"
-            return
-
+        # The metadata sidecar is read first: its joblib_sha256 (written by the persistence notebook)
+        # is the preferred fingerprint, checked before the bundle is unpickled.
         if self.metadata_path is not None and self.metadata_path.exists():
             import json
 
@@ -107,8 +94,36 @@ class ModelBundleHandle:
                     self.metadata = json.load(f)
             except (OSError, ValueError):
                 # Metadata sidecar is documentation, not required for inference - a missing or
-                # unreadable sidecar must never block a bundle that loaded successfully.
+                # unreadable sidecar must never block a bundle that loads and verifies.
                 self.metadata = None
+        expected = (self.metadata or {}).get("joblib_sha256")
+        notebook = f"{self.bp_id}_..._model_persistence.ipynb"
+        try:
+            self.bundle = load_model_bundle(self.joblib_path, expected_sha256=expected)
+        except FileNotFoundError:
+            self.error = (
+                f"Model bundle not found ({public_path(self.joblib_path)}). "
+                f"Run the {notebook} notebook for real first."
+            )
+        except ModelIntegrityError as e:
+            if "mismatch" in str(e):
+                INTEGRITY_FAILURES.labels(self.bp_id).inc()
+                self.error = "model fingerprint mismatch - file refused"
+            else:
+                self.error = "no fingerprint for the model bundle - refused"
+        except ValueError:
+            self.error = f"Model bundle failed validation. Re-run the {notebook} notebook."
+        except Exception:  # noqa: BLE001 - any corrupt/unreadable bundle (e.g. EOFError on a
+            # zero-byte or truncated file) must degrade to a reported error, never crash startup -
+            # this is the class's own documented guarantee ("Never raises past __init__").
+            self.error = f"Model bundle could not be loaded. Re-run the {notebook} notebook."
+        if self.error:
+            log(logging.ERROR, "MODEL NOT LOADED", service=self.bp_id, reason=self.error)
+            self.metadata = None if self.bundle is None else self.metadata
+
+    def ready(self) -> tuple[bool, Optional[str]]:
+        """For services.platform_security.install_platform: (loaded, public reason)."""
+        return (self.bundle is not None, None if self.bundle is not None else self.error)
 
     @property
     def is_loaded(self) -> bool:
@@ -165,8 +180,8 @@ def build_health_response(handle: ModelBundleHandle) -> HealthResponse:
     return HealthResponse(
         status="ok",
         bp_id=handle.bp_id,
-        champion_model=handle.bundle.get("champion_name"),
-        joblib_path=meta.get("joblib_relative_path", str(handle.joblib_path)),
+        champion_model=(handle.bundle or {}).get("champion_name"),
+        joblib_path=meta.get("joblib_relative_path", public_path(handle.joblib_path)),
         joblib_sha256=meta.get("joblib_sha256"),
         fresh_refit_test_accuracy=meta.get("fresh_refit_test_accuracy"),
         gate5_recorded_test_accuracy=meta.get("gate5_recorded_test_accuracy"),

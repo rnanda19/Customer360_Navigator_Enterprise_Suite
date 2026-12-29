@@ -16,7 +16,7 @@ dropped (this project's standing Gate 2 exit criterion) - and every engineered c
 documented in feature_lineage_table() below.
 
 This module is import-only shared logic (HYPER). It performs no I/O side effects at import time
-and is never executed by Claude - only the user runs it, in their own environment, per the
+and is never executed by the authoring assistant - only the user runs it, in their own environment, per the
 project's execution-boundary rule.
 
 Public functions:

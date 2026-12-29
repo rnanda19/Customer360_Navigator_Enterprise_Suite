@@ -1,7 +1,7 @@
 [1m============================= test session starts =============================[0m
 platform win32 -- Python 3.13.14, pytest-9.1.1, pluggy-1.6.0 -- C:\Anaconda3\envs\home_credit_env\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\rnand\Documents\Customer360_Navigator_Enterprise_Suite
+rootdir: <PROJECT_ROOT>
 configfile: pytest.ini
 plugins: anyio-4.14.2, cov-7.1.0
 [1mcollecting ... [0mcollected 193 items

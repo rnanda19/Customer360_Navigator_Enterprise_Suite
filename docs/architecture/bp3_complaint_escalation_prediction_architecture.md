@@ -107,7 +107,7 @@ vs. combined Older-American+Servicemember 44.55%) despite comparatively balanced
 | `/predict` | POST | `intervention_required` prediction + probability, `BP3PredictResponse` |
 
 Module: `src/services/bp3_inference_service.py`. Port **8003**. `test_real_bp3_champion_bundle_serves_predictions`
-genuinely runs and passes against the real bundle (verified this session in the cloud sandbox
+genuinely runs and passes against the real bundle (verified this pass in the cloud sandbox
 against a staged copy of the real device file).
 
 ### 5.3 Docker (Hardening Step 5)

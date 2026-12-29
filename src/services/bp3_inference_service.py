@@ -47,6 +47,7 @@ from features.bp3_escalation_features import (  # noqa: E402
     FEATURE_COLS_CATEGORICAL,
 )
 from models.model_persistence import predict_bp3  # noqa: E402
+from services.platform_security import install_platform, record_decision  # noqa: E402
 from services.service_auth import require_api_key  # noqa: E402
 from services.service_common import (  # noqa: E402
     HealthResponse,
@@ -85,6 +86,12 @@ app = FastAPI(
     "real structured CFPB fields.",
     version="0.1.0",
     lifespan=lifespan,
+)
+
+install_platform(
+    app,
+    service=BP_ID,
+    ready=lambda: _handle.ready() if _handle is not None else (False, "starting"),
 )
 
 
@@ -177,6 +184,8 @@ def predict(request: BP3PredictRequest):
         )
     ]
 
+    for pred in predictions:
+        record_decision(BP_ID, "escalate" if pred.predicted_label == 1 else "no_escalate")
     return BP3PredictResponse(
         champion_model=_handle.bundle["champion_name"],
         predictions=predictions,

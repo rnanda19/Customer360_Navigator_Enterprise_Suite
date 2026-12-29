@@ -1,8 +1,8 @@
 # Deploying BP7 as a real public API (Render.com free tier)
 
 This is a real deployment guide for `src/services/bp7_decision_engine_service.py`, BP7's
-Customer Navigator Decision Engine. Claude cannot create the Render account or click "Deploy"
-for you (account creation and any external service configuration are outside Claude's
+Customer Navigator Decision Engine. The authoring assistant cannot create the Render account or click "Deploy"
+for you (account creation and any external service configuration are outside the authoring assistant's
 execution boundary on this project) — this document is the exact, real set of steps to do it
 yourself. Everything below reflects the actual Dockerfile, compose file, and service code
 already in this repo; nothing here is aspirational.
@@ -42,8 +42,8 @@ to Render, so most of the manual console steps below are pre-filled for you:
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/tree/main)
 
 Clicking it takes you to Render, where **you** sign in or create an account, review the one
-service Render found in `render.yaml`, and approve it — Claude cannot do any part of that step
-for you (account creation and clicking "Approve" are both outside Claude's execution boundary on
+service Render found in `render.yaml`, and approve it — the authoring assistant cannot do any part of that step
+for you (account creation and clicking "Approve" are both outside the authoring assistant's execution boundary on
 this project). The only thing you still have to type in yourself is your real `C360_API_KEY`
 (and optionally `C360_GIT_COMMIT`) — `render.yaml` deliberately leaves those blank
 (`sync: false`) rather than storing a secret in this repo, so Render's own dashboard prompts you
@@ -86,7 +86,7 @@ the fully manual path below configures the identical service by hand.
    exact failure mode for real — `actions/checkout@v4` without `lfs: true` checked out the
    pointer, BP7's own `/health`/`/model-info` correctly (if confusingly) reported
    `status: "not_configured"` with a real HTTP 200, and the job still reported overall success.
-   `.github/workflows/docker-verify.yml` now sets `lfs: true` on checkout and runs a dedicated,
+   `.github/workflows/docker-verify.yml` (folded into `ci.yml` in 1.2.0) now sets `lfs: true` on checkout and runs a dedicated,
    no-placeholder-fallback validation step (exact byte size, sha256, schema, row count) before
    building BP7's image at all — a missing or invalid real artifact now fails the CI job outright,
    the same signal you'd want before trusting a Render deploy. Separately, the real LFS object's
@@ -96,7 +96,7 @@ the fully manual path below configures the identical service by hand.
    file, not the pointer.
 
    **Bandwidth note:** GitHub's free plan includes 10 GiB/month of Git LFS bandwidth. With
-   `lfs: true` now set, every `docker-verify.yml` run (it currently triggers on every push and
+   `lfs: true` now set, every `docker-verify.yml` (folded into the `containers` job of `ci.yml` in 1.2.0) run (it currently triggers on every push and
    pull request) downloads the real ~540MB object again, which is roughly 19 runs before that
    free monthly quota is used up. If this repo pushes more often than that in a month, either
    narrow the workflow's trigger (e.g. `paths:` filtering, or `workflow_dispatch` for on-demand

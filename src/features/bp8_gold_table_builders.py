@@ -12,7 +12,7 @@ and none of them read raw CFPB/BANKING77 row-level narrative text or a demograph
 field (`Tags`, `ZIP code`) as an output dimension.
 
 This module is import-only shared logic (HYPER). It performs no I/O side effects at import
-time and is never executed by Claude - only the user runs it, in their own environment (via
+time and is never executed by the authoring assistant - only the user runs it, in their own environment (via
 the BP8 Gate 2 orchestrator notebook that imports it), per the project's execution-boundary
 rule.
 

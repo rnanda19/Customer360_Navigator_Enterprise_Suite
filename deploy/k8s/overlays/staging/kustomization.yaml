@@ -1,0 +1,146 @@
+# Staging overlay: same images and controls as production in its own namespace, one replica each, its own hostname.
+# Every release is deployed here first and smoke-tested before production (.github/workflows/deploy.yml).
+#   kubectl create namespace customer360-staging
+#   kubectl create secret generic c360-api-keys -n customer360-staging --from-literal=C360_API_KEY=<secret>
+#   kubectl apply -k deploy/k8s/overlays/staging
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: customer360-staging
+resources:
+  - ../../base
+replicas:
+  - name: c360-bp1-inference-service
+    count: 1
+  - name: c360-bp2-inference-service
+    count: 1
+  - name: c360-bp3-inference-service
+    count: 1
+  - name: c360-bp4-decision-service
+    count: 1
+  - name: c360-bp5-driver-service
+    count: 1
+  - name: c360-bp6-resolution-service
+    count: 1
+  - name: c360-bp7-decision-engine-service
+    count: 1
+  - name: c360-activation-service
+    count: 1
+images:
+  - name: ghcr.io/rnanda19/c360-bp1-inference-service
+    newTag: 1.2.0
+  - name: ghcr.io/rnanda19/c360-bp2-inference-service
+    newTag: 1.2.0
+  - name: ghcr.io/rnanda19/c360-bp3-inference-service
+    newTag: 1.2.0
+  - name: ghcr.io/rnanda19/c360-bp4-decision-service
+    newTag: 1.2.0
+  - name: ghcr.io/rnanda19/c360-bp5-driver-service
+    newTag: 1.2.0
+  - name: ghcr.io/rnanda19/c360-bp6-resolution-service
+    newTag: 1.2.0
+  - name: ghcr.io/rnanda19/c360-bp7-decision-engine-service
+    newTag: 1.2.0
+  - name: ghcr.io/rnanda19/c360-activation-service
+    newTag: 1.2.0
+patches:
+  - target: {kind: Ingress, name: c360-services}
+    patch: |-
+      - {op: replace, path: /spec/tls/0/hosts/0, value: customer360-staging.example.com}
+      - {op: replace, path: /spec/tls/0/secretName, value: customer360-staging-tls}
+      - {op: replace, path: /spec/rules/0/host, value: customer360-staging.example.com}
+  - target: {kind: HorizontalPodAutoscaler, name: c360-bp1-inference-service}
+    patch: |-
+      - {op: replace, path: /spec/minReplicas, value: 1}
+      - {op: replace, path: /spec/maxReplicas, value: 3}
+  - target: {kind: PodDisruptionBudget, name: c360-bp1-inference-service}
+    patch: |-
+      - {op: replace, path: /spec/minAvailable, value: 0}
+  - target: {kind: Deployment, name: c360-bp1-inference-service}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: C360_RATE_LIMIT_RPS, value: "20"}
+  - target: {kind: HorizontalPodAutoscaler, name: c360-bp2-inference-service}
+    patch: |-
+      - {op: replace, path: /spec/minReplicas, value: 1}
+      - {op: replace, path: /spec/maxReplicas, value: 3}
+  - target: {kind: PodDisruptionBudget, name: c360-bp2-inference-service}
+    patch: |-
+      - {op: replace, path: /spec/minAvailable, value: 0}
+  - target: {kind: Deployment, name: c360-bp2-inference-service}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: C360_RATE_LIMIT_RPS, value: "20"}
+  - target: {kind: HorizontalPodAutoscaler, name: c360-bp3-inference-service}
+    patch: |-
+      - {op: replace, path: /spec/minReplicas, value: 1}
+      - {op: replace, path: /spec/maxReplicas, value: 3}
+  - target: {kind: PodDisruptionBudget, name: c360-bp3-inference-service}
+    patch: |-
+      - {op: replace, path: /spec/minAvailable, value: 0}
+  - target: {kind: Deployment, name: c360-bp3-inference-service}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: C360_RATE_LIMIT_RPS, value: "20"}
+  - target: {kind: HorizontalPodAutoscaler, name: c360-bp4-decision-service}
+    patch: |-
+      - {op: replace, path: /spec/minReplicas, value: 1}
+      - {op: replace, path: /spec/maxReplicas, value: 3}
+  - target: {kind: PodDisruptionBudget, name: c360-bp4-decision-service}
+    patch: |-
+      - {op: replace, path: /spec/minAvailable, value: 0}
+  - target: {kind: Deployment, name: c360-bp4-decision-service}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: C360_RATE_LIMIT_RPS, value: "20"}
+  - target: {kind: HorizontalPodAutoscaler, name: c360-bp5-driver-service}
+    patch: |-
+      - {op: replace, path: /spec/minReplicas, value: 1}
+      - {op: replace, path: /spec/maxReplicas, value: 3}
+  - target: {kind: PodDisruptionBudget, name: c360-bp5-driver-service}
+    patch: |-
+      - {op: replace, path: /spec/minAvailable, value: 0}
+  - target: {kind: Deployment, name: c360-bp5-driver-service}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: C360_RATE_LIMIT_RPS, value: "20"}
+  - target: {kind: HorizontalPodAutoscaler, name: c360-bp6-resolution-service}
+    patch: |-
+      - {op: replace, path: /spec/minReplicas, value: 1}
+      - {op: replace, path: /spec/maxReplicas, value: 3}
+  - target: {kind: PodDisruptionBudget, name: c360-bp6-resolution-service}
+    patch: |-
+      - {op: replace, path: /spec/minAvailable, value: 0}
+  - target: {kind: Deployment, name: c360-bp6-resolution-service}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: C360_RATE_LIMIT_RPS, value: "20"}
+  - target: {kind: HorizontalPodAutoscaler, name: c360-bp7-decision-engine-service}
+    patch: |-
+      - {op: replace, path: /spec/minReplicas, value: 1}
+      - {op: replace, path: /spec/maxReplicas, value: 3}
+  - target: {kind: PodDisruptionBudget, name: c360-bp7-decision-engine-service}
+    patch: |-
+      - {op: replace, path: /spec/minAvailable, value: 0}
+  - target: {kind: Deployment, name: c360-bp7-decision-engine-service}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: C360_RATE_LIMIT_RPS, value: "20"}
+  - target: {kind: HorizontalPodAutoscaler, name: c360-activation-service}
+    patch: |-
+      - {op: replace, path: /spec/minReplicas, value: 1}
+      - {op: replace, path: /spec/maxReplicas, value: 3}
+  - target: {kind: PodDisruptionBudget, name: c360-activation-service}
+    patch: |-
+      - {op: replace, path: /spec/minAvailable, value: 0}
+  - target: {kind: Deployment, name: c360-activation-service}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: C360_RATE_LIMIT_RPS, value: "20"}

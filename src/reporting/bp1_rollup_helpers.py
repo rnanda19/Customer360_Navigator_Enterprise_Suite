@@ -20,7 +20,7 @@ Standing rules this module follows:
     that are not otherwise covered by a chart, so nothing from any gate is left out.
   - WARP: matplotlib figures are built once per figure and reused (rendered to a shared in-memory
     PNG buffer) across the DOCX and PPTX exports, never rebuilt per document.
-  - This module performs no I/O side effects at import time and is never executed by Claude - only
+  - This module performs no I/O side effects at import time and is never executed by the authoring assistant - only
     the user's own notebook run calls it, per the project's execution-boundary rule. No synthetic-
     fixture dry-run of this module is performed either, per the user's explicit instruction -
     verification of this module is limited to static source-level checks (ast.parse, compile,
@@ -213,7 +213,7 @@ def build_smart_suggestions(bundle: dict[str, Any]) -> list[dict[str, str]]:
                     "of real CV wall-clock time - by far the most expensive candidate for the worst result."
                 ),
                 "measurable": f"Target: either a mean F1-macro above the weakest currently-passing candidate "
-                f"({gate3_cv_df[gate3_cv_df['status']=='OK']['mean_f1_macro'].nsmallest(2).max():.3f}) "
+                f"({gate3_cv_df[gate3_cv_df['status'] == 'OK']['mean_f1_macro'].nsmallest(2).max():.3f}) "
                 "after the fix, or a documented decision to drop this candidate from future benchmarks.",
                 "timebound": "Before the next BP1 model refresh cycle.",
                 "owner_placeholder": "ML engineering owner - assign.",

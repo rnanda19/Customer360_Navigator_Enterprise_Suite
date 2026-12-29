@@ -281,7 +281,7 @@ def _check_model_persistence_block(project_root: Path, bp_config: dict, config_y
     )
 
     try:
-        bundle = load_model_bundle(bundle_path)
+        bundle = load_model_bundle(bundle_path, expected_sha256=recorded_sha256)
         checks.append(
             CheckResult(
                 "joblib_bundle_loads_and_passes_contract",

@@ -117,7 +117,7 @@ def _safe(value: Any) -> Any:
     """Same real defensive guard bp1-4_rollup_helpers.py carry (Lesson: BP1's first real run hit
     openpyxl.utils.exceptions.IllegalCharacterError on a gate6 pytest_summary_line carrying ANSI
     color-escape control bytes - re-confirmed present in BP5's own real gate6_governance_summary.json
-    this session). Strips ANSI escape codes then openpyxl-illegal control characters from any
+    this pass). Strips ANSI escape codes then openpyxl-illegal control characters from any
     string value before it is written to a workbook cell; non-strings pass through unchanged."""
     if isinstance(value, str):
         value = _ANSI_ESCAPE_RE.sub("", value)

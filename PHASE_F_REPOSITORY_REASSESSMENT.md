@@ -1,3 +1,7 @@
+> **Historical record** (kept unedited for provenance, sanitised 2026-12-29: machine paths, usernames and
+> authoring-tool wording removed). It describes the repository as it was at the time of writing; workflow names,
+> service counts and controls it mentions may since have changed - see CHANGELOG.md (1.2.0) and SECURITY.md.
+
 # Phase F — Repository Reassessment (Master Engineering Directive)
 
 **Baseline commit:** `3283c29de78da6f1e53bc7d75f9fc10dc1d4352f` (confirmed `git log -1`, HEAD, pushed,

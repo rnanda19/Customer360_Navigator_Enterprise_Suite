@@ -1,3 +1,7 @@
+> **Historical record** (kept unedited for provenance, sanitised 2026-12-29: machine paths, usernames and
+> authoring-tool wording removed). It describes the repository as it was at the time of writing; workflow names,
+> service counts and controls it mentions may since have changed - see CHANGELOG.md (1.2.0) and SECURITY.md.
+
 # Lessons Learned - Applied From AMEX RiskIQ & Home Credit RiskIQ
 
 Real bugs and real fixes from the two prior platform builds, consolidated into standing rules for every
@@ -139,7 +143,7 @@ benchmark), it was dry-run against a small synthetic fixture (fake text/category
 real schema, a fake project tree with the real shared `src/` modules and real config files) in an isolated
 sandbox - not the user's real machine, not real project data. This is checkpoint (a) of the project's own
 two-checkpoint verification standard ("a real, schema-matched synthetic-fixture execution - not a syntax
-check"), which earlier BP1 notebooks this session had skipped in favor of static checks alone. The dry-run
+check"), which earlier BP1 notebooks this pass had skipped in favor of static checks alone. The dry-run
 surfaced three real bugs that ast.parse/pyflakes/nbformat.validate all passed cleanly:
 1. `polars.read_csv(...).to_pandas()` raises `ModuleNotFoundError: No module named 'pyarrow'` when pyarrow
    is not installed - a real risk on this project, since `hardware_benchmark_summary.json`'s own live
@@ -169,7 +173,7 @@ the class of real API-usage bug that a syntax check cannot.
 **Context**: Building BP1 Gate 4 (Statistical Validation & Explainability) — paired significance test
 (champion vs runner-up on identical CV folds), bootstrap CI, 77-class one-vs-rest macro ROC-AUC, and SHAP
 explainability. Verified per the standing methodology (Lesson #15): source audit, then a synthetic-fixture
-dry-run in Claude's own isolated sandbox — never the user's real machine or data — before delivery.
+dry-run in the authoring assistant's own isolated sandbox — never the user's real machine or data — before delivery.
 
 **Bug 1 — undefined paired t-test on exactly-tied fold scores.** The fixture's champion and runner-up scored
 an identical 1.0 on every CV fold, making the t-test's variance term zero; `scipy.stats.ttest_rel` returned
@@ -271,7 +275,7 @@ by `.replace_strict(mapping, default=...)` in polars 1.0.0 — `.replace()` stil
 in production — this was a forward-looking hardening finding, not a bug report.
 
 **Why this needed a decision, not a silent fix:** the project's standing sensitivity to unauthorized changes to
-already-verified, already real-run-confirmed code (explicit user instruction earlier this session) meant this
+already-verified, already real-run-confirmed code (explicit user instruction earlier this pass) meant this
 could not be patched without asking first, even though the fix was mechanical. Reported to the user with both
 options (fix now vs. track as an open item); user chose fix now.
 
@@ -280,7 +284,7 @@ options (fix now vs. track as an open item); user chose fix now.
 `pl.read_csv` calls, `load_cfpb_with_bucket`'s `pl.scan_csv`), `.replace(mapping, default=X)` →
 `.replace_strict(mapping, default=X)` (2 sites: `cfpb_bucket_expr`, `load_banking77_with_bucket`'s bucket_expr).
 
-**Verification before touching the real file:** patched an exact copy in Claude's cloud sandbox first, then ran
+**Verification before touching the real file:** patched an exact copy in the authoring assistant's cloud sandbox first, then ran
 the full 52-test Gate 6 pytest suite with `-W error::DeprecationWarning` (fails any test that still emits a
 polars DeprecationWarning) — 46 passed / 6 skipped (the 6 skips are `test_gate_artifacts.py`'s real-artifact
 checks, which correctly skip with no project root present in the sandbox), zero warnings. Confirmed
@@ -415,7 +419,7 @@ declined to investigate and chose to proceed to Gate 4, since champion selection
 remained a recorded open item until this fix.
 
 **Root cause (sandbox-reproduced, not guessed):** using the exact real `CATBOOST_KWARGS` construction from
-`src/features/bp2_friction_features.py`'s `make_candidates()`, Claude reproduced the identical error in its own
+`src/features/bp2_friction_features.py`'s `make_candidates()`, the authoring assistant reproduced the identical error in its own
 cloud sandbox, then diagnosed it directly: `CatBoostClassifier.get_params()['cat_features']` returns a
 newly-built list object on every single call — verified directly, two `get_params()` calls on the same
 untouched, never-mutated model instance return list objects that are equal in value but not the same object
@@ -441,7 +445,7 @@ bug, since it never calls `clone()`) construct CatBoost identically — one sour
 (HYPER). Every other candidate's code path is untouched.
 
 **Verification before touching the real file:** the manual-CV replacement logic was first verified mechanically
-in Claude's own sandbox against a small hand-built frame (never presented as a real result) to confirm it
+in the authoring assistant's own sandbox against a small hand-built frame (never presented as a real result) to confirm it
 executes without hitting `clone()` and returns correctly-shaped scores. The patch itself was then applied to the
 real notebook via a Python script performing exact string replacements guarded by
 `assert content.count(old) == 1` per edit (5/5 anchors matched exactly once — never hand-retyped from memory),
@@ -487,7 +491,7 @@ feature. This was surfaced to the user before the decision was made, not discove
 updated to match (6 candidate-count/catboost-specific test edits: `USES_RAW_CATEGORICAL` assertion,
 `make_candidates()` call sites' now-dropped parameter, the 6-models test renamed to 5, and the
 catboost-specific parameter test deleted outright since that candidate no longer exists). All 20
-tests in this file were run for real in Claude's own cloud sandbox against the exact patched module
+tests in this file were run for real in the authoring assistant's own cloud sandbox against the exact patched module
 and test files staged from the device (legitimate pre-delivery verification per this project's
 standing policy - never presented as a real-run confirmation, which remains the user's own real
 `pytest tests/ -v` run) - **20 passed, 0 failed**. `pyflakes` on both patched files reported only
@@ -546,7 +550,7 @@ hardcoded assertion did. **Fix:** rewrote the check to `len(_embedded_json["gate
 ["gate3_failed_candidates_detail"]) == _embedded_json["kpis"]["n_gate3_failed_candidates"]` — a
 real data-integrity check (the dashboard's represented count must exactly match the real KPI
 count) instead of a hardcoded-existence check, correct whether that count is 0 or N. Verified in
-Claude's own sandbox with 4 mock cases (0/0 pass, 1/1 pass, 1 KPI vs 0 represented correctly
+The authoring assistant's own sandbox with 4 mock cases (0/0 pass, 1/1 pass, 1 KPI vs 0 represented correctly
 fails — catches a dropped failure, 0 KPI vs 1 represented correctly fails — catches fabricated
 content) before delivery — the check still catches real integrity problems in both directions, it
 just no longer assumes a failure must exist. Diff-reviewed against a preserved backup

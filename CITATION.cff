@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you refer to this suite or its methods, please cite it as below."
+title: "Customer360 Navigator: complaint, friction and journey intelligence with model governance, secured service APIs and MLOps"
+type: software
+authors:
+  - given-names: Nandagopal
+    alias: rnanda19
+version: 1.2.0
+date-released: "2026-12-29"
+license-url: "https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/blob/main/LICENSE"
+repository-code: "https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite"
+url: "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/"
+keywords: [complaint analytics, CFPB, Banking77, intent classification, fairness, disparate impact, GenAI, model risk management, MLOps]
+references:
+  - type: data
+    title: "Consumer Complaint Database"
+    authors:
+      - name: "Consumer Financial Protection Bureau"
+    url: "https://www.consumerfinance.gov/data-research/consumer-complaints/"
+  - type: data
+    title: "BANKING77"
+    authors:
+      - family-names: Casanueva
+        given-names: Iñigo
+      - family-names: Temčinas
+        given-names: Tadas
+      - family-names: Gerz
+        given-names: Daniela
+      - family-names: Henderson
+        given-names: Matthew
+      - family-names: Vulić
+        given-names: Ivan
+    url: "https://huggingface.co/datasets/PolyAI/banking77"
+    year: 2020

@@ -99,7 +99,7 @@ Deliberately standalone (does not import `src/services/service_common.py`).
 
 Standalone module `src/deployment/bp4_readiness_verdict.py` (not an extension of the shared
 `readiness_verdict.py` — BP4's Parquet-index shape doesn't fit that module's joblib-bundle design).
-Independently re-run this session against the real staged artifact:
+Independently re-run this pass against the real staged artifact:
 **`artifact_ready: YES`, `service_ready: YES`**, all substantive checks PASS, service's own 18/18
 unit tests pass.
 

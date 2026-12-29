@@ -12,7 +12,7 @@ but never actually applied because it was set after the heavy imports had alread
 This module never guesses at hardware — every number it uses either comes from
 configs/resource_limits.yaml (ceilings, explicitly flagged [ASSUMPTION] where unconfirmed) or
 from a live psutil/os reading taken at call time. It performs no execution of BPs and is never
-run by Claude — only imported and called by the user's own notebook runs.
+run by the authoring assistant — only imported and called by the user's own notebook runs.
 
 Public functions:
   resolve_project_root(marker_filename="PROJECT_STRUCTURE_LOCKED.md") -> Path

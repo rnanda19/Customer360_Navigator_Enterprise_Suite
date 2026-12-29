@@ -1,4 +1,49 @@
-# Security
+# Security policy
+
+## Supported versions
+| Version | Supported |
+|---|---|
+| 1.2.x (main) | ✅ security fixes |
+| < 1.2 | ❌ upgrade to 1.2 |
+
+## Reporting a vulnerability
+Please **do not open a public issue**. Use GitHub's private reporting: **Security → Report a vulnerability** on this
+repository. You will get an acknowledgement within 5 working days and a fix or a documented decision within 30 days.
+
+## What protects this platform (v1.2.0)
+| Layer | Control |
+|---|---|
+| Code | CodeQL (`codeql.yml`) on every push and pull request; black/isort/flake8/ruff; blocking mypy on the shared serving platform; bandit; pre-commit with gitleaks |
+| Dependencies | pip-audit on every requirements file, weekly; grouped monthly Dependabot for pip, GitHub Actions and the 8 base images (majors ignored); dependency review on pull requests |
+| Attack testing | OWASP ZAP active scan of all 8 running service containers on every pull request; High findings fail the build |
+| Repository | Trivy scan for vulnerabilities, secrets and misconfiguration; gitleaks over the full history; OpenSSF Scorecard; third-party actions pinned by commit |
+| Model files | every joblib bundle is SHA-256 checked (metadata `joblib_sha256`, `<bundle>.sha256` sidecar or `C360_MODEL_SHA256`) **before** it is unpickled; a mismatch or a missing fingerprint is refused, `/ready` answers 503 and the `C360ModelIntegrityFailure` alert fires |
+| Container | base image pinned by digest; non-root uid/gid 10001; read-only root filesystem (tmpfs for `/tmp` and `/app/governance`); all Linux capabilities dropped; seccomp RuntimeDefault; one Uvicorn worker per container |
+| Supply chain | every release image signed keylessly with Sigstore cosign and the signature verified in the same run; SLSA build provenance attested; SBOM attached; Kubernetes bundles pinned to the digests; Kyverno admits only images signed by this repository's release workflow |
+| Runtime | named, rotatable `X-API-Key` keys (`C360_API_KEYS="client-a:key1,client-b:key2"` plus `C360_API_KEY` as client `default`; Vault via `C360_SECRETS_PROVIDER=vault`), constant-time comparison over every key; per-client token-bucket rate limit (`C360_RATE_LIMIT_RPS`, default 50/s, 429 + `Retry-After`) plus 100 requests/s at the ingress; batch limits; security headers incl. Content-Security-Policy and Cross-Origin-Resource-Policy; `X-Request-ID`; TLS at the ingress; default-deny NetworkPolicy |
+| Data and logs | raw data never committed; JSON logs carry request id, route, status and latency - never request bodies, feature values, keys or client names (per-client counts exist only in Prometheus metrics); public error reasons never contain absolute paths or exception text; BP6 screens narratives for PII before any GenAI call |
+
+Open routes (no key): `/`, `/health`, `/ready`, `/metrics` (BP7: `/metrics/platform`). Incident handling for each
+alert, key rotation and rollback: [docs/RUNBOOK.md](docs/RUNBOOK.md).
+
+## Accepted advisories
+Advisories with **no fixed release** that were assessed and accepted. Each is ignored by name only (`.trivyignore`,
+`pip-audit --ignore-vuln`) and re-checked whenever Dependabot proposes an upgrade.
+
+| Advisory | Package | Why it does not apply here | Reviewed |
+|---|---|---|---|
+| CVE-2026-92786 | lightgbm | Needs a crafted model file. LightGBM is only a screened benchmark candidate in the gate notebooks; it is in no service image and never loads an outside model file. | 2026-12-29 |
+| CVE-2026-137940 | pillow (indirect, via matplotlib / python-pptx) | Needs `ImageMath` on a crafted image. No service reads images; the report notebooks only write charts they drew themselves. | 2026-12-29 |
+
+Fixed in 1.2.0: black 24.10.0 (PYSEC-2026-2120, PYSEC-2026-2121, CVE-2026-114134) upgraded to 26.10.1.
+
+---
+
+## Historical record (written 2026-09-26 to 2026-11-02, kept unedited for provenance)
+The sections below describe the controls as they were added before v1.2.0. Where they differ from the table above
+(for example "only BP7 has a rate limiter", "one shared secret", "`/` and `/health` are the only open routes"),
+the table above is current.
+
 
 ## Static analysis
 `bandit` runs in CI on every push across `src/` and `tests/`. Current real result: **0 findings**

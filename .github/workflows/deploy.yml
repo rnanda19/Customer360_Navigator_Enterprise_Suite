@@ -1,0 +1,153 @@
+name: Deploy
+# After a successful release: staging first (smoke test of all 8 services), then production behind a manual approval
+# (GitHub environment "production"), with an automatic rollback if the production smoke test fails. A Render deploy
+# of BP7 runs when its hook is configured. Each target is skipped, with a notice, until its secrets exist.
+#
+# Secrets (Settings -> Secrets and variables -> Actions):
+#   KUBE_CONFIG_STAGING, KUBE_CONFIG_PRODUCTION  kubeconfig files (base64) for the two clusters or namespaces
+#   C360_SMOKE_KEY                               an API key the smoke test may use on staging and production
+#   RENDER_DEPLOY_HOOK_URL                       Render "Deploy Hook" of the c360-bp7-decision-engine service
+# Variables: STAGING_URL, PRODUCTION_URL (ingress base URL; service N is served under /bpN, the Activation Layer
+#            under /activation), RENDER_URL (public HTTPS address of the BP7 Render service)
+#
+# Trust: this workflow never checks out or runs code from the release tag. The smoke test runs from the default
+# branch, and the Kubernetes manifests are the digest-pinned assets the Release workflow attached to the release -
+# so the deployed images are the signed ones, whatever the tag contains.
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to deploy, e.g. v1.2.0"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  SERVICES: "bp1 bp2 bp3 bp4 bp5 bp6 bp7 activation"
+  DEPLOYMENTS: >-
+    c360-bp1-inference-service c360-bp2-inference-service c360-bp3-inference-service c360-bp4-decision-service
+    c360-bp5-driver-service c360-bp6-resolution-service c360-bp7-decision-engine-service c360-activation-service
+
+jobs:
+  resolve:
+    name: Which release
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.t.outputs.tag }}
+    steps:
+      - id: t
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          RUN_TAG: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          tag="${INPUT_TAG:-$RUN_TAG}"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::not a release tag: $tag"; exit 1; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  staging:
+    name: Staging (Kubernetes)
+    needs: resolve
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v7  # default branch: the trusted smoke-test script, not the tag's code
+        with: {persist-credentials: false}
+      - name: Deploy the digest-pinned staging bundle from the release
+        id: deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG_STAGING }}
+          TAG: ${{ needs.resolve.outputs.tag }}
+        run: |
+          if [ -z "$KUBE_CONFIG" ]; then
+            echo "::notice::KUBE_CONFIG_STAGING is not set - staging deploy skipped"; echo "skipped=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "$KUBE_CONFIG" | base64 -d > "$RUNNER_TEMP/kubeconfig"; export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          gh release download "$TAG" -p customer360-k8s-staging.yaml -D "$RUNNER_TEMP"
+          kubectl apply -f "$RUNNER_TEMP/customer360-k8s-staging.yaml"
+          for d in $DEPLOYMENTS; do kubectl -n customer360-staging rollout status "deployment/$d" --timeout=300s; done
+      - name: Smoke test staging (all 8 services)
+        if: steps.deploy.outputs.skipped != 'true'
+        env:
+          URL: ${{ vars.STAGING_URL }}
+          KEY: ${{ secrets.C360_SMOKE_KEY }}
+        run: for s in $SERVICES; do python3 scripts/smoke_test.py --service "$s" --url "$URL/$s" --key "$KEY"; done
+
+  production:
+    name: Production (Kubernetes, manual approval)
+    needs: [resolve, staging]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v7  # default branch: the trusted smoke-test script, not the tag's code
+        with: {persist-credentials: false}
+      - name: Deploy the digest-pinned production bundle from the release
+        id: deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG_PRODUCTION }}
+          TAG: ${{ needs.resolve.outputs.tag }}
+        run: |
+          if [ -z "$KUBE_CONFIG" ]; then
+            echo "::notice::KUBE_CONFIG_PRODUCTION is not set - production deploy skipped"; echo "skipped=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "$KUBE_CONFIG" | base64 -d > "$RUNNER_TEMP/kubeconfig"; export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          gh release download "$TAG" -p customer360-k8s.yaml -D "$RUNNER_TEMP"
+          kubectl apply -f "$RUNNER_TEMP/customer360-k8s.yaml"
+          for d in $DEPLOYMENTS; do kubectl -n customer360 rollout status "deployment/$d" --timeout=600s; done
+      - name: Smoke test production (all 8 services)
+        if: steps.deploy.outputs.skipped != 'true'
+        env:
+          URL: ${{ vars.PRODUCTION_URL }}
+          KEY: ${{ secrets.C360_SMOKE_KEY }}
+        run: for s in $SERVICES; do python3 scripts/smoke_test.py --service "$s" --url "$URL/$s" --key "$KEY"; done
+      - name: Roll back if the smoke test failed
+        if: failure() && steps.deploy.outputs.skipped != 'true'
+        env:
+          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG_PRODUCTION }}
+        run: |
+          echo "$KUBE_CONFIG" | base64 -d > "$RUNNER_TEMP/kubeconfig"; export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          for d in $DEPLOYMENTS; do
+            kubectl -n customer360 rollout undo "deployment/$d"
+            kubectl -n customer360 rollout status "deployment/$d" --timeout=600s
+          done
+          echo "::error::production smoke test failed - rolled back to the previous version"
+
+  render:
+    name: Render (public BP7 demo)
+    needs: resolve
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7  # default branch: the trusted smoke-test script, not the tag's code
+        with: {persist-credentials: false}
+      - name: Trigger the Render deploy and wait for the new version
+        id: deploy
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          URL: ${{ vars.RENDER_URL }}
+        run: |
+          if [ -z "$HOOK" ] || [ -z "$URL" ]; then
+            echo "::notice::RENDER_DEPLOY_HOOK_URL or RENDER_URL is not set - Render deploy skipped"; echo "skipped=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          sleep 60
+          for i in $(seq 1 60); do curl -fs "$URL/ready" > /dev/null && exit 0; sleep 10; done
+          echo "::error::Render service did not become ready in 10 minutes"; exit 1
+      - name: Smoke test Render
+        if: steps.deploy.outputs.skipped != 'true'
+        env:
+          URL: ${{ vars.RENDER_URL }}
+          KEY: ${{ secrets.C360_SMOKE_KEY }}
+        run: python3 scripts/smoke_test.py --service bp7 --url "$URL" --key "$KEY"

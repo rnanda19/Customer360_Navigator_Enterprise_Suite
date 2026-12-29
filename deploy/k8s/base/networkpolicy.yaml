@@ -1,0 +1,29 @@
+# Default deny; the services accept traffic only from the ingress controller, Prometheus and each other
+# (the Activation Layer is called by BP7-driven workflows inside the namespace).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: customer360
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ingress-monitoring-and-namespace
+  namespace: customer360
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/part-of: customer360
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: ingress-nginx}
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: monitoring}
+        - podSelector:
+            matchLabels: {app.kubernetes.io/part-of: customer360}

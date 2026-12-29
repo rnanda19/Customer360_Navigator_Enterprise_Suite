@@ -44,7 +44,7 @@ Standing rules this module follows:
     module's report functions produce is computed live against the real CFPB file - none are
     asserted from DATA_PROFILE_REPORT.md or policy.json without re-measuring.
   - This module is import-only shared logic (HYPER). It performs no I/O side effects at import
-    time and is never executed by Claude - only the user runs it, per the execution-boundary rule.
+    time and is never executed by the authoring assistant - only the user runs it, per the execution-boundary rule.
 
 Public functions:
   intervention_target_expr()                          -> list[pl.Expr]

@@ -29,6 +29,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import LabelEncoder
+from tests.services.conftest import skip_if_synthetic_ci_fixture
 
 from models.model_persistence import save_model_bundle
 from monitoring import prediction_monitor
@@ -327,6 +328,7 @@ def test_real_bp1_champion_bundle_serves_predictions(real_project_root, tmp_path
             "Real BP1 champion bundle not found - run "
             "bp1_customer_intent_classification_model_persistence.ipynb for real first."
         )
+    skip_if_synthetic_ci_fixture(joblib_path)
     if MODULE_PATH in importlib.sys.modules:
         del importlib.sys.modules[MODULE_PATH]
     module = importlib.import_module(MODULE_PATH)

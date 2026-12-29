@@ -171,6 +171,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import io
 import logging
 import os
 import subprocess
@@ -201,6 +202,7 @@ from prometheus_client.platform_collector import PlatformCollector
 from prometheus_client.process_collector import ProcessCollector
 from pydantic import BaseModel, Field
 
+from services.platform_security import install_platform, public_path, record_decision
 from services.service_auth import API_KEY_ENV_VAR, require_api_key
 
 BP_ID = "bp7"
@@ -318,26 +320,33 @@ class DecisionEngineHandle:
         self.schema_columns: Optional[list[str]] = None
         self.summary: Optional[dict[str, Any]] = None
         self.error: Optional[str] = None
+        self.row_index: Optional[Any] = None
+        self.row_index_failed = False
         self._load()
 
     def _load(self) -> None:
         if not self.records_csv_path.exists():
             self.error = (
-                f"{self.records_csv_path} does not exist. Run BP7 Gate 5 for real first "
+                f"{public_path(self.records_csv_path)} does not exist. Run BP7 Gate 5 for real first "
                 "(bp7_customer_navigator_decision_engine_g5_decision_layer_reporting.ipynb)."
             )
             return
         if not self.summary_json_path.exists():
-            self.error = f"{self.summary_json_path} does not exist. Run BP7 Gate 5 for real first."
+            self.error = (
+                f"{public_path(self.summary_json_path)} does not exist. Run BP7 Gate 5 for real first."
+            )
             return
 
         try:
             schema_probe = pl.scan_csv(self.records_csv_path).limit(0).collect()
         except Exception as e:  # noqa: BLE001 - any parse failure means "not loaded", never a crash
-            self.error = f"Gate 5 records CSV at {self.records_csv_path} failed schema probe: {e}"
+            logger.error("BP7 Gate 5 records CSV failed schema probe (%s)", type(e).__name__)
+            self.error = f"Gate 5 records CSV ({public_path(self.records_csv_path)}) failed its schema probe."
             return
         if "Complaint ID" not in schema_probe.columns:
-            self.error = f"{self.records_csv_path} is missing the required 'Complaint ID' column."
+            self.error = (
+                f"{public_path(self.records_csv_path)} is missing the required 'Complaint ID' column."
+            )
             return
 
         import json
@@ -346,7 +355,8 @@ class DecisionEngineHandle:
             with open(self.summary_json_path, "r", encoding="utf-8") as f:
                 summary = json.load(f)
         except (OSError, ValueError) as e:
-            self.error = f"Gate 5 summary JSON at {self.summary_json_path} failed to load: {e}"
+            logger.error("BP7 Gate 5 summary JSON failed to load (%s)", type(e).__name__)
+            self.error = f"Gate 5 summary JSON ({public_path(self.summary_json_path)}) failed to load."
             return
 
         self.schema_columns = list(schema_probe.columns)
@@ -697,6 +707,8 @@ async def lifespan(app: FastAPI):
         _default_records_csv_path(project_root), _default_summary_json_path(project_root)
     )
     _update_static_gauges(_handle)
+    if _handle.is_loaded:
+        _row_index(_handle)
     SERVICE_UPTIME_SECONDS.set_function(lambda: time.monotonic() - _SERVICE_STARTED_AT_MONOTONIC)
 
     interval = _self_test_metrics_interval_seconds()
@@ -722,6 +734,19 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+
+def _platform_ready() -> tuple[bool, Optional[str]]:
+    if _handle is None:
+        return False, "starting"
+    if not _handle.is_loaded:
+        return False, _handle.error
+    return True, None
+
+
+# BP7's own /metrics is an older authenticated JSON route (kept for compatibility); the shared,
+# open Prometheus exposition for the platform metrics lives at /metrics/platform here.
+install_platform(app, service="bp7", ready=_platform_ready, metrics_path="/metrics/platform")
 
 
 # ---------------------------------------------------------------------------
@@ -1161,23 +1186,110 @@ def _row_to_record(row: dict[str, Any]) -> DecisionRecord:
     )
 
 
-def _fetch_complaint_row(handle: DecisionEngineHandle, complaint_id: int) -> Optional[dict[str, Any]]:
-    """One real, per-request lazy-scan point lookup against the real Gate 5 CSV - never an eager
-    full-file load (see module docstring)."""
+class _RowOffsetIndex:
+    """v1.2.0 latency fix: a sorted Complaint ID -> byte-offset index over the real Gate 5 CSV,
+    built once at startup (two lean passes: the ID column through Polars, newline offsets through
+    NumPy), so a point lookup reads and parses ONE line instead of scanning all ~540 MB per request.
+    Memory: two int64 arrays (~16 MB for 1,048,575 rows) - still never an eager full-file load.
+
+    Exactness: the line is parsed by Polars with the SAME schema the lazy scan infers, and the
+    parsed Complaint ID is checked against the requested one; any disagreement (or a file whose
+    newline count does not match its row count, e.g. quoted embedded newlines) disables the index
+    and falls back to the original lazy scan - never a wrong record. C360_BP7_ROW_INDEX=0 turns it off."""
+
+    def __init__(self, path: Path) -> None:
+        import numpy as np
+
+        self.path = path
+        self.schema = pl.scan_csv(path).collect_schema()
+        ids = pl.scan_csv(path).select(pl.col("Complaint ID")).collect()["Complaint ID"].to_numpy()
+        newlines = []
+        offset = 0
+        with open(path, "rb") as fh:
+            while True:
+                chunk = fh.read(64 * 1024 * 1024)
+                if not chunk:
+                    break
+                newlines.append(np.flatnonzero(np.frombuffer(chunk, dtype=np.uint8) == 10) + offset)
+                offset += len(chunk)
+        nl = np.concatenate(newlines) if newlines else np.array([], dtype=np.int64)
+        n = len(ids)
+        if len(nl) not in (n, n + 1) or n == 0:
+            raise ValueError("newline count does not match the row count - index disabled")
+        self.header = Path(path).open("rb").read(int(nl[0]) + 1)
+        starts = nl[:n] + 1
+        ends = np.append(nl[1:], offset)[:n]
+        order = np.argsort(ids, kind="stable")
+        self.ids_sorted = ids[order]
+        self.starts = starts[order]
+        self.ends = ends[order]
+        self._np = np
+
+    def get(self, complaint_id: int) -> Optional[dict[str, Any]]:
+        np = self._np
+        j = int(np.searchsorted(self.ids_sorted, complaint_id, side="left"))
+        if j >= len(self.ids_sorted) or int(self.ids_sorted[j]) != complaint_id:
+            return None
+        start, end = int(self.starts[j]), int(self.ends[j])
+        with open(self.path, "rb") as fh:
+            fh.seek(start)
+            line = fh.read(end - start)
+        frame = pl.read_csv(io.BytesIO(self.header + line), schema=self.schema)
+        if frame.height != 1 or int(frame["Complaint ID"][0]) != complaint_id:
+            raise LookupError("row index disagreed with the file")
+        return frame.row(0, named=True)
+
+
+def _row_index(handle: DecisionEngineHandle) -> Optional[_RowOffsetIndex]:
+    if os.environ.get("C360_BP7_ROW_INDEX", "1") == "0":
+        return None
+    index = getattr(handle, "row_index", None)
+    if index is None and not getattr(handle, "row_index_failed", False):
+        try:
+            index = _RowOffsetIndex(handle.records_csv_path)
+            handle.row_index = index
+        except Exception as exc:  # noqa: BLE001 - the lazy scan below stays the exact fallback
+            handle.row_index_failed = True
+            logger.warning("BP7 row index disabled (%s); using per-request lazy scan", type(exc).__name__)
+            return None
+    return index
+
+
+def _scan_complaint_row(handle: DecisionEngineHandle, complaint_id: int) -> Optional[dict[str, Any]]:
+    """The original per-request lazy-scan point lookup against the real Gate 5 CSV - the exact
+    reference the row index is checked against in tests."""
     match = pl.scan_csv(handle.records_csv_path).filter(pl.col("Complaint ID") == complaint_id).collect()
     if match.height == 0:
         return None
     return match.row(0, named=True)
 
 
+def _fetch_complaint_row(handle: DecisionEngineHandle, complaint_id: int) -> Optional[dict[str, Any]]:
+    """Point lookup: through the startup row index when available, else the lazy scan."""
+    index = _row_index(handle)
+    if index is not None:
+        try:
+            return index.get(complaint_id)
+        except LookupError:
+            handle.row_index = None
+            handle.row_index_failed = True
+    return _scan_complaint_row(handle, complaint_id)
+
+
 def _fetch_complaint_rows_batch(
     handle: DecisionEngineHandle, complaint_ids: list[int]
 ) -> dict[int, dict[str, Any]]:
-    """Batch form of `_fetch_complaint_row`, used by `/score` and `/decision`: ONE real lazy-scan
-    filtered with `Complaint ID.is_in(complaint_ids)` rather than one scan per id - real, on-disk
-    values only, still never an eager full-file load of the ~540MB/1,048,575-row CSV."""
+    """Batch form of `_fetch_complaint_row`, used by `/score` and `/decision`: indexed lookups when
+    the row index is available, else ONE lazy scan filtered with `Complaint ID.is_in(...)`."""
     if not complaint_ids:
         return {}
+    if _row_index(handle) is not None:
+        found = {}
+        for cid in dict.fromkeys(complaint_ids):
+            row = _fetch_complaint_row(handle, cid)
+            if row is not None:
+                found[cid] = row
+        return found
     matches = (
         pl.scan_csv(handle.records_csv_path).filter(pl.col("Complaint ID").is_in(complaint_ids)).collect()
     )
@@ -1427,6 +1539,7 @@ def decide(complaint_id: int = PathParam(..., description="Real, unique CFPB 'Co
     LOOKUP_VOLUME_TOTAL.labels(endpoint="decide", found="true").inc()
     record = _row_to_record(row)
     RECOMMENDED_ACTION_SERVED_TOTAL.labels(recommended_action=record.recommended_action).inc()
+    record_decision("bp7", "intervene" if record.intervention_flag else "standard")
     return record
 
 

@@ -25,7 +25,7 @@ a model. Building a "bp6" entry into any of the other three modules would mean f
 artifact-readiness concept BP6 does not have - unacceptable under this project's zero-fabrication
 rule - so this module instead audits exactly what BP6's own real, already-committed evidence
 actually is, under notebooks/bp6_genai_resolution_assistant/artifacts/ (NOT gitignored - see
-.gitignore - so these are real, already-committed evidence, not something a Claude session
+.gitignore - so these are real, already-committed evidence, not something an authoring session
 generates), the exact same "read the real committed artifacts directly" shape
 bp5_readiness_verdict.py itself already established.
 

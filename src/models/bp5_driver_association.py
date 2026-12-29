@@ -47,7 +47,7 @@ nothing here is estimated, assumed, or synthesized. Association only, never caus
 own structural disclaimer, reproduced below and carried through every function's real output).
 
 This module is import-only shared logic (HYPER, matching every other src/ module in this project).
-It performs no I/O side effects at import time and is never executed by Claude - only the user
+It performs no I/O side effects at import time and is never executed by the authoring assistant - only the user
 runs the notebook that imports it, per this project's standing execution-boundary rule.
 """
 

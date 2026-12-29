@@ -1,1 +1,14 @@
+* text=auto eol=lf
+# data files are kept byte-for-byte as the notebooks wrote them (some are CRLF)
+*.csv -text
+*.ipynb linguist-language=Jupyter\ Notebook
+*.html linguist-generated=true
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.pbix binary
+*.parquet binary
+*.png binary
+*.joblib binary
+# BP7 Gate 5 full-population decision records (542,882,377 bytes) live in Git LFS - keep this line last
 notebooks/bp7_customer_navigator_decision_engine/artifacts/gate5_full_population_decision_records.csv filter=lfs diff=lfs merge=lfs -text

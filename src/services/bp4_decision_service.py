@@ -31,6 +31,7 @@ endpoint below takes the key as query parameters, never path segments.
 
 from __future__ import annotations
 
+import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -40,6 +41,7 @@ import polars as pl
 from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
+from services.platform_security import install_platform, log, public_path
 from services.service_auth import require_api_key
 
 BP_ID = "bp4"
@@ -107,7 +109,7 @@ class DecisionArtifactHandle:
     def _load(self) -> None:
         if not self.parquet_path.exists():
             self.error = (
-                f"Decision-artifact Parquet index not found at {self.parquet_path}. Run the "
+                f"Decision-artifact Parquet index not found ({public_path(self.parquet_path)}). Run the "
                 f"{self.bp_id}_customer_journey_analytics_decision_artifact_persistence.ipynb "
                 "notebook for real first."
             )
@@ -115,7 +117,8 @@ class DecisionArtifactHandle:
         try:
             self.frame = pl.read_parquet(self.parquet_path)
         except Exception as e:  # noqa: BLE001 - any parquet-read failure means "not loaded", never a crash
-            self.error = f"Decision-artifact Parquet index at {self.parquet_path} failed to load: {e}"
+            log(logging.ERROR, "BP4 artifact failed to load", service="bp4", error_type=type(e).__name__)
+            self.error = f"Decision-artifact Parquet index ({public_path(self.parquet_path)}) failed to load."
             return
 
         missing_cols = [c for c in CLUSTER_KEY if c not in self.frame.columns]
@@ -165,6 +168,17 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+
+def _platform_ready() -> tuple[bool, Optional[str]]:
+    if _handle is None:
+        return False, "starting"
+    if not _handle.is_loaded:
+        return False, _handle.error
+    return True, None
+
+
+install_platform(app, service="bp4", ready=_platform_ready)
 
 
 class DecisionHealthResponse(BaseModel):

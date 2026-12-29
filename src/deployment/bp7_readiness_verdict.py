@@ -32,7 +32,7 @@ unmodified. Building a "bp7" entry into any of the other four modules would mean
 artifact-readiness concept BP7 does not have - unacceptable under this project's zero-fabrication
 rule - so this module instead audits exactly what BP7's own real, already-committed evidence
 actually is, under notebooks/bp7_customer_navigator_decision_engine/artifacts/ (NOT gitignored -
-see .gitignore - so these are real, already-committed evidence, not something a Claude session
+see .gitignore - so these are real, already-committed evidence, not something an authoring session
 generates), the exact same "read the real committed artifacts directly" shape
 bp5_readiness_verdict.py and bp6_readiness_verdict.py already established.
 
