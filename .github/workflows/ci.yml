@@ -164,7 +164,7 @@ jobs:
         if: matrix.lfs
         id: lfs
         run: echo "oid=$(sed -n 's/^oid sha256://p' "$BP7_CSV")" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         if: matrix.lfs
         with:
           path: .git/lfs/objects
