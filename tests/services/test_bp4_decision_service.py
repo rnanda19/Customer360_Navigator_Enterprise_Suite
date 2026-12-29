@@ -21,6 +21,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 from fastapi.testclient import TestClient
+from tests.services.conftest import skip_if_synthetic_ci_fixture
 
 MODULE_PATH = "services.bp4_decision_service"
 TEST_API_KEY = "test-api-key-for-ci"
@@ -324,6 +325,7 @@ def test_real_bp4_decision_artifact_serves_queries(real_project_root):
             "Real BP4 decision-artifact Parquet index not found - run "
             "bp4_customer_journey_analytics_decision_artifact_persistence.ipynb for real first."
         )
+    skip_if_synthetic_ci_fixture(parquet_path)
     if MODULE_PATH in importlib.sys.modules:
         del importlib.sys.modules[MODULE_PATH]
     module = importlib.import_module(MODULE_PATH)

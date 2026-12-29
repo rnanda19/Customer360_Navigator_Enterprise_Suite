@@ -26,7 +26,7 @@ Standing rules this module follows (identical to bp1_rollup_helpers.py / bp2_rol
     build_disparate_impact_detail() for the real ECOA/Reg B compliance finding new to BP3.
   - WARP: matplotlib figures are built once per figure and reused (rendered to a shared in-memory
     PNG buffer) across the DOCX and PPTX exports, never rebuilt per document.
-  - This module performs no I/O side effects at import time and is never executed by Claude — only
+  - This module performs no I/O side effects at import time and is never executed by the authoring assistant — only
     the user's own notebook run calls it, per the project's execution-boundary rule.
 
 What is genuinely different from BP2's rollup module (not just a find-and-replace):
@@ -1071,7 +1071,7 @@ def write_xlsx_workbook(
     # Same real defensive guard bp1_rollup_helpers.py / bp2_rollup_helpers.py carry (Lesson: BP1's
     # first real run hit openpyxl.utils.exceptions.IllegalCharacterError on gate6's real captured
     # pytest_summary_line, which can carry ANSI color-escape control bytes — confirmed present
-    # again in BP3's own real gate6_governance_summary.json pytest_summary_line this session).
+    # again in BP3's own real gate6_governance_summary.json pytest_summary_line this pass).
     _ILLEGAL_XLSX_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
     _ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*m")
 

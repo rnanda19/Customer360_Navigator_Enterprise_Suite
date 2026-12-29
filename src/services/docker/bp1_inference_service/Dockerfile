@@ -1,94 +1,56 @@
-# Customer360 Navigator - BP1 Customer Intent Classification inference service
-# Hardening Step 5 (Docker packaging). Mirrors this project's own established one-service-
-# one-container pattern (Hardening Step 3: one FastAPI app per problem, independently deployable).
+# Customer360 Navigator - BP1 Customer Intent Classification service image (v1.2.0 platform standard).
 #
-# BUILD CONTEXT: the Customer360_Navigator_Enterprise_Suite project ROOT (not this directory) -
-# this Dockerfile needs PROJECT_STRUCTURE_LOCKED.md, src/, and the REAL persisted model bundle
-# from models/bp1_customer_intent_classification/, all of which live above this file:
+# Build from the REPOSITORY ROOT (this file's .dockerignore sits next to it):
+#   docker build -f src/services/docker/bp1_inference_service/Dockerfile -t c360-bp1-inference-service .
 #
-#   docker build -f src/services/docker/bp1_inference_service/Dockerfile -t c360-bp1-service .
-#
-# REQUIRES Hardening Step 2 to have been run FOR REAL first: this build COPYs the real, already-
-# persisted bp1_champion_pipeline.joblib from your own project tree (models/**/*.joblib is
-# gitignored by design - never something baked in by Claude, always your own real run's output).
-# If that file does not exist yet, this build fails at the COPY step with a clear "not found"
-# error rather than silently shipping a model-less image - run
-# notebooks/bp1_customer_intent_classification/bp1_customer_intent_classification_model_persistence.ipynb
-# for real first.
-#
-# Dependencies below are the real, minimal runtime set for THIS service (grep-verified against
-# src/models/model_persistence.py, src/services/service_common.py, and
-# src/services/bp1_inference_service.py's actual imports, 2026-09-22) - deliberately NOT the full
-# notebook-execution requirements.txt (no spacy/transformers/xgboost/catboost/matplotlib/etc. -
-# BP1's real champion is a plain sklearn Pipeline, so none of those are needed to serve it).
+# Security choices (real, not decorative):
+#   - slim base image pinned by digest (Dependabot proposes new digests; minor/major Python bumps are ignored)
+#   - non-root uid/gid 10001 (matches the Kubernetes securityContext); runs with a read-only root filesystem
+#     (writable /tmp and /app/governance are tmpfs/emptyDir mounts in compose and Kubernetes)
+#   - model bundles are SHA-256 verified before they are unpickled; /ready answers 503 until the real
+#     artifact is loaded and verified (src/services/platform_security.py)
+#   - one Uvicorn worker per container: scale out with replicas, which also keeps the Prometheus counters exact
+#   - API keys (C360_API_KEY and/or named C360_API_KEYS) and GEMINI_API_KEY are run-time secrets, never baked in
+# The real champion bundle (bp1_champion_pipeline.joblib + bp1_model_metadata.json with its joblib_sha256) is
+# gitignored: it exists only where the persistence notebook ran. Without it the service starts and /ready says 503.
 
-# API-key auth added 2026-09-26 (src/services/service_auth.py, see SECURITY.md): this image's
-# dependency list above is UNCHANGED - the new services.service_auth import needs only fastapi
-# (already installed above), nothing new.
+FROM python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
 
-FROM python:3.11-slim
-
-LABEL org.opencontainers.image.title="Customer360 Navigator - BP1 Inference Service"
+LABEL org.opencontainers.image.title="Customer360 Navigator - BP1 Customer Intent Classification"
 LABEL org.opencontainers.image.description="Predicts a BANKING77 customer-intent class from raw complaint text."
+LABEL org.opencontainers.image.source="https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite"
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+    C360_PROJECT_ROOT=/app PYTHONPATH=/app/src
 
 WORKDIR /app
 
-# Non-root service user, created before COPY so every file below can be chowned to it directly -
-# never runs as root inside the container.
-RUN useradd --no-create-home --uid 1000 c360service
+RUN groupadd --gid 10001 c360service \
+    && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin c360service
 
-# System deps: none beyond the base image - scikit-learn/scipy ship prebuilt wheels for this
-# platform, so no compiler toolchain is needed here (keeps the image small, avoids a real class
-# of "works in venv, breaks in Docker" bugs from a missing build-essential).
 RUN pip install --no-cache-dir \
         "fastapi>=0.115" \
         "pydantic>=2.0" \
         "uvicorn>=0.30" \
+        "prometheus-client>=0.20" \
         "joblib>=1.3" \
         "numpy>=1.26" \
         "pandas>=2.2" \
         "scikit-learn>=1.5" \
         "scipy>=1.13"
 
-# The project-root marker: resolve_project_root() (src/services/service_common.py) walks upward
-# from the process cwd looking for this file - never a hardcoded path (the real bug this pattern
-# was built to avoid on a prior hardening pass, documented in service_common.py itself).
-COPY --chown=c360service:c360service PROJECT_STRUCTURE_LOCKED.md ./PROJECT_STRUCTURE_LOCKED.md
+COPY --chown=10001:10001 PROJECT_STRUCTURE_LOCKED.md ./PROJECT_STRUCTURE_LOCKED.md
+COPY --chown=10001:10001 src/ ./src/
+COPY --chown=10001:10001 models/bp1_customer_intent_classification/ ./models/bp1_customer_intent_classification/
 
-# Only the real src/ subpackages this service actually imports (models, services, features) -
-# features/ is BP2's, not BP1's, but src/ is one installable package (pyproject.toml,
-# [tool.setuptools.packages.find] where=["src"]) so copying it whole keeps this Dockerfile honest
-# about the package's real shape rather than hand-picking files that could silently drift out of
-# sync with a future import added to either service.
-COPY --chown=c360service:c360service src/ ./src/
+RUN mkdir -p /app/governance && chown 10001:10001 /app/governance
 
-# The REAL, already-persisted model bundle - see the header comment above. NOT generated by this
-# build, NOT generated by Claude - this is your own real Hardening Step 2 output.
-COPY --chown=c360service:c360service models/bp1_customer_intent_classification/bp1_champion_pipeline.joblib \
-     ./models/bp1_customer_intent_classification/bp1_champion_pipeline.joblib
-COPY --chown=c360service:c360service models/bp1_customer_intent_classification/bp1_model_metadata.json \
-     ./models/bp1_customer_intent_classification/bp1_model_metadata.json
-
-ENV C360_PROJECT_ROOT=/app
-ENV PYTHONPATH=/app/src
-ENV PYTHONUNBUFFERED=1
-
-# Phase G (production monitoring): bp1_inference_service's /predict endpoint now writes real
-# prediction events via src/monitoring/prediction_monitor.py, which appends to
-# governance/prediction_events.jsonl relative to C360_PROJECT_ROOT (/app here). /app itself was
-# created by WORKDIR while still root (root:root, mode 755), and no governance/ directory is
-# COPY'd into the image, so without this step the non-root c360service user hitting /predict
-# would get a real PermissionError on that write - caught by bp1_inference_service.py's own
-# try/except (the response would still succeed) but the monitoring event would then silently
-# never be written. Pre-creating and chowning the directory here closes that gap for real,
-# rather than relying on the endpoint's resilience try/except to paper over it.
-RUN mkdir -p /app/governance && chown c360service:c360service /app/governance
-
-USER c360service
+USER 10001:10001
 
 EXPOSE 8001
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3).status == 200 else 1)"
 
-CMD ["uvicorn", "services.bp1_inference_service:app", "--host", "0.0.0.0", "--port", "8001"]
+CMD ["uvicorn", "services.bp1_inference_service:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "1"]

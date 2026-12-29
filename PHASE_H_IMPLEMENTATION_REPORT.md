@@ -1,3 +1,7 @@
+> **Historical record** (kept unedited for provenance, sanitised 2026-12-29: machine paths, usernames and
+> authoring-tool wording removed). It describes the repository as it was at the time of writing; workflow names,
+> service counts and controls it mentions may since have changed - see CHANGELOG.md (1.2.0) and SECURITY.md.
+
 # Phase H — Centralized Model Serving Contracts: Implementation Report
 
 **Status:** Complete. **Prior commit:** `c7a05b1` (Phase G). **Part of:** the Master Engineering Directive, executed per the user's standing instruction to proceed through all phases without re-prompting.

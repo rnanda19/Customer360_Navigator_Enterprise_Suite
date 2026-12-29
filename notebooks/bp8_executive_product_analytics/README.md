@@ -1,6 +1,6 @@
 # BP8 - Executive/Product Analytics (Power BI Gold Layer) - notebooks
 
-**All 3 real gates (Gate 1, Gate 2, Gate 3) real-run confirmed.** No further Claude-authored gate exists for this BP - the interactive `.pbix` itself is an explicit human, Power BI Desktop step (Master Plan Section 19), never a notebook deliverable.
+**All 3 real gates (Gate 1, Gate 2, Gate 3) real-run confirmed.** No further assistant-authored gate exists for this BP - the interactive `.pbix` itself is an explicit human, Power BI Desktop step (Master Plan Section 19), never a notebook deliverable.
 
 Aggregates Gold-layer outputs from BP1-7 into Power BI-ready KPI tables. No predictive target, no classifier, no GenAI call - explicitly never treated as "a ninth modeling problem."
 

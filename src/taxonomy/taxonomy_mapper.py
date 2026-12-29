@@ -12,7 +12,7 @@ Standing rules this module follows:
     for the rationale and confidence level behind every bucket). This module never invents a
     mapping inline; it only applies the one already reviewed and versioned in the YAML config.
   - This module is import-only shared logic (HYPER: shared component library). It performs no
-    I/O side effects at import time and is never executed by Claude — only the user runs it, in
+    I/O side effects at import time and is never executed by the authoring assistant — only the user runs it, in
     their own environment, per the project's execution-boundary rule.
 
 Public functions:

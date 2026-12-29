@@ -96,7 +96,7 @@ wiring-check for `/decide` + self-test rather than invoking the service live.
 `RENDER_DEPLOYMENT.md` is a real, fact-checked deployment guide (Render.com free tier, confirmed
 against Render's own published terms as of September 2026) for exactly this service and its
 already-committed Dockerfile. It states plainly that account creation and the actual "Deploy"
-click are outside Claude's execution boundary — this is disclosed as a prepared, real, runnable
+click are outside the authoring assistant's execution boundary — this is disclosed as a prepared, real, runnable
 plan, **not** a live endpoint. As of this document, **no BP1-7 service has been run behind a live
 public endpoint.**
 

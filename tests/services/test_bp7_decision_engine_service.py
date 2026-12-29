@@ -729,6 +729,12 @@ def test_real_bp7_health_and_decide_when_gate5_has_run(real_project_root, monkey
     summary_json = artifacts_dir / "gate5_decision_layer_summary.json"
     if not records_csv.exists() or not summary_json.exists():
         pytest.skip("BP7 Gate 5 has not been run for real yet.")
+    with open(records_csv, "rb") as fh:
+        if fh.read(60).startswith(b"version https://git-lfs.github.com/spec/v1"):
+            # A checkout without `git lfs pull` holds only the ~130-byte pointer, not the real
+            # 542,882,377-byte CSV. The container job in ci.yml pulls the real object and runs the
+            # same end-to-end check against it; here it is an honest skip, never a pass.
+            pytest.skip("BP7 Gate 5 CSV is a Git LFS pointer in this checkout (run `git lfs pull`).")
 
     monkeypatch.setattr(service_module, "resolve_project_root", lambda: real_project_root)
     with TestClient(service_module.app, headers={"X-API-Key": TEST_API_KEY}) as client:
@@ -740,3 +746,35 @@ def test_real_bp7_health_and_decide_when_gate5_has_run(real_project_root, monkey
         self_test = client.get("/decide/self-test", params={"sample_size": 10})
         assert self_test.status_code == 200
         assert self_test.json()["real_external_api_call_made"] is False
+
+
+# ---------------------------------------------------------------------------
+# v1.2.0: the startup row-offset index must return exactly what the lazy scan returns
+# ---------------------------------------------------------------------------
+
+
+def test_row_offset_index_matches_the_lazy_scan_for_every_row(tmp_path, monkeypatch, service_module):
+    monkeypatch.setenv("C360_SELF_TEST_METRICS_INTERVAL_SECONDS", "0")
+    _build_synthetic_prerequisites(tmp_path)
+    monkeypatch.setattr(service_module, "resolve_project_root", lambda: tmp_path)
+    with TestClient(service_module.app, headers={"X-API-Key": TEST_API_KEY}) as client:
+        assert client.get("/ready").status_code == 200
+        handle = service_module._get_handle()
+        index = service_module._row_index(handle)
+        assert index is not None
+        for complaint_id in (1001, 1002, 1003):
+            assert index.get(complaint_id) == service_module._scan_complaint_row(handle, complaint_id)
+        assert index.get(999999) is None
+        assert service_module._scan_complaint_row(handle, 999999) is None
+
+
+def test_row_index_can_be_switched_off_and_the_scan_path_still_serves(tmp_path, monkeypatch, service_module):
+    monkeypatch.setenv("C360_SELF_TEST_METRICS_INTERVAL_SECONDS", "0")
+    monkeypatch.setenv("C360_BP7_ROW_INDEX", "0")
+    _build_synthetic_prerequisites(tmp_path)
+    monkeypatch.setattr(service_module, "resolve_project_root", lambda: tmp_path)
+    with TestClient(service_module.app, headers={"X-API-Key": TEST_API_KEY}) as client:
+        assert service_module._row_index(service_module._get_handle()) is None
+        r = client.get("/decide/1001")
+        assert r.status_code == 200
+        assert r.json()["complaint_id"] == 1001

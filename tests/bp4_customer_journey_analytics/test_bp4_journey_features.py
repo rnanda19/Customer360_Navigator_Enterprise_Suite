@@ -13,6 +13,8 @@ test coverage - previously `pytest tests/` only exercised BP1/BP2/BP3's own test
 
 from __future__ import annotations
 
+from datetime import date
+
 import polars as pl
 
 from features import bp4_journey_features as bjf
@@ -137,10 +139,10 @@ def _tiny_journey_frame():
             "Issue": ["Managing an account"] * 4,
             "Sub-issue": ["Some sub-issue"] * 4,
             "date_received_parsed": [
-                pl.date(2024, 1, 5),
-                pl.date(2024, 1, 20),
-                pl.date(2024, 2, 10),
-                pl.date(2024, 1, 1),
+                date(2024, 1, 5),
+                date(2024, 1, 20),
+                date(2024, 2, 10),
+                date(2024, 1, 1),
             ],
             "complaint_month": ["2024-01", "2024-01", "2024-02", "2024-01"],
             "response_lag_days": [1, 3, 5, 0],

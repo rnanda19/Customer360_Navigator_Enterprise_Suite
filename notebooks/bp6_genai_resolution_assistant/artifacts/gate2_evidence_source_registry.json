@@ -8,7 +8,7 @@
       "n_artifact_files_live": 14,
       "artifacts": [
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\executive_rollup_manifest.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\executive_rollup_manifest.json",
           "exists": true,
           "size_bytes": 1594,
           "modified_at_utc": "2026-09-24T04:02:03.196087+00:00",
@@ -26,7 +26,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate3_champion_test_classification_report.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate3_champion_test_classification_report.json",
           "exists": true,
           "size_bytes": 11790,
           "modified_at_utc": "2026-09-22T05:39:07.975413+00:00",
@@ -115,7 +115,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate3_champion_test_confusion_matrix.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate3_champion_test_confusion_matrix.csv",
           "exists": true,
           "size_bytes": 15314,
           "modified_at_utc": "2026-09-22T05:39:07.975413+00:00",
@@ -202,7 +202,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate3_cv_benchmark_results.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate3_cv_benchmark_results.csv",
           "exists": true,
           "size_bytes": 398,
           "modified_at_utc": "2026-09-22T05:39:06.132601+00:00",
@@ -218,7 +218,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate4_shap_top_features.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate4_shap_top_features.csv",
           "exists": true,
           "size_bytes": 583,
           "modified_at_utc": "2026-09-22T06:05:06.306236+00:00",
@@ -229,7 +229,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate4_statistical_validation.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate4_statistical_validation.json",
           "exists": true,
           "size_bytes": 1095,
           "modified_at_utc": "2026-09-22T06:05:06.306236+00:00",
@@ -261,7 +261,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate5_decision_layer_summary.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate5_decision_layer_summary.json",
           "exists": true,
           "size_bytes": 2070,
           "modified_at_utc": "2026-09-22T06:07:25.482453+00:00",
@@ -291,7 +291,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate5_decision_records.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate5_decision_records.csv",
           "exists": true,
           "size_bytes": 562553,
           "modified_at_utc": "2026-09-22T06:07:25.482453+00:00",
@@ -312,7 +312,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate6_governance_summary.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate6_governance_summary.json",
           "exists": true,
           "size_bytes": 945,
           "modified_at_utc": "2026-09-22T06:25:18.545220+00:00",
@@ -337,7 +337,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate6_notebook_syntax_check_output.log",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate6_notebook_syntax_check_output.log",
           "exists": true,
           "size_bytes": 2377,
           "modified_at_utc": "2026-09-22T06:25:18.545220+00:00",
@@ -345,7 +345,7 @@
           "schema_fingerprint": null
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate6_pytest_output.log",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\gate6_pytest_output.log",
           "exists": true,
           "size_bytes": 7477,
           "modified_at_utc": "2026-09-22T06:25:16.937889+00:00",
@@ -353,7 +353,7 @@
           "schema_fingerprint": null
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\model_inventory_entry.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\model_inventory_entry.json",
           "exists": true,
           "size_bytes": 2092,
           "modified_at_utc": "2026-09-24T07:04:23.196345+00:00",
@@ -399,7 +399,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\policy.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\policy.json",
           "exists": true,
           "size_bytes": 3536,
           "modified_at_utc": "2026-09-22T04:53:54.489040+00:00",
@@ -417,7 +417,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp1_customer_intent_classification\\artifacts\\taxonomy_mapping_coverage_report.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp1_customer_intent_classification\\artifacts\\taxonomy_mapping_coverage_report.csv",
           "exists": true,
           "size_bytes": 687,
           "modified_at_utc": "2026-09-22T04:54:33.532183+00:00",
@@ -439,7 +439,7 @@
       "n_artifact_files_live": 14,
       "artifacts": [
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\executive_rollup_manifest.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\executive_rollup_manifest.json",
           "exists": true,
           "size_bytes": 1638,
           "modified_at_utc": "2026-09-24T04:04:26.788006+00:00",
@@ -458,7 +458,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate2_severity_distribution.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate2_severity_distribution.csv",
           "exists": true,
           "size_bytes": 306,
           "modified_at_utc": "2026-09-22T14:42:51.781240+00:00",
@@ -470,7 +470,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate3_champion_test_classification_report.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate3_champion_test_classification_report.json",
           "exists": true,
           "size_bytes": 1014,
           "modified_at_utc": "2026-09-22T14:58:50.724647+00:00",
@@ -486,7 +486,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate3_champion_test_confusion_matrix.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate3_champion_test_confusion_matrix.csv",
           "exists": true,
           "size_bytes": 195,
           "modified_at_utc": "2026-09-22T14:58:50.727647+00:00",
@@ -500,7 +500,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate3_cv_benchmark_results.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate3_cv_benchmark_results.csv",
           "exists": true,
           "size_bytes": 435,
           "modified_at_utc": "2026-09-22T14:58:29.138750+00:00",
@@ -518,7 +518,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate4_shap_top_features.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate4_shap_top_features.csv",
           "exists": true,
           "size_bytes": 949,
           "modified_at_utc": "2026-09-22T15:35:22.094957+00:00",
@@ -529,7 +529,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate4_statistical_validation.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate4_statistical_validation.json",
           "exists": true,
           "size_bytes": 1139,
           "modified_at_utc": "2026-09-22T15:35:22.091955+00:00",
@@ -562,7 +562,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate5_decision_layer_summary.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate5_decision_layer_summary.json",
           "exists": true,
           "size_bytes": 2959,
           "modified_at_utc": "2026-09-22T15:38:17.744746+00:00",
@@ -592,7 +592,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate5_decision_records.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate5_decision_records.csv",
           "exists": true,
           "size_bytes": 71236537,
           "modified_at_utc": "2026-09-22T15:38:17.742746+00:00",
@@ -613,7 +613,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate6_governance_summary.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate6_governance_summary.json",
           "exists": true,
           "size_bytes": 1036,
           "modified_at_utc": "2026-09-22T15:38:48.432235+00:00",
@@ -640,7 +640,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate6_notebook_syntax_check_output.log",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate6_notebook_syntax_check_output.log",
           "exists": true,
           "size_bytes": 5625,
           "modified_at_utc": "2026-09-22T15:38:48.417230+00:00",
@@ -648,7 +648,7 @@
           "schema_fingerprint": null
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate6_pytest_output.log",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\gate6_pytest_output.log",
           "exists": true,
           "size_bytes": 15561,
           "modified_at_utc": "2026-09-22T15:38:46.757430+00:00",
@@ -656,7 +656,7 @@
           "schema_fingerprint": null
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\model_inventory_entry.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\model_inventory_entry.json",
           "exists": true,
           "size_bytes": 2859,
           "modified_at_utc": "2026-09-24T07:08:56.033106+00:00",
@@ -707,7 +707,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp2_customer_friction_classification\\artifacts\\policy.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp2_customer_friction_classification\\artifacts\\policy.json",
           "exists": true,
           "size_bytes": 8280,
           "modified_at_utc": "2026-09-22T08:40:12.442323+00:00",
@@ -733,7 +733,7 @@
       "n_artifact_files_live": 21,
       "artifacts": [
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\executive_rollup_manifest.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\executive_rollup_manifest.json",
           "exists": true,
           "size_bytes": 1829,
           "modified_at_utc": "2026-09-23T11:19:24.100497+00:00",
@@ -754,7 +754,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate2_feature_lineage.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate2_feature_lineage.csv",
           "exists": true,
           "size_bytes": 2548,
           "modified_at_utc": "2026-09-23T07:04:50.510473+00:00",
@@ -767,7 +767,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate3_champion_test_classification_report.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate3_champion_test_classification_report.json",
           "exists": true,
           "size_bytes": 660,
           "modified_at_utc": "2026-09-23T07:43:50.015466+00:00",
@@ -781,7 +781,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate3_champion_test_confusion_matrix.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate3_champion_test_confusion_matrix.csv",
           "exists": true,
           "size_bytes": 68,
           "modified_at_utc": "2026-09-23T07:43:50.240262+00:00",
@@ -793,7 +793,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate3_cv_benchmark_results.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate3_cv_benchmark_results.csv",
           "exists": true,
           "size_bytes": 529,
           "modified_at_utc": "2026-09-23T07:43:44.560118+00:00",
@@ -813,7 +813,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate3_fairness_aware_retraining_candidate.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate3_fairness_aware_retraining_candidate.json",
           "exists": true,
           "size_bytes": 4489,
           "modified_at_utc": "2026-09-23T23:09:04.272263+00:00",
@@ -842,7 +842,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate3_fairness_aware_retraining_candidate_v2.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate3_fairness_aware_retraining_candidate_v2.json",
           "exists": true,
           "size_bytes": 4870,
           "modified_at_utc": "2026-09-24T03:11:31.885407+00:00",
@@ -877,7 +877,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_calibration_curve.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_calibration_curve.csv",
           "exists": true,
           "size_bytes": 428,
           "modified_at_utc": "2026-09-23T08:44:28.371103+00:00",
@@ -888,7 +888,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_disparate_impact_check.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_disparate_impact_check.csv",
           "exists": true,
           "size_bytes": 271,
           "modified_at_utc": "2026-09-23T08:44:28.378086+00:00",
@@ -902,7 +902,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_disparate_impact_investigation.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_disparate_impact_investigation.json",
           "exists": true,
           "size_bytes": 16495,
           "modified_at_utc": "2026-09-23T18:07:21.062309+00:00",
@@ -922,7 +922,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_disparate_impact_proxy_audit.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_disparate_impact_proxy_audit.json",
           "exists": true,
           "size_bytes": 15732,
           "modified_at_utc": "2026-09-23T18:11:52.837881+00:00",
@@ -942,7 +942,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_shap_top_features.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_shap_top_features.csv",
           "exists": true,
           "size_bytes": 1153,
           "modified_at_utc": "2026-09-23T08:44:28.381558+00:00",
@@ -953,7 +953,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_statistical_validation.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_statistical_validation.json",
           "exists": true,
           "size_bytes": 1597,
           "modified_at_utc": "2026-09-23T08:44:28.369329+00:00",
@@ -993,7 +993,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_threshold_analysis.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate4_threshold_analysis.csv",
           "exists": true,
           "size_bytes": 333,
           "modified_at_utc": "2026-09-23T08:44:28.371103+00:00",
@@ -1007,7 +1007,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate5_decision_layer_summary.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate5_decision_layer_summary.json",
           "exists": true,
           "size_bytes": 4703,
           "modified_at_utc": "2026-09-23T09:13:17.666690+00:00",
@@ -1041,7 +1041,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate5_decision_records.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate5_decision_records.csv",
           "exists": true,
           "size_bytes": 50832895,
           "modified_at_utc": "2026-09-23T09:13:17.653480+00:00",
@@ -1060,7 +1060,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate6_governance_summary.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate6_governance_summary.json",
           "exists": true,
           "size_bytes": 1162,
           "modified_at_utc": "2026-09-23T10:52:03.250267+00:00",
@@ -1089,7 +1089,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate6_notebook_syntax_check_output.log",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate6_notebook_syntax_check_output.log",
           "exists": true,
           "size_bytes": 8013,
           "modified_at_utc": "2026-09-23T10:52:03.143833+00:00",
@@ -1097,7 +1097,7 @@
           "schema_fingerprint": null
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate6_pytest_output.log",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\gate6_pytest_output.log",
           "exists": true,
           "size_bytes": 28703,
           "modified_at_utc": "2026-09-23T10:51:50.724504+00:00",
@@ -1105,7 +1105,7 @@
           "schema_fingerprint": null
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\model_inventory_entry.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\model_inventory_entry.json",
           "exists": true,
           "size_bytes": 2783,
           "modified_at_utc": "2026-09-24T04:36:06.609901+00:00",
@@ -1158,7 +1158,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\policy.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp3_complaint_escalation_prediction\\artifacts\\policy.json",
           "exists": true,
           "size_bytes": 8781,
           "modified_at_utc": "2026-09-23T06:43:07.097813+00:00",
@@ -1184,7 +1184,7 @@
       "n_artifact_files_live": 9,
       "artifacts": [
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp4_customer_journey_analytics\\artifacts\\executive_rollup_manifest.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp4_customer_journey_analytics\\artifacts\\executive_rollup_manifest.json",
           "exists": true,
           "size_bytes": 1533,
           "modified_at_utc": "2026-09-23T16:02:14.118770+00:00",
@@ -1206,7 +1206,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate2_feature_lineage.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate2_feature_lineage.csv",
           "exists": true,
           "size_bytes": 1795,
           "modified_at_utc": "2026-09-23T14:05:46.368784+00:00",
@@ -1219,7 +1219,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate3_benchmark_results.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate3_benchmark_results.csv",
           "exists": true,
           "size_bytes": 494,
           "modified_at_utc": "2026-09-23T14:39:12.407789+00:00",
@@ -1238,7 +1238,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate5_cluster_decision_report.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate5_cluster_decision_report.csv",
           "exists": true,
           "size_bytes": 10198417,
           "modified_at_utc": "2026-09-23T15:00:20.188272+00:00",
@@ -1266,7 +1266,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate5_decision_layer_summary.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate5_decision_layer_summary.json",
           "exists": true,
           "size_bytes": 2299,
           "modified_at_utc": "2026-09-23T15:00:20.192274+00:00",
@@ -1287,7 +1287,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate6_governance_summary.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate6_governance_summary.json",
           "exists": true,
           "size_bytes": 1238,
           "modified_at_utc": "2026-09-23T15:18:29.573650+00:00",
@@ -1316,7 +1316,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate6_notebook_syntax_check_output.log",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate6_notebook_syntax_check_output.log",
           "exists": true,
           "size_bytes": 10209,
           "modified_at_utc": "2026-09-23T15:18:29.556372+00:00",
@@ -1324,7 +1324,7 @@
           "schema_fingerprint": null
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate6_pytest_output.log",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp4_customer_journey_analytics\\artifacts\\gate6_pytest_output.log",
           "exists": true,
           "size_bytes": 33508,
           "modified_at_utc": "2026-09-23T15:18:25.971610+00:00",
@@ -1332,7 +1332,7 @@
           "schema_fingerprint": null
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp4_customer_journey_analytics\\artifacts\\policy.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp4_customer_journey_analytics\\artifacts\\policy.json",
           "exists": true,
           "size_bytes": 9146,
           "modified_at_utc": "2026-09-23T13:53:52.046163+00:00",
@@ -1358,7 +1358,7 @@
       "n_artifact_files_live": 21,
       "artifacts": [
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\executive_rollup_manifest.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\executive_rollup_manifest.json",
           "exists": true,
           "size_bytes": 1374,
           "modified_at_utc": "2026-09-24T11:23:27.941005+00:00",
@@ -1382,7 +1382,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate2_driver_field_lineage.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate2_driver_field_lineage.csv",
           "exists": true,
           "size_bytes": 3584,
           "modified_at_utc": "2026-09-24T07:35:10.571519+00:00",
@@ -1395,7 +1395,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_barred_field_diagnostics.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_barred_field_diagnostics.json",
           "exists": true,
           "size_bytes": 4141,
           "modified_at_utc": "2026-09-24T08:32:00.473863+00:00",
@@ -1409,7 +1409,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_champion_coefficients_outcome_1_intervention_required.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_champion_coefficients_outcome_1_intervention_required.csv",
           "exists": true,
           "size_bytes": 27003,
           "modified_at_utc": "2026-09-24T08:32:06.566859+00:00",
@@ -1421,7 +1421,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_champion_coefficients_outcome_2_timely_response_failure.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_champion_coefficients_outcome_2_timely_response_failure.csv",
           "exists": true,
           "size_bytes": 26793,
           "modified_at_utc": "2026-09-24T08:32:12.983944+00:00",
@@ -1433,7 +1433,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_champion_held_out_performance.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_champion_held_out_performance.json",
           "exists": true,
           "size_bytes": 388,
           "modified_at_utc": "2026-09-24T08:32:12.985943+00:00",
@@ -1444,7 +1444,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_chi_square_cramers_v.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_chi_square_cramers_v.csv",
           "exists": true,
           "size_bytes": 1543,
           "modified_at_utc": "2026-09-24T08:31:54.086110+00:00",
@@ -1463,7 +1463,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_company_freq_univariate_logistic.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_company_freq_univariate_logistic.json",
           "exists": true,
           "size_bytes": 1619,
           "modified_at_utc": "2026-09-24T08:31:58.348199+00:00",
@@ -1474,7 +1474,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_log_odds_ratio_by_category.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_log_odds_ratio_by_category.csv",
           "exists": true,
           "size_bytes": 200893,
           "modified_at_utc": "2026-09-24T08:31:54.618727+00:00",
@@ -1498,7 +1498,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_shap_top_features_outcome_1_intervention_required.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_shap_top_features_outcome_1_intervention_required.csv",
           "exists": true,
           "size_bytes": 1397,
           "modified_at_utc": "2026-09-24T08:32:17.836490+00:00",
@@ -1509,7 +1509,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_shap_top_features_outcome_2_timely_response_failure.csv",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate3_shap_top_features_outcome_2_timely_response_failure.csv",
           "exists": true,
           "size_bytes": 1455,
           "modified_at_utc": "2026-09-24T08:32:17.845486+00:00",
@@ -1520,7 +1520,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate4_bootstrap_ci.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate4_bootstrap_ci.json",
           "exists": true,
           "size_bytes": 1165,
           "modified_at_utc": "2026-09-24T08:55:04.056205+00:00",
@@ -1531,7 +1531,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate4_calibration_curve.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate4_calibration_curve.json",
           "exists": true,
           "size_bytes": 3332,
           "modified_at_utc": "2026-09-24T08:55:04.156230+00:00",
@@ -1542,7 +1542,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate4_confusion_matrix.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate4_confusion_matrix.json",
           "exists": true,
           "size_bytes": 828,
           "modified_at_utc": "2026-09-24T08:55:04.165229+00:00",
@@ -1553,7 +1553,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate5_prioritized_root_cause_report_outcome_1_intervention_required.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate5_prioritized_root_cause_report_outcome_1_intervention_required.json",
           "exists": true,
           "size_bytes": 58686,
           "modified_at_utc": "2026-09-24T10:33:33.874753+00:00",
@@ -1575,7 +1575,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate5_prioritized_root_cause_report_outcome_2_timely_response_failure.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate5_prioritized_root_cause_report_outcome_2_timely_response_failure.json",
           "exists": true,
           "size_bytes": 59100,
           "modified_at_utc": "2026-09-24T10:33:33.877756+00:00",
@@ -1597,7 +1597,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate5_udaap_language_check.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate5_udaap_language_check.json",
           "exists": true,
           "size_bytes": 785,
           "modified_at_utc": "2026-09-24T10:33:33.878753+00:00",
@@ -1617,7 +1617,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate6_governance_summary.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate6_governance_summary.json",
           "exists": true,
           "size_bytes": 1255,
           "modified_at_utc": "2026-09-24T11:15:03.640960+00:00",
@@ -1645,7 +1645,7 @@
           ]
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate6_notebook_syntax_check_output.log",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate6_notebook_syntax_check_output.log",
           "exists": true,
           "size_bytes": 6750,
           "modified_at_utc": "2026-09-24T11:15:03.631295+00:00",
@@ -1653,7 +1653,7 @@
           "schema_fingerprint": null
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate6_pytest_output.log",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\gate6_pytest_output.log",
           "exists": true,
           "size_bytes": 48762,
           "modified_at_utc": "2026-09-24T11:15:00.904882+00:00",
@@ -1661,7 +1661,7 @@
           "schema_fingerprint": null
         },
         {
-          "path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\policy.json",
+          "path": "<PROJECT_ROOT>\\notebooks\\bp5_root_cause_driver_analytics\\artifacts\\policy.json",
           "exists": true,
           "size_bytes": 16209,
           "modified_at_utc": "2026-09-24T07:16:13.838082+00:00",

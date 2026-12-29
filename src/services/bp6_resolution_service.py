@@ -50,6 +50,7 @@ from typing import Any, Optional
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from services.platform_security import install_platform, public_path
 from services.service_auth import require_api_key
 
 BP_ID = "bp6"
@@ -111,10 +112,10 @@ class ResolutionAssistantHandle:
         gate4_trace_path = artifacts_dir / "gate4_explainability_trace.json"
 
         if not pii_csv.exists():
-            self.error = f"{pii_csv} does not exist. Run BP6 Gate 2 for real first."
+            self.error = f"{public_path(pii_csv)} does not exist. Run BP6 Gate 2 for real first."
             return
         if not gate4_trace_path.exists():
-            self.error = f"{gate4_trace_path} does not exist. Run BP6 Gate 4 for real first."
+            self.error = f"{public_path(gate4_trace_path)} does not exist. Run BP6 Gate 4 for real first."
             return
 
         import json
@@ -124,7 +125,7 @@ class ResolutionAssistantHandle:
         eligible_buckets = tuple(entry["bucket"] for entry in gate4_trace)
         if not eligible_buckets:
             self.error = (
-                f"{gate4_trace_path} contains zero real cross-corpus-hit buckets — Gate 5/6 "
+                f"{public_path(gate4_trace_path)} contains zero real cross-corpus-hit buckets — Gate 5/6 "
                 "cannot select a grounded narrative sample. Re-run BP6 Gate 4 for real."
             )
             return
@@ -133,8 +134,10 @@ class ResolutionAssistantHandle:
             citations, citation_lookup = retrieve_headline_evidence_bundle(
                 self.project_root, upstream_bp_ids=UPSTREAM_BP_IDS
             )
-        except FileNotFoundError as e:
-            self.error = str(e)
+        except FileNotFoundError:
+            self.error = (
+                "An upstream BP1-BP5 evidence artifact is missing. Run their Gate 7 notebooks for real first."
+            )
             return
 
         self.pii_screened_csv_path = pii_csv
@@ -174,6 +177,17 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+
+def _platform_ready() -> tuple[bool, Optional[str]]:
+    if _handle is None:
+        return False, "starting"
+    if not _handle.is_loaded:
+        return False, _handle.error
+    return True, None
+
+
+install_platform(app, service="bp6", ready=_platform_ready)
 
 
 class HealthResponse(BaseModel):
@@ -333,6 +347,35 @@ def health():
         gemini_api_key_present=key_present,
         gemini_model_override=model_override,
     )
+
+
+@app.get("/evidence", tags=["evidence"], dependencies=[Depends(require_api_key)])
+def evidence(source_bp: Optional[str] = None):
+    """Read-only list of the real evidence citations (read from BP1-BP5's committed Gate 7
+    manifests at startup) that every /resolve answer must cite. No external call, no GenAI -
+    the cheap authenticated route the smoke and load tests exercise, and the MCP server's
+    evidence tool."""
+    handle = _get_handle()
+    if not handle.is_loaded:
+        raise HTTPException(status_code=503, detail=f"BP6 resolution assistant is not loaded: {handle.error}")
+    items = [c for c in handle.citations if source_bp is None or c.get("source_bp") == source_bp]
+    return {
+        "n_evidence_citations": len(items),
+        "upstream_bp_ids": list(UPSTREAM_BP_IDS),
+        "citations": [
+            {
+                k: c.get(k)
+                for k in (
+                    "evidence_id",
+                    "source_bp",
+                    "source_gate",
+                    "source_field_or_metric",
+                    "extracted_value",
+                )
+            }
+            for c in items
+        ],
+    }
 
 
 @app.post(

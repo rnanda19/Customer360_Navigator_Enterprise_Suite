@@ -1,5 +1,6 @@
 [flake8]
-# Line-length matches [tool.black] in pyproject.toml (110) - not black's own 88 default, and not
+# Line length: black formats to 110 (pyproject.toml); flake8 and ruff allow up to 120 (v1.2.0 standard).
+# Originally: line-length matched [tool.black] in pyproject.toml (110) - not black's own 88 default, and not
 # flake8's own 79 default. 110 was chosen as the real, already-observed maximum line length
 # across this project's own pre-existing, real-run-confirmed src/ files (109 chars in
 # taxonomy_mapper.py and bp1_intent_classifier.py, both predating this hardening pass) plus a
@@ -8,5 +9,9 @@
 # already-confirmed code. E203 (whitespace before ':') and W503 (line break before binary
 # operator) are black's own deliberate style choices, incompatible with flake8's defaults by
 # design - the standard, documented black+flake8 pairing.
-max-line-length = 110
+max-line-length = 120
 extend-ignore = E203, W503
+# HTML/CSS/SVG templates of the generated site and architecture diagram are long by nature.
+per-file-ignores =
+    scripts/build_site.py: E501
+    docs/architecture/build_architecture.py: E501

@@ -27,6 +27,7 @@ from fastapi.testclient import TestClient
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import OneHotEncoder
+from tests.services.conftest import skip_if_synthetic_ci_fixture
 
 from features.bp3_escalation_features import COMPANY_COL, FEATURE_COLS_CATEGORICAL
 from models.model_persistence import save_model_bundle
@@ -256,6 +257,7 @@ def test_real_bp3_champion_bundle_serves_predictions(real_project_root):
             "Real BP3 champion bundle not found - run "
             "bp3_complaint_escalation_prediction_model_persistence.ipynb for real first."
         )
+    skip_if_synthetic_ci_fixture(joblib_path)
     if MODULE_PATH in importlib.sys.modules:
         del importlib.sys.modules[MODULE_PATH]
     module = importlib.import_module(MODULE_PATH)

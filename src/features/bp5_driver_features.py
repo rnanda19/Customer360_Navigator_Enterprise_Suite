@@ -32,7 +32,7 @@ Standing rules this module follows:
     none are asserted from BP5 Gate 1's policy.json without re-measuring (Gate 2's own notebook
     performs that drift cross-check; this module only computes the live numbers).
   - This module is import-only shared logic (HYPER). It performs no I/O side effects at import
-    time and is never executed by Claude - only the user runs it, per the execution-boundary rule.
+    time and is never executed by the authoring assistant - only the user runs it, per the execution-boundary rule.
 
 Public functions:
   outcome_1_target_expr()                               -> list[pl.Expr]

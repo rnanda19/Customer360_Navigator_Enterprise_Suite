@@ -124,7 +124,26 @@ skips = ["B101", "B404"]
 # than producing hundreds of unrelated "cannot find implementation" errors that would drown out
 # genuine issues in this project's own code.
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.12"
+mypy_path = "src"
+explicit_package_bases = true
+follow_imports = "silent"
+# Blocking gate (ci.yml): the shared serving platform (gateway, auth, model integrity) and the v1.2.0 operations
+# code. The rest of src/ (per-service route modules, report generators, readiness verdicts) is type-checked in a
+# separate step whose findings are reported but not yet blocking - see CHANGELOG 1.2.0.
+files = [
+    "src/services/platform_security.py",
+    "src/services/service_auth.py",
+    "src/services/secrets_provider.py",
+    "src/services/service_common.py",
+    "src/models/model_persistence.py",
+    "scripts/smoke_test.py",
+    "scripts/make_ci_fixtures.py",
+    "scripts/build_site.py",
+    "agents",
+    "mlops",
+    "orchestration",
+]
 ignore_missing_imports = true
 exclude = ["^tests/"]
 
@@ -139,8 +158,12 @@ exclude = ["^tests/"]
 # change - each new rule family needs its own review of whether a flagged pattern is a genuine
 # issue or this project's own deliberate convention (the way E203/W503 already were for flake8).
 [tool.ruff]
-line-length = 110
+line-length = 120
 target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/build_site.py" = ["E501"]
+"docs/architecture/build_architecture.py" = ["E501"]

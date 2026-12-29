@@ -1,0 +1,51 @@
+# Prometheus for docker compose: scrapes the open metrics route of all 8 services (no API key needed).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+scrape_configs:
+  - job_name: bp1
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["bp1-inference-service:8001"]
+        labels: {service: bp1}
+  - job_name: bp2
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["bp2-inference-service:8002"]
+        labels: {service: bp2}
+  - job_name: bp3
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["bp3-inference-service:8003"]
+        labels: {service: bp3}
+  - job_name: bp4
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["bp4-decision-service:8004"]
+        labels: {service: bp4}
+  - job_name: bp5
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["bp5-driver-service:8005"]
+        labels: {service: bp5}
+  - job_name: bp6
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["bp6-resolution-service:8006"]
+        labels: {service: bp6}
+  - job_name: bp7
+    metrics_path: /metrics/platform
+    static_configs:
+      - targets: ["bp7-decision-engine-service:8007"]
+        labels: {service: bp7}
+  - job_name: activation
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["activation-service:8010"]
+        labels: {service: activation}
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+rule_files:
+  - /etc/prometheus/alerts.yml

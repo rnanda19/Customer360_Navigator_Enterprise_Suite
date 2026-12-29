@@ -1,20 +1,24 @@
 <div align="center">
 
+<img src="docs/assets/banner.svg" alt="Customer360 Navigator" width="100%">
+
 # 🧭 Customer360 Navigator
 ### Enterprise Complaint, Friction & Journey Intelligence Suite
 
 **Eight real business problems. One shared CFPB dataset. Zero fabricated numbers — including the one time the fairness audit didn't come back clean.**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/ci.yml?branch=main&label=CI&labelColor=2563EB)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/ci.yml)
-[![Lint & Format](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/code-quality.yml?branch=main&label=Lint%20%26%20Format&labelColor=0D9488)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/code-quality.yml)
-[![CodeQL Security Scan](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/codeql.yml?branch=main&label=CodeQL%20Security%20Scan&labelColor=7C3AED)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/codeql.yml)
-[![Docker Build & Run Verification](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/docker-verify.yml?branch=main&label=Docker%20Build%20%26%20Run%20Verification&labelColor=B45309)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/docker-verify.yml)
-[![Secrets Management Verification](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/vault-verify.yml?branch=main&label=Secrets%20Management%20Verification&labelColor=4F46E5)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/vault-verify.yml)
-[![MLOps Governance & Registry Verification](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/mlops-verify.yml?branch=main&label=MLOps%20Governance%20%26%20Registry%20Verification&labelColor=0E7490)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/mlops-verify.yml)
-[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg?labelColor=0891B2)]()
-[![CRISP-DM](https://img.shields.io/badge/methodology-CRISP--DM-informational.svg?labelColor=CA8A04)](#methodology)
-[![License: Portfolio (All Rights Reserved)](https://img.shields.io/badge/license-Portfolio%20(All%20Rights%20Reserved)-lightgrey.svg?labelColor=475569)](LICENSE)
-[![Zero Fabrication](https://img.shields.io/badge/policy-zero--fabrication-blueviolet)](#execution-boundary-standing-rule-disclosed-on-purpose)
+[![CI](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/ci.yml?branch=main&label=CI&labelColor=1f2937&color=f59e0b)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/ci.yml)
+[![Security](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/security.yml?branch=main&label=Security&labelColor=1f2937&color=f59e0b)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/security.yml)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/codeql.yml?branch=main&label=CodeQL&labelColor=1f2937&color=f59e0b)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/codeql.yml)
+[![Release](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/release.yml?branch=main&label=Release&labelColor=1f2937&color=f59e0b)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/release.yml)
+[![OpenSSF Scorecard](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/scorecard.yml?branch=main&label=OpenSSF%20Scorecard&labelColor=1f2937&color=f59e0b)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/scorecard.yml)
+[![MLOps registry](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/mlops-verify.yml?branch=main&label=MLOps%20registry&labelColor=1f2937&color=f59e0b)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/mlops-verify.yml)
+[![Vault secrets](https://img.shields.io/github/actions/workflow/status/rnanda19/Customer360_Navigator_Enterprise_Suite/vault-verify.yml?branch=main&label=Vault%20secrets&labelColor=1f2937&color=f59e0b)](https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite/actions/workflows/vault-verify.yml)
+[![Python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-fb923c.svg?labelColor=1f2937)](pyproject.toml)
+[![Site](https://img.shields.io/badge/site-GitHub%20Pages-f59e0b.svg?labelColor=1f2937)](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/)
+[![CRISP-DM](https://img.shields.io/badge/methodology-CRISP--DM-fb923c.svg?labelColor=1f2937)](#methodology)
+[![License: Portfolio (All Rights Reserved)](https://img.shields.io/badge/license-Portfolio%20(All%20Rights%20Reserved)-lightgrey.svg?labelColor=1f2937)](LICENSE)
+[![Zero Fabrication](https://img.shields.io/badge/policy-zero--fabrication-f59e0b)](#execution-boundary-standing-rule-disclosed-on-purpose)
 [![Business problems](https://img.shields.io/badge/business%20problems-8%2F8%20real--run%20confirmed-success)](#business-problems)
 
 **[🗺️ Start here](#start-here-live-suite-dashboard)** · **[⚡ Why it's different](#why-this-repo-is-different)** · **[📊 Real headline results](#at-a-glance)** · **[📈 Live reports](#live-reports-and-dashboards)** · **[⚠️ The fairness finding](#leading-with-the-fairness-finding)** · **[🧭 Business problems](#business-problems)** · **[🔗 Identity, Golden Profile & Observability](#beyond-the-8-business-problems-identity-resolution-golden-profile-activation-and-observability)** · **[🏗️ Architecture](#system-architecture)** · **[🗂️ Structure](#structure)** · **[🚀 Quickstart](#reproducing-this-locally)** · **[📌 What this is / isn't](#execution-boundary-standing-rule-disclosed-on-purpose)**
@@ -61,20 +65,39 @@ Most complaint-analytics portfolios stop at a confusion matrix and a clean-looki
 
 ## At a glance
 
-| Business problem | Champion / method | Headline metric | Status |
-|---|---|---|---|
-| BP1 — Customer Intent Classification | Logistic regression (77-class) | Accuracy **0.8224**, ROC-AUC **0.9933** | MEASURED — RECOMMENDED FOR PRODUCTION |
-| BP2 — Customer Friction Classification | XGBoost | F1-macro **0.4559** (152:1 real class imbalance) | MEASURED — RECOMMENDED FOR PRODUCTION |
-| BP3 — Complaint Escalation Prediction | XGBoost | PR-AUC **0.3496**, recall **0.9424** | MEASURED — CONDITIONAL, disparate-impact disclosed |
-| BP4 — Customer Journey / Cluster Analytics | Polars/DuckDB lazy pipeline | **29.5x** speedup, 37,160 real clusters | MEASURED — RECOMMENDED FOR PRODUCTION |
-| BP5 — Root-Cause & Driver Analytics | Association study (Cramér's V, log-odds) | Association-only, never causal | MEASURED — Decision-support, with monitoring |
-| BP6 — GenAI Resolution Assistant | Retrieval + Gemini-grounded generation | Retrieval coverage **0.333**, 0 PII flagged | MEASURED — RECOMMENDED FOR PRODUCTION, human-gated |
-| BP7 — Customer Navigator Decision Engine | Deterministic weighted-rule engine | Adverse impact ratio **0.908** (not flagged) | MEASURED — RECOMMENDED FOR PRODUCTION |
-| BP8 — Executive/Product Analytics | Power BI Gold-layer aggregation | **11** real Gold Parquet tables | MEASURED — build complete, all 3 gates confirmed |
+<!-- RESULTS:START (generated by scripts/build_site.py) -->
+*Read from the notebooks' saved results by `scripts/build_site.py` - the same numbers as every rollup report (suite rollup generated 2026-09-25).*
+
+| Business problem | Headline | Value | Context | Tier |
+|---|---|---|---|---|
+| BP1 Customer Intent Classification | test accuracy | **0.8224** | 77-class logistic regression; ROC-AUC 0.9933 | RECOMMENDED FOR PRODUCTION |
+| BP2 Customer Friction Classification | test F1-macro | **0.4559** | XGBoost on a heavily imbalanced 4-class friction target | RECOMMENDED FOR PRODUCTION |
+| BP3 Complaint Escalation Prediction | held-out PR-AUC | **0.3496** | recall 0.9424; adverse impact ratio 0.139 flagged (< 0.80), disclosed | CONDITIONAL - GOVERNANCE REVIEW REQUIRED |
+| BP4 Customer Journey Analytics | issue clusters scored | **37,160** | 29.5x faster than pandas (min time, polars lazy streaming) | RECOMMENDED FOR PRODUCTION |
+| BP5 Root-Cause and Driver Analytics | held-out ROC-AUC (outcome 1) | **0.9705** | association study - drivers are associations, never causes | Recommended for Decision-Support Use, With Monitoring |
+| BP6 GenAI Resolution Assistant | retrieval coverage | **0.333** | 0 PII rows flagged of 13,083 screened; every answer human-reviewed | RECOMMENDED FOR PRODUCTION |
+| BP7 Customer Navigator Decision Engine | adverse impact ratio | **0.908** | not flagged (four-fifths floor 0.80); 1,048,575 decisions, intervention rate 76.84% | RECOMMENDED FOR PRODUCTION |
+| BP8 Executive / Product Analytics | Gold Parquet tables | **11** | Power BI executive report over the same governed tables | Build complete (Gold layer + Power BI) |
+
+Suite: **1,048,575** CFPB complaint rows, **13,083** Banking77 rows, **66** notebook files (63 gate notebooks + 3 preserved pre-fix backups), **790** test functions in 55 test files (parametrised cases are counted once).
+
+**Live reports** - dashboards open in the browser, Office files download ([all reports](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/)):
+
+| Business problem | Dashboard | Report | Workbook | Deck |
+|---|---|---|---|---|
+| 00 Suite rollup | [▶ open](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/00_suite_executive_rollup/00_suite_executive_rollup_dashboard.html) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/00_suite_executive_rollup/00_suite_executive_rollup_report.docx) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/00_suite_executive_rollup/00_suite_executive_rollup_workbook.xlsx) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/00_suite_executive_rollup/00_suite_executive_rollup_deck.pptx) |
+| BP1 Customer Intent Classification | [▶ open](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp1_customer_intent_classification/executive_rollup/bp1_executive_rollup_dashboard.html) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp1_customer_intent_classification/executive_rollup/bp1_executive_rollup_report.docx) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp1_customer_intent_classification/executive_rollup/bp1_executive_rollup_workbook.xlsx) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp1_customer_intent_classification/executive_rollup/bp1_executive_rollup_deck.pptx) |
+| BP2 Customer Friction Classification | [▶ open](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp2_customer_friction_classification/executive_rollup/bp2_executive_rollup_dashboard.html) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp2_customer_friction_classification/executive_rollup/bp2_executive_rollup_report.docx) | - | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp2_customer_friction_classification/executive_rollup/bp2_executive_rollup_deck.pptx) |
+| BP3 Complaint Escalation Prediction | [▶ open](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp3_complaint_escalation_prediction/executive_rollup/bp3_executive_rollup_dashboard.html) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp3_complaint_escalation_prediction/executive_rollup/bp3_executive_rollup_report.docx) | - | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp3_complaint_escalation_prediction/executive_rollup/bp3_executive_rollup_deck.pptx) |
+| BP4 Customer Journey Analytics | [▶ open](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp4_customer_journey_analytics/executive_rollup/bp4_executive_rollup_dashboard.html) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp4_customer_journey_analytics/executive_rollup/bp4_executive_rollup_report.docx) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp4_customer_journey_analytics/executive_rollup/bp4_executive_rollup_workbook.xlsx) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp4_customer_journey_analytics/executive_rollup/bp4_executive_rollup_deck.pptx) |
+| BP5 Root-Cause and Driver Analytics | [▶ open](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp5_root_cause_driver_analytics/executive_rollup/bp5_executive_rollup_dashboard.html) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp5_root_cause_driver_analytics/executive_rollup/bp5_executive_rollup_report.docx) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp5_root_cause_driver_analytics/executive_rollup/bp5_executive_rollup_workbook.xlsx) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp5_root_cause_driver_analytics/executive_rollup/bp5_executive_rollup_deck.pptx) |
+| BP6 GenAI Resolution Assistant | [▶ open](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp6_genai_resolution_assistant/executive_rollup/bp6_executive_rollup_dashboard.html) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp6_genai_resolution_assistant/executive_rollup/bp6_executive_rollup_report.docx) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp6_genai_resolution_assistant/executive_rollup/bp6_executive_rollup_workbook.xlsx) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp6_genai_resolution_assistant/executive_rollup/bp6_executive_rollup_deck.pptx) |
+| BP7 Customer Navigator Decision Engine | [▶ open](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp7_customer_navigator_decision_engine/executive_rollup/bp7_executive_rollup_dashboard.html) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp7_customer_navigator_decision_engine/executive_rollup/bp7_executive_rollup_report.docx) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp7_customer_navigator_decision_engine/executive_rollup/bp7_executive_rollup_workbook.xlsx) | [download](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp7_customer_navigator_decision_engine/executive_rollup/bp7_executive_rollup_deck.pptx) |
+<!-- RESULTS:END -->
 
 **What "RECOMMENDED FOR PRODUCTION" means here.** Each BP's tier is computed live from its own real gate artifacts (pytest pass/fail, notebook-syntax audit, structural integrity checks), never asserted from the headline metric alone, and never hand-set. BP3 is the only BP whose real Gate artifacts include an ECOA/Reg B disparate-impact check, so BP3 is the only BP that can land in CONDITIONAL - GOVERNANCE REVIEW REQUIRED. For BP1, BP2, BP4, BP6, and BP7, that check does not exist in their own gate artifacts (BP6's Gate 4 explicitly records `ecoa_reg_b_status: NOT_APPLICABLE`; BP2's 6 gates carry no such field at all, since the check was introduced starting with BP3) — so that tier is **structurally unreachable** for them: a passing run resolves to RECOMMENDED FOR PRODUCTION, a failing one resolves directly to NOT RECOMMENDED, never to CONDITIONAL. Concretely, BP2's F1-macro (0.4559, under real 152:1 class imbalance) and BP6's retrieval coverage (0.333) are disclosed in the table above for transparency; they are not the production-readiness gate itself. The real gate checks are. Tiering logic, computed and re-run on every real build: [`src/reporting/bp2_rollup_helpers.py`](src/reporting/bp2_rollup_helpers.py) and [`src/reporting/bp6_rollup_helpers.py`](src/reporting/bp6_rollup_helpers.py).
 
-Suite-wide: **1,048,575** real CFPB rows, **13,083** real Banking77 rows, **66** Jupyter notebooks across BP1-BP8, **646** tests across the suite (real, deduplicated `pytest tests/ --collect-only` count — not a sum of each BP's own scoped Production Readiness Matrix count, which re-includes shared/common test files and overcounts if added up), **0** fabricated figures. Full detail, per BP, in `notebooks/<bp>/README.md` and `reports/<bp>/README.md`.
+Full detail, per BP, in `notebooks/<bp>/README.md` and `reports/<bp>/README.md`. Every figure in the block above is regenerated by `python scripts/build_site.py` and checked in CI (`--check`), so it cannot drift from the saved results.
 
 <br>
 
@@ -91,20 +114,7 @@ switched away from it for that reason).
 every **View live** link below resolves directly, no setup needed. Report / Workbook / Deck open GitHub's
 own built-in file previewer.
 
-| Business problem | Dashboard | Report (.docx) | Workbook (.xlsx) | Deck (.pptx) |
-|---|---|---|---|---|
-| **00 - Suite-wide rollup (start here)** | [View live](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/00_suite_executive_rollup/00_suite_executive_rollup_dashboard.html) | [Report](reports/00_suite_executive_rollup/00_suite_executive_rollup_report.docx) | [Workbook](reports/00_suite_executive_rollup/00_suite_executive_rollup_workbook.xlsx) | [Deck](reports/00_suite_executive_rollup/00_suite_executive_rollup_deck.pptx) |
-| BP1 - Customer Intent Classification | [View live](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp1_customer_intent_classification/executive_rollup/bp1_executive_rollup_dashboard.html) | [Report](reports/bp1_customer_intent_classification/executive_rollup/bp1_executive_rollup_report.docx) | [Workbook](reports/bp1_customer_intent_classification/executive_rollup/bp1_executive_rollup_workbook.xlsx) | [Deck](reports/bp1_customer_intent_classification/executive_rollup/bp1_executive_rollup_deck.pptx) |
-| BP2 - Customer Friction Classification | [View live](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp2_customer_friction_classification/executive_rollup/bp2_executive_rollup_dashboard.html) | [Report](reports/bp2_customer_friction_classification/executive_rollup/bp2_executive_rollup_report.docx) | - | [Deck](reports/bp2_customer_friction_classification/executive_rollup/bp2_executive_rollup_deck.pptx) |
-| BP3 - Complaint Escalation Prediction | [View live](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp3_complaint_escalation_prediction/executive_rollup/bp3_executive_rollup_dashboard.html) | [Report](reports/bp3_complaint_escalation_prediction/executive_rollup/bp3_executive_rollup_report.docx) | - | [Deck](reports/bp3_complaint_escalation_prediction/executive_rollup/bp3_executive_rollup_deck.pptx) |
-| BP4 - Customer Journey Analytics | [View live](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp4_customer_journey_analytics/executive_rollup/bp4_executive_rollup_dashboard.html) | [Report](reports/bp4_customer_journey_analytics/executive_rollup/bp4_executive_rollup_report.docx) | [Workbook](reports/bp4_customer_journey_analytics/executive_rollup/bp4_executive_rollup_workbook.xlsx) | [Deck](reports/bp4_customer_journey_analytics/executive_rollup/bp4_executive_rollup_deck.pptx) |
-| BP5 - Root-Cause and Driver Analytics | [View live](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp5_root_cause_driver_analytics/executive_rollup/bp5_executive_rollup_dashboard.html) | [Report](reports/bp5_root_cause_driver_analytics/executive_rollup/bp5_executive_rollup_report.docx) | [Workbook](reports/bp5_root_cause_driver_analytics/executive_rollup/bp5_executive_rollup_workbook.xlsx) | [Deck](reports/bp5_root_cause_driver_analytics/executive_rollup/bp5_executive_rollup_deck.pptx) |
-| BP6 - GenAI Resolution Assistant | [View live](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp6_genai_resolution_assistant/executive_rollup/bp6_executive_rollup_dashboard.html) | [Report](reports/bp6_genai_resolution_assistant/executive_rollup/bp6_executive_rollup_report.docx) | [Workbook](reports/bp6_genai_resolution_assistant/executive_rollup/bp6_executive_rollup_workbook.xlsx) | [Deck](reports/bp6_genai_resolution_assistant/executive_rollup/bp6_executive_rollup_deck.pptx) |
-| BP7 - Customer Navigator Decision Engine | [View live](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp7_customer_navigator_decision_engine/executive_rollup/bp7_executive_rollup_dashboard.html) | [Report](reports/bp7_customer_navigator_decision_engine/executive_rollup/bp7_executive_rollup_report.docx) | [Workbook](reports/bp7_customer_navigator_decision_engine/executive_rollup/bp7_executive_rollup_workbook.xlsx) | [Deck](reports/bp7_customer_navigator_decision_engine/executive_rollup/bp7_executive_rollup_deck.pptx) |
-| BP8 - Executive/Product Analytics | *Gold-layer build only, no dashboard - see [`powerbi/gold_tables/`](powerbi/gold_tables/) and [`reports/bp8_executive_product_analytics/README.md`](reports/bp8_executive_product_analytics/README.md)* | - | - | - |
-
-BP2 and BP3 don't carry a standalone `.xlsx` workbook in their rollup - disclosed here rather than linking
-a file that isn't there. Every other cell links a real, committed file.
+The report links for every business problem are in the generated results block under [At a glance](#at-a-glance). BP2 and BP3 carry no standalone `.xlsx` workbook in their rollup, and BP8 is a Gold-layer + Power BI build with no HTML dashboard - shown as `-` rather than a link to a file that is not there.
 
 <br>
 
@@ -332,10 +342,27 @@ than being silently double-counted.
 
 ## System Architecture
 
-This repo shows the full-suite architecture as **one diagram, in one place**: the vibrant SVG
-right after the project description above, covering all 8 Business Problems end to end. This
-section is kept only as a stable anchor for the nav bar above and as a pointer, deliberately not
-a second, flatter re-drawing of the same picture that could drift out of sync with it.
+<p align="center"><a href="https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/architecture.html"><img src="docs/architecture/system_architecture.svg" alt="Customer360 Navigator system architecture" width="100%"></a></p>
+
+Generated by `docs/architecture/build_architecture.py` from the saved results (every figure in it is read, not typed);
+[zoomable view](https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/architecture.html) ·
+[3200 px PNG](docs/architecture/system_architecture.png) · C4 views and built-vs-target in
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · decisions in [`docs/adr/`](docs/adr/README.md) · operations in
+[`docs/RUNBOOK.md`](docs/RUNBOOK.md).
+
+### Production platform (v1.2.0)
+| Area | What is in the repository |
+|---|---|
+| Serving | 8 FastAPI services, one container each (BP1-BP7 + simulated Activation Layer): SHA-256-verified model bundles, named rotatable API keys, per-client rate limit (429 + Retry-After), security headers, X-Request-ID, JSON logs with no client identity, `/ready` gating, open Prometheus metrics |
+| Containers | base image pinned by digest, uid/gid 10001, read-only root, one worker, HEALTHCHECK; `docker compose up` runs all 8 with Prometheus, Alertmanager and Grafana |
+| Kubernetes | Kustomize base + staging + production: restricted Pod Security, default-deny NetworkPolicy, HPA, PDB, TLS ingress, readiness on `/ready`; Kyverno admits only signed images |
+| Observability | 8 alert rules with promtool unit tests (incl. BP7 decision-mix drift vs the validated 76.84% intervention rate), Alertmanager, Grafana dashboard, runbook |
+| Delivery | CI per service: build → ready → smoke → k6 (p95 < 50 ms); security scans incl. ZAP per service; signed releases with SBOM and provenance; staged deploy with rollback |
+| MLOps and agents | MLflow alias follows the governance tier (BP3 → `conditional`); Prefect flow over all gate notebooks; MCP server with read-only tools |
+
+CI honesty note: BP1-BP4's real artifacts are gitignored, so CI runs those four containers on **synthetic, labelled
+fixtures** (`scripts/make_ci_fixtures.py`) - their CI latency proves the serving stack, not the real models. BP5-BP7
+and the Activation Layer run on the real committed artifacts (BP7 on the 542,882,377-byte Git LFS file).
 
 For the fully-labeled deep-dive version of that same mechanism - plus the shared-infrastructure
 table, the cross-cutting ECOA/Reg B / UDAAP / NIST AI RMF / GLBA governance matrix, and the
@@ -365,19 +392,18 @@ there is no separate web frontend; BP8's Power BI layer plays that role, see Bus
 above). `configs/` — per-BP YAML, gate results appended as marker-delimited blocks. `reports/` —
 MODEL_CARD.md, CHANGELOG.md, and each BP's executive rollup (dashboard/report/workbook/deck).
 `powerbi/gold_tables/` — BP8's Python-built Gold/semantic layer, plus `powerbi/pbix/` — the built,
-committed 7-page interactive `.pbix` executive report over those same real tables. `tests/` — 646
-tests (full-suite, deduplicated `pytest tests/ --collect-only` count), mirroring `src/`
-1:1. `docs/` — architecture notes, BRD/FRD, data dictionary, and `evidence_ledger/EVIDENCE_LEDGER.md`,
+committed 7-page interactive `.pbix` executive report over those same real tables. `tests/` — the test-function count in the generated results block
+mirroring `src/` 1:1. `docs/` — architecture notes, BRD/FRD, data dictionary, and `evidence_ledger/EVIDENCE_LEDGER.md`,
 the append-only record of every real run. `scripts/` — the notebook-syntax and structural-check tooling
-every gate uses. `.github/workflows/` — 5 separate workflows, each its own real badge above:
-`ci.yml` (pytest + notebook-syntax), `code-quality.yml` (lint: black/flake8/isort/ruff/mypy;
-security: bandit), `codeql.yml` (GitHub-native semantic security scanning), `docker-verify.yml`
-(real `docker build` + `docker run` + `/health` check for all 7 services), and
-`vault-verify.yml` (real HashiCorp Vault dev-mode write/read/verify, see
-`SECRETS_MANAGEMENT.md`) — plus `.github/dependabot.yml`, `.github/ISSUE_TEMPLATE/`, and
-`.github/PULL_REQUEST_TEMPLATE.md`.
-`docker-compose.yml` (repo root) — one-command aggregator of all 7 per-BP compose files under
-`src/services/docker/`. `.env.example` — every real environment variable this codebase reads
+every gate uses, plus `build_site.py` (site + README results), `smoke_test.py`, `make_ci_fixtures.py`.
+`.github/workflows/` — `ci.yml` (lint, blocking mypy on the platform, tests on 3.11/3.12, notebook syntax, site
+check, compose/Kubernetes/alert-rule validation, and per service: build → `/ready` → smoke → k6 load test),
+`security.yml` (pip-audit, Trivy, gitleaks, SBOM, dependency review, ZAP per service), `codeql.yml`,
+`release.yml` (8 signed images + digest-pinned Kubernetes bundles), `deploy.yml` (staging → production with
+rollback), `scorecard.yml`, `mlops-verify.yml` and `vault-verify.yml` — plus grouped `.github/dependabot.yml`,
+issue forms and the PR template. `docker-compose.yml` (repo root) — all 8 services with Prometheus, Alertmanager
+and Grafana; `deploy/k8s/` and `deploy/observability/` — Kubernetes and monitoring; `agents/`, `mlops/`,
+`orchestration/` — MCP server, MLflow registration, Prefect flow. `.env.example` — every real environment variable this codebase reads
 (`C360_PROJECT_ROOT`, `C360_API_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`), nothing illustrative.
 
 <br>
@@ -390,11 +416,11 @@ python -m pip install -r requirements.txt
 jupyter lab                          # or notebook — run notebooks in gate order, G1 through G6/G7
 ```
 
-A root `docker-compose.yml` builds and runs all 7 FastAPI services (BP1-BP7; BP8 has no service, see Structure below) together — `docker compose up --build`. Copy `.env.example` to `.env` first and set `C360_API_KEY` (all 7 services require it — see [SECURITY.md](SECURITY.md#authentication-added-2026-09-26); `/` and `/health` stay open with no key) — also set a real `GEMINI_API_KEY` if you're bringing up BP6.
+A root `docker-compose.yml` builds and runs all 8 FastAPI services (BP1-BP7 plus the simulated Activation Layer; BP8 has no service) with Prometheus, Alertmanager and Grafana — `git lfs pull` (for BP7's Gate 5 CSV), then `docker compose up --build`. Copy `.env.example` to `.env` first and set `C360_API_KEY` (every service requires it, or named keys in `C360_API_KEYS` — see [SECURITY.md](SECURITY.md); `/`, `/health`, `/ready` and `/metrics` stay open with no key) — also set a real `GEMINI_API_KEY` if you're bringing up BP6.
 
 Each notebook resolves its own project root (env override, else a bounded upward walk for a directory
 containing both `configs/` and `src/`) rather than assuming a fixed path. `pytest tests/ -v` runs the full
-suite (646 tests across BP1-8, services, and deployment-readiness modules — the Production Readiness Matrix's per-BP counts each re-include shared/common test files, so summing them across all 8 BPs overcounts; 646 is the real, deduplicated, single full-suite number). Docker Compose files for
+suite (the deduplicated full-suite test-function count is in the generated results block - the Production Readiness Matrix's per-BP counts each re-include shared/common test files, so summing them across all 8 BPs overcounts; the earlier hand-written figure went stale as tests were added and is no longer quoted). Docker Compose files for
 each BP's inference/decision service live under `src/services/docker/` — built and validated in CI, never
 run behind a live public endpoint (see [Execution boundary](#execution-boundary-standing-rule-disclosed-on-purpose)
 below).
@@ -403,7 +429,7 @@ below).
 
 ## Execution boundary (standing rule, disclosed on purpose)
 
-Every notebook here is generated by an AI assistant (Claude) but **executed only by the project owner, on
+Every notebook here is generated by an AI assistant (the authoring assistant) but **executed only by the project owner, on
 their own machine**. No claim in this repository's reports comes from a simulated or assistant-run
 pipeline — every metric, chart, and verdict is produced by a real run the owner triggered and independently
 verified, logged in the Evidence Ledger with file hashes. This boundary is enforced as a standing rule, not

@@ -1,109 +1,152 @@
-# Customer360 Navigator Enterprise Suite - all-in-one local compose
-#
-# Convenience aggregator only. Each service already has its own independent, independently-CI-
-# validated docker-compose.yml under src/services/docker/<service>/ (the project's own established
-# one-service-one-container pattern) - this file just runs all 7 of them together from the project
-# root for local end-to-end testing:
-#
-#   docker compose up --build            # all 7 services
-#   docker compose up --build bp1-inference-service bp7-decision-engine-service   # a subset
-#
-# Every service needs C360_API_KEY set in your shell or a real .env (see .env.example) - real
-# API-key auth added to all 7 services (see SECURITY.md): / and /health stay open with no key,
-# every other endpoint needs it. BP6 additionally needs GEMINI_API_KEY. BP8 has no service - it
-# is a Gold-layer build only (see docs/architecture/README.md), so it has no entry here.
-#
-# Every image below COPYs a real, already-persisted model/artifact from models/ or notebooks/**/
-# artifacts/ at build time - run that BP's own hardening/persistence notebook for real first if
-# the build fails at a COPY step with "not found".
+# Customer360 Navigator - all 8 services with Prometheus, Alertmanager and Grafana (third-party images pinned by digest).
+#   cp .env.example .env   # set C360_API_KEY (and GEMINI_API_KEY for BP6 /resolve)
+#   docker compose up --build
+#   Services: http://localhost:8001 ... 8007, 8010 (/docs, /health, /ready, /metrics)
+#   Grafana: http://localhost:3000 (admin / GRAFANA_ADMIN_PASSWORD)  Prometheus: http://localhost:9090  Alertmanager: :9093
+# BP1-BP3 need their real model bundles and BP4 its Parquet index under models/ (gitignored - produced by the
+# persistence notebooks); without them those services start, and /ready reports 503 with the reason.
+# BP7 needs the real Gate 5 CSV from Git LFS: run `git lfs pull` before building.
+name: customer360
+
+x-service: &service
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp, /app/governance]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
 
 services:
   bp1-inference-service:
-    build:
-      context: .
-      dockerfile: src/services/docker/bp1_inference_service/Dockerfile
-    image: c360-bp1-inference-service:latest
-    container_name: c360-bp1-inference-service
-    ports: ["8001:8001"]
+    <<: *service
+    build: {context: ., dockerfile: src/services/docker/bp1_inference_service/Dockerfile}
+    image: c360-bp1-inference-service:local
     environment:
-      - C360_API_KEY=${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
-    restart: unless-stopped
+      C360_API_KEY: ${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
+      C360_API_KEYS: ${C360_API_KEYS:-}
+      C360_RATE_LIMIT_RPS: ${C360_RATE_LIMIT_RPS:-50}
+    ports: ["8001:8001"]
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 1g}
 
   bp2-inference-service:
-    build:
-      context: .
-      dockerfile: src/services/docker/bp2_inference_service/Dockerfile
-    image: c360-bp2-inference-service:latest
-    container_name: c360-bp2-inference-service
-    ports: ["8002:8002"]
+    <<: *service
+    build: {context: ., dockerfile: src/services/docker/bp2_inference_service/Dockerfile}
+    image: c360-bp2-inference-service:local
     environment:
-      - C360_API_KEY=${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
-    restart: unless-stopped
+      C360_API_KEY: ${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
+      C360_API_KEYS: ${C360_API_KEYS:-}
+      C360_RATE_LIMIT_RPS: ${C360_RATE_LIMIT_RPS:-50}
+    ports: ["8002:8002"]
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 1g}
 
   bp3-inference-service:
-    build:
-      context: .
-      dockerfile: src/services/docker/bp3_inference_service/Dockerfile
-    image: c360-bp3-inference-service:latest
-    container_name: c360-bp3-inference-service
-    ports: ["8003:8003"]
+    <<: *service
+    build: {context: ., dockerfile: src/services/docker/bp3_inference_service/Dockerfile}
+    image: c360-bp3-inference-service:local
     environment:
-      - C360_API_KEY=${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
-    restart: unless-stopped
+      C360_API_KEY: ${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
+      C360_API_KEYS: ${C360_API_KEYS:-}
+      C360_RATE_LIMIT_RPS: ${C360_RATE_LIMIT_RPS:-50}
+    ports: ["8003:8003"]
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 1g}
 
   bp4-decision-service:
-    build:
-      context: .
-      dockerfile: src/services/docker/bp4_decision_service/Dockerfile
-    image: c360-bp4-decision-service:latest
-    container_name: c360-bp4-decision-service
-    ports: ["8004:8004"]
+    <<: *service
+    build: {context: ., dockerfile: src/services/docker/bp4_decision_service/Dockerfile}
+    image: c360-bp4-decision-service:local
     environment:
-      - C360_API_KEY=${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
-    restart: unless-stopped
+      C360_API_KEY: ${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
+      C360_API_KEYS: ${C360_API_KEYS:-}
+      C360_RATE_LIMIT_RPS: ${C360_RATE_LIMIT_RPS:-50}
+    ports: ["8004:8004"]
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 1g}
 
   bp5-driver-service:
-    build:
-      context: .
-      dockerfile: src/services/docker/bp5_driver_service/Dockerfile
-    image: c360-bp5-driver-service:latest
-    container_name: c360-bp5-driver-service
-    ports: ["8005:8005"]
+    <<: *service
+    build: {context: ., dockerfile: src/services/docker/bp5_driver_service/Dockerfile}
+    image: c360-bp5-driver-service:local
     environment:
-      - C360_API_KEY=${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
-    restart: unless-stopped
+      C360_API_KEY: ${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
+      C360_API_KEYS: ${C360_API_KEYS:-}
+      C360_RATE_LIMIT_RPS: ${C360_RATE_LIMIT_RPS:-50}
+    ports: ["8005:8005"]
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 512m}
 
   bp6-resolution-service:
-    build:
-      context: .
-      dockerfile: src/services/docker/bp6_resolution_service/Dockerfile
-    image: c360-bp6-resolution-service:latest
-    container_name: c360-bp6-resolution-service
-    ports: ["8006:8006"]
+    <<: *service
+    build: {context: ., dockerfile: src/services/docker/bp6_resolution_service/Dockerfile}
+    image: c360-bp6-resolution-service:local
     environment:
-      - C360_API_KEY=${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
-      - GEMINI_API_KEY=${GEMINI_API_KEY:?GEMINI_API_KEY must be set - see .env.example}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash}
-    restart: unless-stopped
+      C360_API_KEY: ${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
+      C360_API_KEYS: ${C360_API_KEYS:-}
+      C360_RATE_LIMIT_RPS: ${C360_RATE_LIMIT_RPS:-50}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    ports: ["8006:8006"]
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 1g}
 
   bp7-decision-engine-service:
-    build:
-      context: .
-      dockerfile: src/services/docker/bp7_decision_engine_service/Dockerfile
-    image: c360-bp7-decision-engine-service:latest
-    container_name: c360-bp7-decision-engine-service
+    <<: *service
+    build: {context: ., dockerfile: src/services/docker/bp7_decision_engine_service/Dockerfile}
+    image: c360-bp7-decision-engine-service:local
+    environment:
+      C360_API_KEY: ${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
+      C360_API_KEYS: ${C360_API_KEYS:-}
+      C360_RATE_LIMIT_RPS: ${C360_RATE_LIMIT_RPS:-50}
     ports: ["8007:8007"]
-    environment:
-      - C360_API_KEY=${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
-    restart: unless-stopped
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 2g}
 
-  bp-activation-service:
-    build:
-      context: .
-      dockerfile: src/services/docker/bp_activation_service/Dockerfile
-    image: c360-activation-service:latest
-    container_name: c360-activation-service
-    ports: ["8010:8010"]
+  activation-service:
+    <<: *service
+    build: {context: ., dockerfile: src/services/docker/bp_activation_service/Dockerfile}
+    image: c360-activation-service:local
     environment:
-      - C360_API_KEY=${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
+      C360_API_KEY: ${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
+      C360_API_KEYS: ${C360_API_KEYS:-}
+      C360_RATE_LIMIT_RPS: ${C360_RATE_LIMIT_RPS:-50}
+    ports: ["8010:8010"]
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 512m}
+
+  prometheus:
+    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
     restart: unless-stopped
+    volumes:
+      - ./deploy/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/observability/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["9090:9090"]
+    depends_on: [alertmanager]
+
+  alertmanager:
+    image: prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba
+    restart: unless-stopped
+    volumes:
+      - ./deploy/observability/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      # put the on-call webhook address in this git-ignored folder as a file named webhook-url
+      - ./deploy/observability/alertmanager/secrets:/etc/alertmanager/secrets:ro
+    ports: ["9093:9093"]
+
+  grafana:
+    image: grafana/grafana:12.1.0@sha256:6ac590e7cabc2fbe8d7b8fc1ce9c9f0582177b334e0df9c927ebd9670469440f
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./deploy/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    depends_on: [prometheus]

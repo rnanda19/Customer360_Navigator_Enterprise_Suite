@@ -9,8 +9,8 @@ reason and under the identical constraint.
 Why this module exists: BP2 Gates 3, 4, and 5 (all real-run confirmed on the user's machine) each
 independently define an identical structured-feature preprocessing pipeline inline (one-hot +
 frequency-encoded "shared" path for 5 of 6 candidates; CatBoost's own raw-categorical path) and an
-identical 6-model candidate dict, because notebooks are this project's unit of delivery (Claude
-generates notebooks; the user runs them for real; Claude never executes the pipeline itself). Each
+identical 6-model candidate dict, because notebooks are this project's unit of delivery (the authoring assistant
+generates notebooks; the user runs them for real; the authoring assistant never executes the pipeline itself). Each
 of those three notebooks' own section comments already flags this duplication as intentional and
 guards it only with live consistency checks (e.g. Gate 4/5 re-deriving a metric and comparing it
 back to Gate 3's recorded value) - the exact single-source-of-truth risk BP1 Gate 6 already fixed

@@ -1,27 +1,17 @@
-# Customer360 Navigator - BP5 Root-Cause & Driver Analytics reporting service
-# Run from the project ROOT (this file's build context matches the Dockerfile's - see its header):
+# Single-service run of bp5-driver-service (the root docker-compose.yml runs all 8 with monitoring).
 #   docker compose -f src/services/docker/bp5_driver_service/docker-compose.yml up --build
-# Then: curl http://localhost:8005/health
-#
-# C360_API_KEY is REQUIRED at run time (real API-key auth on all 7 services - see
-# SECURITY.md). / and /health stay open with no key; every other endpoint needs it,
-# e.g.: curl -H "X-API-Key: $C360_API_KEY" http://localhost:8005/...
-
 services:
   bp5-driver-service:
     build:
       context: ../../../..
       dockerfile: src/services/docker/bp5_driver_service/Dockerfile
-    image: c360-bp5-driver-service:latest
-    container_name: c360-bp5-driver-service
-    ports:
-      - "8005:8005"
-    environment:
-      - C360_API_KEY=${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
+    image: c360-bp5-driver-service:local
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8005/health', timeout=3).status == 200 else 1)"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 15s
+    read_only: true
+    tmpfs: [/tmp, /app/governance]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    environment:
+      C360_API_KEY: ${C360_API_KEY:?C360_API_KEY must be set - see .env.example}
+      C360_API_KEYS: ${C360_API_KEYS:-}
+    ports: ["8005:8005"]

@@ -6,49 +6,49 @@
   "upstream_bp_status": {
     "bp1": {
       "bp_name": "bp1_customer_intent_classification",
-      "config_path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\configs\\bp1_customer_intent_classification.yaml",
+      "config_path": "<PROJECT_ROOT>\\configs\\bp1_customer_intent_classification.yaml",
       "status": "gate1_confirmed_gate2_confirmed_gate3_confirmed_gate4_confirmed_gate5_confirmed_gate6_confirmed",
       "gate6_reached": true,
       "old_substring_only_check": true
     },
     "bp2": {
       "bp_name": "bp2_customer_friction_classification",
-      "config_path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\configs\\bp2_customer_friction_classification.yaml",
+      "config_path": "<PROJECT_ROOT>\\configs\\bp2_customer_friction_classification.yaml",
       "status": "gate1_confirmed_gate3_confirmed_gate4_confirmed_gate5_confirmed_gate6_confirmed",
       "gate6_reached": true,
       "old_substring_only_check": true
     },
     "bp3": {
       "bp_name": "bp3_complaint_escalation_prediction",
-      "config_path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\configs\\bp3_complaint_escalation_prediction.yaml",
+      "config_path": "<PROJECT_ROOT>\\configs\\bp3_complaint_escalation_prediction.yaml",
       "status": "gate1_confirmed_gate3_confirmed_gate4_confirmed_gate5_confirmed_gate6_confirmed",
       "gate6_reached": true,
       "old_substring_only_check": true
     },
     "bp4": {
       "bp_name": "bp4_customer_journey_analytics",
-      "config_path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\configs\\bp4_customer_journey_analytics.yaml",
+      "config_path": "<PROJECT_ROOT>\\configs\\bp4_customer_journey_analytics.yaml",
       "status": "gate6_complete",
       "gate6_reached": true,
       "old_substring_only_check": true
     },
     "bp5": {
       "bp_name": "bp5_root_cause_driver_analytics",
-      "config_path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\configs\\bp5_root_cause_driver_analytics.yaml",
+      "config_path": "<PROJECT_ROOT>\\configs\\bp5_root_cause_driver_analytics.yaml",
       "status": "gate1_confirmed",
       "gate6_reached": true,
       "old_substring_only_check": false
     },
     "bp6": {
       "bp_name": "bp6_genai_resolution_assistant",
-      "config_path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\configs\\bp6_genai_resolution_assistant.yaml",
+      "config_path": "<PROJECT_ROOT>\\configs\\bp6_genai_resolution_assistant.yaml",
       "status": "gate1_confirmed_gate2_confirmed_gate3_confirmed_gate4_confirmed_gate5_confirmed",
       "gate6_reached": true,
       "old_substring_only_check": false
     },
     "bp7": {
       "bp_name": "bp7_customer_navigator_decision_engine",
-      "config_path": "C:\\Users\\rnand\\Documents\\Customer360_Navigator_Enterprise_Suite\\configs\\bp7_customer_navigator_decision_engine.yaml",
+      "config_path": "<PROJECT_ROOT>\\configs\\bp7_customer_navigator_decision_engine.yaml",
       "status": "gate1_confirmed_gate2_confirmed_gate3_confirmed_gate4_confirmed_gate5_confirmed",
       "gate6_reached": true,
       "old_substring_only_check": false

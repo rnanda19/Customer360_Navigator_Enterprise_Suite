@@ -34,7 +34,7 @@ than baked into an environment variable at process start.
   failure.
 - `.github/workflows/vault-verify.yml` -- runs the two files above for real on GitHub's own
   `ubuntu-latest` runners (this sandbox environment has no Docker available, exactly the same
-  constraint that motivated `docker-verify.yml` for this project's Dockerfiles) on every push and
+  constraint that motivated `docker-verify.yml` (folded into the `containers` job of `ci.yml` in 1.2.0) for this project's Dockerfiles) on every push and
   PR to `main`.
 
 **Honest verification status**: this script's bash syntax and the compose file's YAML were

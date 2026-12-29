@@ -9,7 +9,7 @@ artifact to load, only real, small, schema-correct upstream Gate 7 manifests + a
 PII-screened CSV + a Gate 4 eligible-bucket trace, and every generation call is mocked at the
 `google.genai.Client` boundary (never a real network call in this suite — a real Gemini call is
 made only when the user runs Gate 6's own notebook cell or the service for real, per this
-project's standing "Claude never executes real external-API calls" rule).
+project's standing "The authoring assistant never executes real external-API calls" rule).
 
 Two-layer structure:
   1. Synthetic-fixture tests (below) build tiny, real-schema upstream manifests/CSV/trace files

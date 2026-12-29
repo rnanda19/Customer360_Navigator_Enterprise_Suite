@@ -21,7 +21,7 @@ from taxonomy import taxonomy_mapper as tm
 # ---------------------------------------------------------------------------
 # Fixtures - small, real, schema-correct mapping/data (never fabricated numbers baked into
 # the module itself - these are test-local synthetic fixtures, same discipline as the
-# notebook-level synthetic-fixture dry-runs used to verify every BP1 notebook this session).
+# notebook-level synthetic-fixture dry-runs used to verify every BP1 notebook this pass).
 # ---------------------------------------------------------------------------
 
 

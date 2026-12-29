@@ -3,6 +3,53 @@
 Repo-level build history. Per-BP changelogs (model/gate-level detail) live in `reports/<bp>/CHANGELOG.md`.
 Every entry below corresponds to a real milestone logged in `docs/evidence_ledger/EVIDENCE_LEDGER.md`.
 
+## 1.2.0 - 2026-12-29 (platform standard pass)
+**Fixed**
+- `Docker Build & Run Verification` had failed on `main` since 2 Nov 2026, for two stacked reasons:
+  1. root cause (commit `8cc921a`, Phase J part 2): `service_auth.py` began importing `secrets_provider.py`, but the
+     Activation Layer Dockerfile copies only the modules it needs and was not updated - the container crashed at
+     import (`ModuleNotFoundError: No module named 'services.secrets_provider'`) and never answered `/health`;
+  2. masking it from `4f5cdad` on: the new Trivy step ran `install.sh ... v0.36.0`, but `v0.36.0` is the
+     trivy-*action* version - the Trivy *CLI* release v0.36.0 has no downloadable assets (HTTP 404), so the job
+     failed even earlier, right after the image builds.
+  Fixed: the Activation image copies every module it imports (and a test now starts all 8 apps), Trivy runs through
+  the commit-pinned `aquasecurity/trivy-action`, and CI builds, readies, smoke-tests and load-tests each container.
+- The CI `test` job was green while 3 tests failed: `pytest ... | tee` without `pipefail`. Now `set -o pipefail`;
+  the 3 failures fixed at the root - two BP4 tests built a Polars frame from `pl.date(...)` expressions (object
+  dtype under Polars 2.x; now real `datetime.date` values) and the BP7 real-artifact test ran against a Git LFS
+  pointer (now an honest skip unless `git lfs pull` was done; the container job checks the real file end to end).
+- Stale README figures: the hand-written "646 tests" and the static results tables are replaced by a block generated
+  from the saved results; notebook count stated as 66 files = 63 gate notebooks + 3 preserved backups.
+
+**Added**
+- Shared production gateway for all 8 services (`src/services/platform_security.py`): named rotatable API keys,
+  per-client token-bucket rate limit (429 + Retry-After), X-Request-ID, security headers incl. CSP and CORP, JSON
+  request logs without client identity, open Prometheus metrics (`c360_*`), `/ready` (503 until the artifact is
+  loaded and verified), public load-failure reasons without paths.
+- SHA-256 verification of every joblib bundle before unpickling (`models/model_persistence.py`); sidecar written on save.
+- BP7: startup row-offset index - point lookups read one line instead of scanning the 542,882,377-byte CSV per
+  request; equivalence with the original scan checked on 5,000 random real Complaint IDs (0 mismatches) and in tests.
+- BP6: read-only `GET /evidence` (no GenAI call) for smoke/load tests and the MCP server.
+- Containers: base image pinned by digest, uid/gid 10001, read-only root, one worker, HEALTHCHECK; full docker
+  compose stack with Prometheus, Alertmanager and Grafana; Kubernetes base + staging + production overlays
+  (restricted Pod Security, default-deny NetworkPolicy, HPA, PDB, TLS ingress) and a Kyverno verify-images policy.
+- Observability: 8 alert rules with promtool unit tests (incl. a BP7 decision-mix drift alert grounded in the
+  validated Gate 5 intervention rate 0.768415), Alertmanager (webhook via `url_file`), Grafana dashboard, RUNBOOK.
+- CI: lint + blocking mypy on the platform code, tests on Python 3.11 and 3.12, notebook syntax, site `--check`,
+  compose/kustomize/kubeconform/Kyverno/promtool/amtool validation, and per service: build -> /ready -> smoke ->
+  k6 load test (p95 < 50 ms). Security: pip-audit, Trivy, gitleaks, SBOM, dependency review, ZAP per service.
+  Release: 8 signed images with SBOM, provenance, cosign verify, Trivy scan, digest-pinned Kubernetes bundles.
+  Deploy: staging -> smoke -> production (approval) -> smoke -> rollback. Scorecard. Grouped monthly Dependabot.
+- MLflow registration with the alias following the governance tier; Prefect flow over all gate notebooks;
+  MCP server with read-only tools; GitHub Pages site generated from saved results (amber colour identity);
+  generated architecture diagram; ARCHITECTURE, ADRs, RUNBOOK, CITATION, community files.
+
+**Changed**
+- Local machine paths, usernames and authoring-tool wording removed from notebooks (path text only - no notebook
+  re-executed, no output changed), artifacts, docs and code; provenance notes kept as dated historical records.
+- black 24.10.0 -> 26.10.1 (PYSEC-2026-2120, PYSEC-2026-2121, CVE-2026-114134).
+- mypy over the rest of `src/` is still reported but not blocking (pre-existing typing debt in report generators).
+
 ## 2026-09-26
 - GitHub repository created and pushed live: `rnanda19/Customer360_Navigator_Enterprise_Suite`.
 

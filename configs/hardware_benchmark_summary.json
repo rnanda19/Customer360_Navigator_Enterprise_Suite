@@ -1,6 +1,6 @@
 {
   "notebook": "00_hardware_benchmark.ipynb",
-  "generated_by": "user real run (execution-boundary rule - Claude never executes this itself)",
+  "generated_by": "user real run (execution-boundary rule - the authoring assistant never executes this itself)",
   "hardware_detected": {
     "timestamp_utc": "2026-09-22T04:52:20.597866+00:00",
     "os": "Windows",

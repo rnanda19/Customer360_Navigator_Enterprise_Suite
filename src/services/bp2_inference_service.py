@@ -42,6 +42,7 @@ from features.bp2_friction_features import (  # noqa: E402
     FEATURE_COLS_CATEGORICAL,
 )
 from models.model_persistence import predict_bp2  # noqa: E402
+from services.platform_security import install_platform  # noqa: E402
 from services.service_auth import require_api_key  # noqa: E402
 from services.service_common import (  # noqa: E402
     HealthResponse,
@@ -80,6 +81,12 @@ app = FastAPI(
     description="Predicts a complaint's friction-severity class from its real structured CFPB fields.",
     version="0.1.0",
     lifespan=lifespan,
+)
+
+install_platform(
+    app,
+    service=BP_ID,
+    ready=lambda: _handle.ready() if _handle is not None else (False, "starting"),
 )
 
 

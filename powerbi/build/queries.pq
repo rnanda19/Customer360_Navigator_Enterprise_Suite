@@ -3,7 +3,7 @@
 // Gold tables. Priority 4 build, 2026-09-26.
 //
 // Grounded directly against the real files on disk at:
-//   C:\Users\rnand\Documents\Customer360_Navigator_Enterprise_Suite\powerbi\gold_tables\
+//   <PROJECT_ROOT>\powerbi\gold_tables\
 // (verified via a live device_bash pandas scan on 2026-09-26 — every column
 // name, dtype, and distinct-value list below is real, not assumed.)
 //
@@ -11,7 +11,7 @@
 // 1. Power BI Desktop -> Home -> Transform Data -> Manage Parameters -> New
 //    Parameter. Name it exactly: GoldTablesFolder  (Type: Text)
 //    Current Value:
-//      C:\Users\rnand\Documents\Customer360_Navigator_Enterprise_Suite\powerbi\gold_tables\
+//      <PROJECT_ROOT>\powerbi\gold_tables\
 //    (keep the trailing backslash)
 // 2. For each query below: Home -> New Source -> Blank Query -> Advanced
 //    Editor -> paste that query's M code in full -> Done -> rename the query

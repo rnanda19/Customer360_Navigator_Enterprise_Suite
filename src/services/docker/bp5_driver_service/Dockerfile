@@ -1,77 +1,52 @@
-# Customer360 Navigator - BP5 Root-Cause & Driver Analytics reporting service
-# Hardening pass, BP5 variant. Mirrors bp4_decision_service's and bp6_resolution_service's own
-# Dockerfiles' structure (python:3.11-slim base, non-root c360service user, project-root build
-# context, HEALTHCHECK against /health) - see bp1's Dockerfile header for the shared build-
-# context rationale (not repeated here).
+# Customer360 Navigator - BP5 Root-Cause and Driver Analytics (Reporting) service image (v1.2.0 platform standard).
 #
-# BUILD CONTEXT: the Customer360_Navigator_Enterprise_Suite project ROOT:
-#
+# Build from the REPOSITORY ROOT (this file's .dockerignore sits next to it):
 #   docker build -f src/services/docker/bp5_driver_service/Dockerfile -t c360-bp5-driver-service .
 #
-# BP5 IS ARCHITECTURALLY DIFFERENT FROM BP1/BP2/BP3 (no supervised classifier is served) AND FROM
-# BP4 (BP4 wraps a Parquet decision-artifact INDEX persisted to models/ by its own dedicated
-# Hardening Step 2 persistence notebook; BP5 has NO such persistence notebook -
-# models/bp5_root_cause_driver_analytics/ holds only a .gitkeep, live-verified 2026-09-24). This
-# image therefore does NOT COPY a joblib bundle or a Parquet index - it COPYs BP5's real,
-# statically-committed Gate 5 prioritized root-cause report JSON artifacts (one per real outcome)
-# and the Gate 7 executive rollup manifest, the same "COPY the real committed
-# notebooks/**/artifacts/ JSON directly" shape bp6_resolution_service's own Dockerfile already
-# established. Unlike models/**/*.joblib (gitignored), notebooks/**/artifacts/ is NOT gitignored
-# (see .gitignore) - these are real, already-committed evidence (BP5 Gates 5 and 7 are both
-# real-run-confirmed complete), not artifacts this build step generates.
-#
-# BP5 makes no GenAI call (unlike BP6) and needs no runtime API key.
-#
-# MINIMAL REAL RUNTIME DEPENDENCY LIST - grep-verified (2026-09-24) against
-# src/services/bp5_driver_service.py's own module-level import statements:
-#   `import json`, `import os`, `from contextlib import asynccontextmanager`,
-#   `from pathlib import Path`, `from typing import Any, Optional`   -> stdlib only, no install
-#   `from fastapi import FastAPI, HTTPException`                     -> fastapi
-#   `from pydantic import BaseModel, Field`                          -> pydantic
-# No polars, no pandas, no pyarrow, no joblib, no scikit-learn, no google-genai anywhere in this
-# service module - it reads plain JSON with the stdlib `json` module only. `uvicorn` is added below
-# (same as every other BP's own Dockerfile) purely as the ASGI server this image's CMD invokes -
-# bp5_driver_service.py itself never imports it.
+# Security choices (real, not decorative):
+#   - slim base image pinned by digest (Dependabot proposes new digests; minor/major Python bumps are ignored)
+#   - non-root uid/gid 10001 (matches the Kubernetes securityContext); runs with a read-only root filesystem
+#     (writable /tmp and /app/governance are tmpfs/emptyDir mounts in compose and Kubernetes)
+#   - model bundles are SHA-256 verified before they are unpickled; /ready answers 503 until the real
+#     artifact is loaded and verified (src/services/platform_security.py)
+#   - one Uvicorn worker per container: scale out with replicas, which also keeps the Prometheus counters exact
+#   - API keys (C360_API_KEY and/or named C360_API_KEYS) and GEMINI_API_KEY are run-time secrets, never baked in
+# Serves the real, committed BP5 artifacts.
 
-# API-key auth added 2026-09-26 (src/services/service_auth.py, see SECURITY.md): this image's
-# dependency list above is UNCHANGED - the new services.service_auth import needs only fastapi
-# (already installed above), nothing new.
+FROM python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
 
-FROM python:3.11-slim
+LABEL org.opencontainers.image.title="Customer360 Navigator - BP5 Root-Cause and Driver Analytics (Reporting)"
+LABEL org.opencontainers.image.description="Read-only reporting over BP5's committed Gate 5 root-cause reports and Gate 7 manifest. Association only, never causal."
+LABEL org.opencontainers.image.source="https://github.com/rnanda19/Customer360_Navigator_Enterprise_Suite"
 
-LABEL org.opencontainers.image.title="Customer360 Navigator - BP5 Root-Cause & Driver Analytics (Reporting)"
-LABEL org.opencontainers.image.description="Read-only reporting service over BP5's real, committed Gate 5 prioritized root-cause reports and Gate 7 executive rollup manifest - not an ML inference service and not a GenAI service. Association only, never causal."
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+    C360_PROJECT_ROOT=/app PYTHONPATH=/app/src
 
 WORKDIR /app
 
-RUN useradd --no-create-home --uid 1000 c360service
+RUN groupadd --gid 10001 c360service \
+    && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin c360service
 
 RUN pip install --no-cache-dir \
         "fastapi>=0.115" \
         "pydantic>=2.0" \
-        "uvicorn>=0.30"
+        "uvicorn>=0.30" \
+        "prometheus-client>=0.20"
 
-COPY --chown=c360service:c360service PROJECT_STRUCTURE_LOCKED.md ./PROJECT_STRUCTURE_LOCKED.md
-COPY --chown=c360service:c360service src/ ./src/
+COPY --chown=10001:10001 PROJECT_STRUCTURE_LOCKED.md ./PROJECT_STRUCTURE_LOCKED.md
+COPY --chown=10001:10001 src/ ./src/
+COPY --chown=10001:10001 notebooks/bp5_root_cause_driver_analytics/artifacts/gate5_prioritized_root_cause_report_outcome_1_intervention_required.json ./notebooks/bp5_root_cause_driver_analytics/artifacts/gate5_prioritized_root_cause_report_outcome_1_intervention_required.json
+COPY --chown=10001:10001 notebooks/bp5_root_cause_driver_analytics/artifacts/gate5_prioritized_root_cause_report_outcome_2_timely_response_failure.json ./notebooks/bp5_root_cause_driver_analytics/artifacts/gate5_prioritized_root_cause_report_outcome_2_timely_response_failure.json
+COPY --chown=10001:10001 notebooks/bp5_root_cause_driver_analytics/artifacts/executive_rollup_manifest.json ./notebooks/bp5_root_cause_driver_analytics/artifacts/executive_rollup_manifest.json
 
-# Real, static prerequisites this service reads at request time (never at build time) - BP5's own
-# real Gate 5 prioritized root-cause reports (one per real outcome) and Gate 7 executive rollup.
-COPY --chown=c360service:c360service notebooks/bp5_root_cause_driver_analytics/artifacts/gate5_prioritized_root_cause_report_outcome_1_intervention_required.json \
-     ./notebooks/bp5_root_cause_driver_analytics/artifacts/gate5_prioritized_root_cause_report_outcome_1_intervention_required.json
-COPY --chown=c360service:c360service notebooks/bp5_root_cause_driver_analytics/artifacts/gate5_prioritized_root_cause_report_outcome_2_timely_response_failure.json \
-     ./notebooks/bp5_root_cause_driver_analytics/artifacts/gate5_prioritized_root_cause_report_outcome_2_timely_response_failure.json
-COPY --chown=c360service:c360service notebooks/bp5_root_cause_driver_analytics/artifacts/executive_rollup_manifest.json \
-     ./notebooks/bp5_root_cause_driver_analytics/artifacts/executive_rollup_manifest.json
+RUN mkdir -p /app/governance && chown 10001:10001 /app/governance
 
-ENV C360_PROJECT_ROOT=/app
-ENV PYTHONPATH=/app/src
-ENV PYTHONUNBUFFERED=1
-
-USER c360service
+USER 10001:10001
 
 EXPOSE 8005
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8005/health', timeout=3).status == 200 else 1)"
 
-CMD ["uvicorn", "services.bp5_driver_service:app", "--host", "0.0.0.0", "--port", "8005"]
+CMD ["uvicorn", "services.bp5_driver_service:app", "--host", "0.0.0.0", "--port", "8005", "--workers", "1"]

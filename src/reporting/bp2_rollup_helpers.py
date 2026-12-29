@@ -21,7 +21,7 @@ Standing rules this module follows (identical to bp1_rollup_helpers.py):
     build_gate6_governance_detail() for the two gates not otherwise covered by a chart.
   - WARP: matplotlib figures are built once per figure and reused (rendered to a shared in-memory
     PNG buffer) across the DOCX and PPTX exports, never rebuilt per document.
-  - This module performs no I/O side effects at import time and is never executed by Claude — only
+  - This module performs no I/O side effects at import time and is never executed by the authoring assistant — only
     the user's own notebook run calls it, per the project's execution-boundary rule.
 """
 

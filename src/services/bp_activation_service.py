@@ -42,6 +42,7 @@ from typing import Literal, Optional
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from services.platform_security import install_platform
 from services.service_auth import require_api_key
 
 SERVICE_NAME = "bp_activation_service"
@@ -79,8 +80,7 @@ def _get_conn() -> sqlite3.Connection:
     global _CONN
     if _CONN is None:
         _CONN = sqlite3.connect(":memory:", check_same_thread=False)
-        _CONN.execute(
-            """
+        _CONN.execute("""
             CREATE TABLE activation_log (
                 event_id TEXT PRIMARY KEY,
                 event_type TEXT NOT NULL,
@@ -89,8 +89,7 @@ def _get_conn() -> sqlite3.Connection:
                 payload_json TEXT NOT NULL,
                 created_at_utc TEXT NOT NULL
             )
-            """
-        )
+            """)
     return _CONN
 
 
@@ -125,6 +124,18 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+
+def _platform_ready() -> tuple[bool, Optional[str]]:
+    try:
+        with _DB_LOCK:
+            _get_conn().execute("SELECT 1")
+    except Exception:  # noqa: BLE001 - a broken in-process store means "not ready", never a crash
+        return False, "simulated activation store unavailable"
+    return True, None
+
+
+install_platform(app, service="activation", ready=_platform_ready)
 
 
 # ---------------------------------------------------------------------------

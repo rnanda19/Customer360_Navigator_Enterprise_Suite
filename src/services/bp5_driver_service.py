@@ -17,7 +17,7 @@ prioritized root-cause report JSON artifacts and Gate 7 executive rollup manifes
 notebooks/bp5_root_cause_driver_analytics/artifacts/ - the same "COPY the real committed
 notebooks/**/artifacts/ JSON directly, no models/ persistence step" shape BP6's own service already
 established (notebooks/**/artifacts/ is NOT gitignored - see .gitignore - so these are real,
-already-committed evidence, not something a Claude session generates).
+already-committed evidence, not something an authoring session generates).
 
 BP5 fits no supervised classifier for a decision boundary (its Gate 3 logistic regression exists
 only to drive SHAP and coefficient-based association findings, per its own module docstring in
@@ -50,6 +50,7 @@ from typing import Any, Optional
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from services.platform_security import install_platform, public_path
 from services.service_auth import require_api_key
 
 BP_ID = "bp5"
@@ -110,12 +111,12 @@ def _load_json(path: Path) -> tuple[Optional[dict[str, Any]], Optional[str]]:
     an error string, not thrown, so a handle can hold a per-artifact loaded/error state without any
     one missing file preventing the others from loading."""
     if not path.exists():
-        return None, f"Real artifact not found at {path}."
+        return None, f"Real artifact not found ({public_path(path)})."
     try:
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f), None
-    except (OSError, ValueError) as e:  # noqa: BLE001 - any read/parse failure means "not loaded"
-        return None, f"Real artifact at {path} failed to load: {e}"
+    except (OSError, ValueError):  # noqa: BLE001 - any read/parse failure means "not loaded"
+        return None, f"Real artifact ({public_path(path)}) failed to load."
 
 
 class DriverReportHandle:
@@ -184,6 +185,17 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+
+def _platform_ready() -> tuple[bool, Optional[str]]:
+    if _handle is None:
+        return False, "starting"
+    if _handle.n_outcomes_loaded == 0:
+        return False, "no BP5 Gate 5 prioritized root-cause report is loaded - run BP5 Gate 5 for real first"
+    return True, None
+
+
+install_platform(app, service="bp5", ready=_platform_ready)
 
 
 class DriverHealthResponse(BaseModel):

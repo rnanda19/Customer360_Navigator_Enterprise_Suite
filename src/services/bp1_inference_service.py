@@ -34,6 +34,7 @@ if str(_THIS_FILE_SRC_DIR) not in sys.path:
 
 from models.model_persistence import predict_bp1  # noqa: E402
 from monitoring import prediction_monitor  # noqa: E402
+from services.platform_security import install_platform  # noqa: E402
 from services.service_auth import require_api_key  # noqa: E402
 from services.service_common import (  # noqa: E402
     HealthResponse,
@@ -80,6 +81,12 @@ app = FastAPI(
     description="Predicts a customer's BANKING77 intent class from raw complaint/message text.",
     version="0.1.0",
     lifespan=lifespan,
+)
+
+install_platform(
+    app,
+    service=BP_ID,
+    ready=lambda: _handle.ready() if _handle is not None else (False, "starting"),
 )
 
 # Phase H: centralized model serving contracts (src/services/serving_contracts.py) - additive,

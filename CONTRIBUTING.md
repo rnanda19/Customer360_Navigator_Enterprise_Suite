@@ -12,9 +12,14 @@ result that wasn't actually executed.
 
 ## Local setup
 ```bash
-python -m pip install -e .
-python -m pip install -r requirements.txt
-pytest tests/ -v
+make install          # editable src/ install + requirements.txt
+make dev              # lint/type-check tools, operations layer, pre-commit hooks
+make check            # everything CI runs on Python code: lint, mypy, bandit, tests, notebook syntax, site --check
 ```
-See `README.md` → "Reproducing this locally" for the full notebook-execution workflow, and `Makefile` for
-the shortcut targets (`make install`, `make test`, `make lint`).
+`make help` lists every command (local stack, smoke and load tests, Kubernetes validation, alert-rule tests,
+MLflow registration, the Prefect pipeline and the MCP server). A pull request must pass `make check`; the CI
+workflow additionally builds and load-tests every service container and runs the security scans.
+
+Numbers in the README and on the site are generated from the saved results by `scripts/build_site.py` - edit the
+saved result (by re-running its notebook), never the number. Anything not computed by a notebook is labelled
+ASSUMPTION.

@@ -21,7 +21,7 @@ audits exactly what BP5's own real, already-committed evidence actually is: the 
 root-cause report JSON (one per outcome) and the Gate 7 executive rollup manifest, both already
 real-run confirmed and already committed under notebooks/bp5_root_cause_driver_analytics/artifacts/
 (NOT gitignored - see .gitignore - so these are real, already-committed evidence, not something a
-Claude session generates), exactly the same "read the real committed artifacts directly" shape
+The authoring assistant session generates), exactly the same "read the real committed artifacts directly" shape
 bp5_driver_service.py itself already established, and BP6's own service before it.
 
 What this module actually checks, against BP5's real, two-outcome artifact shape:

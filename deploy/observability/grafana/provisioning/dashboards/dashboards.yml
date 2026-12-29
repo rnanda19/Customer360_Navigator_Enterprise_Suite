@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: customer360
+    folder: Customer360 Navigator
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

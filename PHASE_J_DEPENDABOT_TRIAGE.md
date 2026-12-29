@@ -1,3 +1,7 @@
+> **Historical record** (kept unedited for provenance, sanitised 2026-12-29: machine paths, usernames and
+> authoring-tool wording removed). It describes the repository as it was at the time of writing; workflow names,
+> service counts and controls it mentions may since have changed - see CHANGELOG.md (1.2.0) and SECURITY.md.
+
 # Phase J (Part 1) — Dependabot PR Triage
 
 Real, individually-tested triage of all 19 open Dependabot PRs on this repository, per the
@@ -30,14 +34,14 @@ their own sections below — and are not touched by this commit.
 | 13-19 | Docker base image (7 services) | `python:3.11-slim` → `python:3.14-slim` | **Held** | See "Docker base images" section below - cannot build Docker locally in this environment |
 
 11 of 19 PRs resolved and merged in this commit (by matching the identical change Dependabot's
-own PR makes, since this session has no GitHub write/merge credentials - see "How 'merged' was
+own PR makes, since this pass has no GitHub write/merge credentials - see "How 'merged' was
 done" below). 8 held, explicitly, with reasons - not silently skipped.
 
 ## How "merged" was done
 
-This session has read-only access to GitHub's REST API from the user's own machine (used to
+This pass has read-only access to GitHub's REST API from the user's own machine (used to
 fetch the real open-PR list) and no push/merge credentials anywhere in this environment -
-identical to every other phase this session, where the user runs `git push` themselves. For each
+identical to every other phase this pass, where the user runs `git push` themselves. For each
 PR verdicted "Merged" above, this commit makes the exact same `requirements.txt` /
 `.github/workflows/*.yml` change that PR's own diff makes. Once this commit is pushed to `main`,
 Dependabot detects the requirement is already satisfied and closes the corresponding PR as
@@ -90,7 +94,7 @@ guide confirmed real, documented breaking changes exist between major versions o
 in the ecosystem - see Sources below), consistent with the kind of risk a major bump normally
 carries. Attempting a real functional compatibility test (installing transformers 5.17.0 plus
 its real dependency chain and re-running the BP1 notebook's embedding step) was not completed in
-this session: the user's machine's dev VM hit a genuine, verified disk-space wall (`/sessions`
+this pass: the user's machine's dev VM hit a genuine, verified disk-space wall (`/sessions`
 filesystem at 100% full, confirmed via `df -h`) partway through, and transformers' real
 dependency chain (tokenizers, safetensors, huggingface_hub, and typically torch for actual model
 execution) would not fit in the space that was recovered.
@@ -123,7 +127,7 @@ passing, since each service's Dockerfile pulls a different real dependency set.
 
 ## Full regression after this commit's changes
 
-Ran in the same 3-batch split this session has used throughout (device_bash's ~120s per-call
+Ran in the same 3-batch split this pass has used throughout (device_bash's ~120s per-call
 limit): `tests/mlops` 89 passed; `tests/monitoring tests/shared tests/identity_resolution
 tests/services tests/deployment` 444 passed/3 skipped; all 8 `tests/bp*_...` directories 238
 passed/6 skipped. **Total: 771 passed, 9 skipped, 0 failed (780 total)** - identical to the
@@ -140,9 +144,9 @@ Does not claim all 19 Dependabot PRs are resolved - 8 remain genuinely open and 
 reasons. Does not claim the transformers bump is safe - it is undetermined, honestly. Does not
 claim any of the 7 Docker base-image bumps are safe - none have been build-tested, by this
 session or any other, at the time of this commit. Does not claim mypy's 62 real findings are
-fixed - they are disclosed, not resolved. Does not claim this session has GitHub merge
+fixed - they are disclosed, not resolved. Does not claim this pass has GitHub merge
 credentials - the PR closures this commit is expected to trigger happen through Dependabot's own
-automatic "requirement already satisfied" detection, not through an API call this session made.
+automatic "requirement already satisfied" detection, not through an API call this pass made.
 
 Sources (transformers v5 migration risk):
 - https://lmms-engine.readthedocs.io/en/latest/troubleshoot/transformers_5_migration.html

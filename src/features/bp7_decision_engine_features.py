@@ -83,7 +83,7 @@ own `association_not_causation_disclaimer`, carried forward verbatim into every 
 emits).
 
 This module is import-only shared logic (HYPER). It performs no I/O side effects at import time
-and is never executed by Claude - only the user runs it, in their own environment, per the
+and is never executed by the authoring assistant - only the user runs it, in their own environment, per the
 project's execution-boundary rule.
 
 Public functions/constants:

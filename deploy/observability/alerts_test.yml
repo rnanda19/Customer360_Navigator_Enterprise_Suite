@@ -1,0 +1,98 @@
+# promtool test rules deploy/observability/alerts_test.yml  - unit tests for the alert rules
+rule_files: [alerts.yml]
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'up{job="bp7",instance="bp7:8007"}'
+        values: "0x8"
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: C360ServiceDown
+        exp_alerts:
+          - exp_labels: {severity: critical, job: bp7, instance: "bp7:8007"}
+            exp_annotations: {summary: "bp7 (bp7:8007) is not answering", description: "Prometheus could not scrape the service for 1 minute."}
+  - interval: 1m
+    input_series:
+      - series: 'c360_artifact_loaded{service="bp1",instance="bp1:8001"}'
+        values: "0x10"
+      - series: 'c360_model_integrity_failures_total{service="bp1",instance="bp1:8001"}'
+        values: "0 1 1 1 1 1 1 1 1 1 1"
+    alert_rule_test:
+      - eval_time: 6m
+        alertname: C360ArtifactNotLoaded
+        exp_alerts:
+          - exp_labels: {severity: critical, service: bp1}
+            exp_annotations: {summary: "bp1 is running without its verified artifact", description: "/ready answers 503 and protected routes answer 503. Check /ready's reason (docs/RUNBOOK.md)."}
+      - eval_time: 6m
+        alertname: C360ModelIntegrityFailure
+        exp_alerts:
+          - exp_labels: {severity: critical, service: bp1, instance: "bp1:8001"}
+            exp_annotations: {summary: "A model bundle failed its SHA-256 fingerprint check on bp1", description: "Treat as a security incident: the deployed file is not the persisted one (docs/RUNBOOK.md)."}
+  - interval: 1m
+    input_series:
+      # 5% server errors for 10 minutes
+      - series: 'c360_requests_total{service="bp4",route="/clusters",status="200"}'
+        values: "0+95x10"
+      - series: 'c360_requests_total{service="bp4",route="/clusters",status="500"}'
+        values: "0+5x10"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: C360ServerErrors
+        exp_alerts:
+          - exp_labels: {severity: critical, service: bp4}
+            exp_annotations: {summary: "bp4 returns server errors", description: "More than 1% of requests failed with 5xx in the last 5 minutes."}
+  - interval: 1m
+    input_series:
+      - series: 'c360_unauthorised_total{service="bp6"}'
+        values: "0+120x10"
+      - series: 'c360_rate_limited_total{service="bp1",client="batch-job"}'
+        values: "0+60x20"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: C360UnauthorisedSpike
+        exp_alerts:
+          - exp_labels: {severity: warning, service: bp6}
+            exp_annotations: {summary: "More than 1 rejected request per second on bp6", description: "Requests without a valid X-API-Key - a misconfigured client or a probing attempt."}
+      - eval_time: 20m
+        alertname: C360ClientRateLimited
+        exp_alerts:
+          - exp_labels: {severity: warning, service: bp1, client: batch-job}
+            exp_annotations: {summary: "Client batch-job is being rate limited on bp1", description: "A client keeps exceeding its per-client limit - a runaway job, a retry storm or abuse."}
+  - interval: 1m
+    input_series:
+      # 77% intervention share, the validated operating point: no alert
+      - series: 'c360_decisions_total{service="bp7",outcome="intervene"}'
+        values: "0+77x70"
+      - series: 'c360_decisions_total{service="bp7",outcome="standard"}'
+        values: "0+23x70"
+    alert_rule_test:
+      - {eval_time: 65m, alertname: C360Bp7InterventionShareDrift, exp_alerts: []}
+  - interval: 1m
+    input_series:
+      # 40% intervention share for an hour: drift alert (|0.40 - 0.768415| = 0.368415)
+      - series: 'c360_decisions_total{service="bp7",outcome="intervene"}'
+        values: "0+40x70"
+      - series: 'c360_decisions_total{service="bp7",outcome="standard"}'
+        values: "0+60x70"
+    alert_rule_test:
+      - eval_time: 65m
+        alertname: C360Bp7InterventionShareDrift
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: "BP7 intervention share moved 36.84% away from the validated 76.84%", description: "The served decision mix no longer matches Gate 5 - check which complaints are being looked up and the BP7 self-test."}
+  - interval: 1m
+    input_series:
+      # p95 of 100 ms on bp7 for 15 minutes
+      - series: 'c360_request_seconds_bucket{service="bp7",route="/decide/{complaint_id}",le="0.05"}'
+        values: "0+10x15"
+      - series: 'c360_request_seconds_bucket{service="bp7",route="/decide/{complaint_id}",le="0.1"}'
+        values: "0+100x15"
+      - series: 'c360_request_seconds_bucket{service="bp7",route="/decide/{complaint_id}",le="+Inf"}'
+        values: "0+100x15"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: C360LatencyAboveSLO
+        exp_alerts:
+          - exp_labels: {severity: warning, service: bp7}
+            exp_annotations: {summary: "bp7 p95 latency above 50 ms", description: "p95 latency is 97.22ms over the last 5 minutes (objective 50 ms)."}

@@ -1,0 +1,19 @@
+# Root build context ignore list (each service also has its own Dockerfile.dockerignore next to its Dockerfile).
+.git/
+.github/
+**/__pycache__/
+**/*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.env
+*.pem
+*.key
+data/
+docs/
+reports/
+powerbi/
+tests/
+orchestration/runs/
+mlops/mlruns/
+mlops/mlflow.db

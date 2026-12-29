@@ -9,6 +9,8 @@ behavior under test, explanatory docstrings for why each case matters.
 
 from __future__ import annotations
 
+import hashlib
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -20,6 +22,7 @@ from sklearn.preprocessing import LabelEncoder, OneHotEncoder
 
 from models.model_persistence import (
     REQUIRED_KEYS,
+    ModelIntegrityError,
     load_model_bundle,
     predict_bp1,
     predict_bp2,
@@ -207,8 +210,58 @@ def test_load_rejects_non_dict_payload(tmp_path):
 
     path = tmp_path / "not_a_bundle.joblib"
     joblib.dump([1, 2, 3], path)  # a real file exists, but the payload isn't a bundle dict
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
     with pytest.raises(ValueError, match="not a dict bundle"):
+        load_model_bundle(path, expected_sha256=digest)
+
+
+def test_save_writes_a_sha256_sidecar_that_load_checks(tmp_path):
+    out_path = tmp_path / "bp1.joblib"
+    stats = save_model_bundle(_bp1_bundle_for_integrity(), out_path)
+    sidecar = tmp_path / "bp1.joblib.sha256"
+    assert sidecar.read_text(encoding="utf-8").split()[0] == stats["sha256"]
+    assert load_model_bundle(out_path)["bp_id"] == "bp1"
+
+
+def test_load_refuses_a_bundle_whose_bytes_changed(tmp_path):
+    out_path = tmp_path / "bp1.joblib"
+    save_model_bundle(_bp1_bundle_for_integrity(), out_path)
+    out_path.write_bytes(out_path.read_bytes() + b"tampered")
+    with pytest.raises(ModelIntegrityError, match="fingerprint mismatch"):
+        load_model_bundle(out_path)
+
+
+def test_load_refuses_a_bundle_without_any_fingerprint(tmp_path, monkeypatch):
+    import joblib
+
+    monkeypatch.delenv("C360_ALLOW_UNVERIFIED_MODEL", raising=False)
+    monkeypatch.delenv("C360_MODEL_SHA256", raising=False)
+    path = tmp_path / "unsigned.joblib"
+    joblib.dump(_bp1_bundle_for_integrity(), path)
+    with pytest.raises(ModelIntegrityError, match="no fingerprint"):
         load_model_bundle(path)
+    monkeypatch.setenv("C360_ALLOW_UNVERIFIED_MODEL", "1")  # explicit local-development override only
+    assert load_model_bundle(path)["bp_id"] == "bp1"
+
+
+def test_explicit_metadata_fingerprint_wins_over_the_sidecar(tmp_path):
+    out_path = tmp_path / "bp1.joblib"
+    stats = save_model_bundle(_bp1_bundle_for_integrity(), out_path)
+    (tmp_path / "bp1.joblib.sha256").write_text("0" * 64, encoding="utf-8")
+    assert load_model_bundle(out_path, expected_sha256=stats["sha256"])["bp_id"] == "bp1"
+    with pytest.raises(ModelIntegrityError):
+        load_model_bundle(out_path)
+
+
+def _bp1_bundle_for_integrity() -> dict:
+    return {
+        "bp_id": "bp1",
+        "champion_name": "synthetic",
+        "pipeline": None,
+        "label_encoder": None,
+        "class_names": ["a", "b"],
+        "metadata": {"synthetic_fixture": True},
+    }
 
 
 def test_required_keys_contract_covers_all_supported_bps():

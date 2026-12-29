@@ -6,7 +6,7 @@ Aggregates the **real Gold-layer outputs already produced by BP1-7** into a Powe
 semantic layer — **explicitly never "a ninth modeling problem"**: no predictive target, no
 classifier, no GenAI call of its own. Its only outputs are governed Gold Parquet tables and the
 suite-wide executive rollup; the interactive `.pbix` itself is an explicit **human, Power BI
-Desktop step**, never a Claude deliverable (Master Plan Section 19).
+Desktop step**, never a the authoring assistant deliverable (Master Plan Section 19).
 
 ## 2. End-to-end architecture
 
@@ -29,7 +29,7 @@ BP7's Gate 5 outputs → 4 more real Gold parquet tables"]
 powerbi/gold_tables/"]
     E --> F["👤 Human step: Power BI Desktop
 Customer360_Navigator_Executive_Report.pbix
-7 pages — never Claude-authored"]
+7 pages — never assistant-authored"]
 
     A --> G["🌐 00 Suite Executive Rollup
 src/reporting/suite_rollup_helpers.py
@@ -55,7 +55,7 @@ src/deployment/bp8_readiness_verdict.py
 
 **Color key:** 🔵 blue = raw input (other BPs' real Gold outputs) · 🟣 purple = BP8's own 3 gates ·
 🟢 teal (bold) = the real, on-disk Gold table set · 🟠 orange = the one deliberately human,
-non-Claude step · 🩷 pink = the suite-wide rollup that reads all 8 BPs · 🟢 green = hardening layer.
+non-the authoring assistant step · 🩷 pink = the suite-wide rollup that reads all 8 BPs · 🟢 green = hardening layer.
 
 ## 3. Gate pipeline (all 3 real gates real-run confirmed)
 
@@ -66,7 +66,7 @@ non-Claude step · 🩷 pink = the suite-wide rollup that reads all 8 BPs · �
 | 3 | Decision-Engine KPI Extension | `src/features/bp8_gate3_decision_engine_kpi_builders.py`. Real-run 2026-09-25T08:51:00Z: reformats BP7's own real Gate 5 population-scale outputs (never recomputed) into **4 more real Gold Parquet tables**: `decision_engine_action_breakdown` (3 rows), `decision_engine_tier_crosstab` (8 rows), `decision_engine_disparate_impact` (4 rows), `decision_engine_summary` (1 row) |
 
 **Total: 11 real Gold Parquet tables** in `powerbi/gold_tables/` (7 from Gate 2 + 4 from Gate 3).
-BP8 has no Gates 4-7 by design — Section 19 of the Master Plan names no further Claude-authored
+BP8 has no Gates 4-7 by design — Section 19 of the Master Plan names no further assistant-authored
 gate beyond the Gold-table build; those steps are **honestly PENDING**, not silently skipped.
 
 **Explicit, disclosed scope decision:** `genai_resolution_kpis` (BP6) is **permanently out of

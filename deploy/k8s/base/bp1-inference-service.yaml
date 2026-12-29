@@ -1,0 +1,112 @@
+# bp1-inference-service: one Uvicorn worker per pod, scaled by the HPA; /ready gates traffic on the verified artifact.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: c360-bp1-inference-service
+  namespace: customer360
+  labels:
+    app.kubernetes.io/name: c360-bp1-inference-service
+    app.kubernetes.io/part-of: customer360
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: c360-bp1-inference-service
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: c360-bp1-inference-service
+        app.kubernetes.io/part-of: customer360
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8001"
+        prometheus.io/path: /metrics
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: bp1-inference-service
+          image: ghcr.io/rnanda19/c360-bp1-inference-service:1.2.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8001}
+          env:
+            - name: C360_API_KEY
+              valueFrom:
+                secretKeyRef: {name: c360-api-keys, key: C360_API_KEY, optional: true}
+            - name: C360_API_KEYS  # named, rotatable keys: "client-a:key1,client-b:key2"
+              valueFrom:
+                secretKeyRef: {name: c360-api-keys, key: C360_API_KEYS, optional: true}
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          readinessProbe:
+            httpGet: {path: /ready, port: http}  # 503 until the verified artifact is loaded
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            failureThreshold: 30
+            periodSeconds: 2
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: governance, mountPath: /app/governance}
+      volumes:
+        - {name: tmp, emptyDir: {}}
+        - {name: governance, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: c360-bp1-inference-service
+  namespace: customer360
+  labels:
+    app.kubernetes.io/name: c360-bp1-inference-service
+spec:
+  selector:
+    app.kubernetes.io/name: c360-bp1-inference-service
+  ports:
+    - {name: http, port: 8001, targetPort: http}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: c360-bp1-inference-service
+  namespace: customer360
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: c360-bp1-inference-service}
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 65}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: c360-bp1-inference-service
+  namespace: customer360
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: c360-bp1-inference-service
