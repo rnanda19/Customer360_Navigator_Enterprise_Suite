@@ -1,0 +1,37 @@
+{
+  "unit": "BP8",
+  "set": "documented thresholds",
+  "note": "Thresholds already documented in the repository (cited per row); observed values come from the unit's saved results. Not pre-registered criteria.",
+  "criteria": [
+    {
+      "unit": "BP8",
+      "id": "BP8-G1-UPSTREAM",
+      "criterion": "Every upstream BP reached Gate 6 before aggregation",
+      "threshold": "7 of 7",
+      "observed": "7 of 7",
+      "result": "PASS",
+      "source": "notebooks/bp8_executive_product_analytics/artifacts/gate2_gold_table_manifest.json",
+      "documented_in": "bp8 policy.json aggregation_scope_definition"
+    },
+    {
+      "unit": "BP8",
+      "id": "BP8-G2-GOLD",
+      "criterion": "Every Gold table in the manifests is committed",
+      "threshold": "all present",
+      "observed": "11 of 11",
+      "result": "PASS",
+      "source": "notebooks/bp8_executive_product_analytics/artifacts/gate2/gate3 manifests + powerbi/gold_tables/",
+      "documented_in": "bp8 policy.json power_bi_layer_scope"
+    },
+    {
+      "unit": "BP8",
+      "id": "BP8-G3-UNTOUCHED",
+      "criterion": "Gate 3 left the Gate 1/2 files unchanged",
+      "threshold": "verified untouched",
+      "observed": "verified",
+      "result": "PASS",
+      "source": "notebooks/bp8_executive_product_analytics/artifacts/gate3_decision_engine_kpi_manifest.json",
+      "documented_in": "gate3_decision_engine_kpi_manifest.json gate1_gate2_files_verified_untouched"
+    }
+  ]
+}

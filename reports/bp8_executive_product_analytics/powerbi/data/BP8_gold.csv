@@ -1,0 +1,12 @@
+gate,category,table,rows,columns
+2,friction_trends,bp8_gold_friction_trends.parquet,700,4
+2,escalation_trends,bp8_gold_escalation_trends.parquet,521,4
+2,product_opportunity_flags,bp8_gold_product_opportunity_flags.parquet,37160,14
+2,customer_intent_and_volume,bp8_gold_customer_intent_taxonomy_trends.parquet,262,4
+2,customer_intent_and_volume,bp8_gold_customer_intent_banking77_categories.parquet,154,4
+2,root_cause_driver_kpis,bp8_gold_root_cause_outcome_trends.parquet,660,5
+2,root_cause_driver_kpis,bp8_gold_root_cause_field_driver_ranking.parquet,10,10
+3,decision_engine_kpis__action_breakdown,bp8_gold_decision_engine_action_breakdown.parquet,3,5
+3,decision_engine_kpis__tier_crosstab,bp8_gold_decision_engine_tier_crosstab.parquet,8,3
+3,decision_engine_kpis__disparate_impact,bp8_gold_decision_engine_disparate_impact.parquet,4,4
+3,decision_engine_kpis__summary,bp8_gold_decision_engine_summary.parquet,1,21

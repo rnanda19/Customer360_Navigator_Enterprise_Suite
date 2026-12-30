@@ -3,8 +3,9 @@
 ## Supported versions
 | Version | Supported |
 |---|---|
-| 1.2.x (main) | ✅ security fixes |
-| < 1.2 | ❌ upgrade to 1.2 |
+| 1.3.x (main) | ✅ security fixes |
+| 1.2.x | ✅ security fixes until 1.4 |
+| < 1.2 | ❌ upgrade to 1.3 |
 
 ## Reporting a vulnerability
 Please **do not open a public issue**. Use GitHub's private reporting: **Security → Report a vulnerability** on this

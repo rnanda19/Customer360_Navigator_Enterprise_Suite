@@ -1,0 +1,77 @@
+{
+  "unit": "BP1",
+  "set": "documented thresholds",
+  "note": "Thresholds already documented in the repository (cited per row); observed values come from the unit's saved results. Not pre-registered criteria.",
+  "criteria": [
+    {
+      "unit": "BP1",
+      "id": "BP1-G6-TESTS",
+      "criterion": "Gate 6 test suite passes",
+      "threshold": "0 failed tests",
+      "observed": "52 passed, 0 failed",
+      "result": "PASS",
+      "source": "notebooks/bp1_customer_intent_classification/artifacts/gate6_governance_summary.json",
+      "documented_in": "gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()"
+    },
+    {
+      "unit": "BP1",
+      "id": "BP1-G6-SYNTAX",
+      "criterion": "Gate 6 notebook syntax audit passes",
+      "threshold": "every notebook parses",
+      "observed": "all passed",
+      "result": "PASS",
+      "source": "notebooks/bp1_customer_intent_classification/artifacts/gate6_governance_summary.json",
+      "documented_in": "gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()"
+    },
+    {
+      "unit": "BP1",
+      "id": "BP1-PERF-ACCURACY",
+      "criterion": "Registry minimum: held out test accuracy",
+      "threshold": ">= 0.80",
+      "observed": "0.8224",
+      "result": "PASS",
+      "source": "notebooks/bp1_customer_intent_classification/artifacts/gate3_champion_test_classification_report.json",
+      "documented_in": "src/mlops/governance.py MODEL_PERFORMANCE_THRESHOLDS (registry promotion minimums)"
+    },
+    {
+      "unit": "BP1",
+      "id": "BP1-PERF-F1_MACRO",
+      "criterion": "Registry minimum: held out test f1 macro",
+      "threshold": ">= 0.78",
+      "observed": "0.8221",
+      "result": "PASS",
+      "source": "notebooks/bp1_customer_intent_classification/artifacts/gate3_champion_test_classification_report.json",
+      "documented_in": "src/mlops/governance.py MODEL_PERFORMANCE_THRESHOLDS (registry promotion minimums)"
+    },
+    {
+      "unit": "BP1",
+      "id": "BP1-G4-REPRO",
+      "criterion": "Gate 4 reproduces Gate 3 CV F1-macro",
+      "threshold": "|diff| <= 1e-4",
+      "observed": "1.5e-05",
+      "result": "PASS",
+      "source": "notebooks/bp1_customer_intent_classification/artifacts/gate4_statistical_validation.json",
+      "documented_in": "src/deployment/readiness_verdict.py ACCURACY_TOLERANCE = 1e-4"
+    },
+    {
+      "unit": "BP1",
+      "id": "BP1-G5-REPRO",
+      "criterion": "Gate 5 reproduces Gate 3 test accuracy",
+      "threshold": "|diff| <= 1e-4",
+      "observed": "3e-06",
+      "result": "PASS",
+      "source": "notebooks/bp1_customer_intent_classification/artifacts/gate5_decision_layer_summary.json",
+      "documented_in": "src/deployment/readiness_verdict.py ACCURACY_TOLERANCE = 1e-4"
+    },
+    {
+      "unit": "BP1",
+      "id": "BP1-G5-GROUND",
+      "criterion": "Every reason code grounded in the model",
+      "threshold": "0 grounding failures",
+      "observed": "0",
+      "result": "PASS",
+      "source": "notebooks/bp1_customer_intent_classification/artifacts/gate5_decision_layer_summary.json",
+      "documented_in": "gate5_decision_layer_summary.json reason_code_grounding_failures (Gate 5 rule: must be 0)"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+candidate,coverage_pct,intervention_flag_rate,bp3_agreement_rate,score_std
+equal_weight_baseline,100.0,0.11595,0.94662,0.10641494105716244
+domain_informed_weighted,100.0,0.769439,0.28697,0.1006225402874672
+correlation_aware,100.0,0.768415,0.285865,0.10263581452494992
+correlation_aware_plus_lr_diagnostic,100.0,0.768415,0.285865,0.10263581452494992

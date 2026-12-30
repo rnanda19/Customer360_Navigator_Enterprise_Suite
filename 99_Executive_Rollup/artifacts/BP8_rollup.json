@@ -1,0 +1,36 @@
+{
+  "business_problem": "BP8",
+  "title": "Executive / Product Analytics",
+  "tier": "Build complete (Gold layer + Power BI)",
+  "kpis": [
+    {
+      "label": "Gold Parquet tables",
+      "value": "11"
+    },
+    {
+      "label": "KPI categories ready at Gate 2",
+      "value": "5 of 7"
+    },
+    {
+      "label": "Decision-engine KPI tables (Gate 3)",
+      "value": "4"
+    },
+    {
+      "label": "Upstream BPs at Gate 6",
+      "value": "7 of 7"
+    },
+    {
+      "label": "Documented thresholds met",
+      "value": "3 of 3"
+    }
+  ],
+  "headline_kpi": {
+    "label": "Gold Parquet tables",
+    "value": "11"
+  },
+  "champion": "Gold layer + Power BI (no model)",
+  "documented_thresholds_met": 3,
+  "documented_thresholds_total": 3,
+  "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp8_executive_product_analytics/html/BP8_Executive_Report.html",
+  "source": "notebooks/bp8_executive_product_analytics/artifacts"
+}

@@ -1,0 +1,13 @@
+unit,at_utc,change,source
+BP1,2026-09-22T04:53:54.488546+00:00,Gate 1 policy created,notebooks/bp1_customer_intent_classification/artifacts/policy.json
+BP2,2026-09-22T08:40:12.439074+00:00,Gate 1 policy created,notebooks/bp2_customer_friction_classification/artifacts/policy.json
+BP3,2026-09-23T06:43:07.078848+00:00,Gate 1 policy created,notebooks/bp3_complaint_escalation_prediction/artifacts/policy.json
+BP4,2026-09-23T13:53:52.050197+00:00,Gate 1 policy created,notebooks/bp4_customer_journey_analytics/artifacts/policy.json
+BP5,2026-09-24T07:16:13.829757+00:00,Gate 1 policy created,notebooks/bp5_root_cause_driver_analytics/artifacts/policy.json
+BP6,2026-09-24T15:44:03.886329+00:00,Gate 1 policy created,notebooks/bp6_genai_resolution_assistant/artifacts/policy.json
+BP7,2026-09-25T06:12:08.692639+00:00,Gate 1 policy created,notebooks/bp7_customer_navigator_decision_engine/artifacts/policy.json
+BP8,2026-09-25T09:37:59.826592+00:00,Gate 1 policy created,notebooks/bp8_executive_product_analytics/artifacts/policy.json
+BP3,2026-09-24T03:11:31.884280+00:00,Fairness-aware candidates v1/v2 rejected; original champion kept and finding accepted/disclosed,configs/bp3_complaint_escalation_prediction.yaml (governance decision)
+BP1,2026-11-02T08:07:36.890201+00:00,registry governance check passed=True,governance/model_governance_log.jsonl
+BP1,2026-11-02T08:09:47.666908+00:00,registry governance check passed=False,governance/model_governance_log.jsonl
+BP1,2026-11-02T08:09:47.689569+00:00,registry governance check passed=True,governance/model_governance_log.jsonl

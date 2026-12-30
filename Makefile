@@ -1,6 +1,6 @@
 # make help - one-word commands for the whole suite (Linux, macOS, WSL; on Windows use the commands inside)
 CODE = src tests scripts agents mlops orchestration docs/architecture
-.PHONY: help install dev lint format test check fixtures up down smoke load k8s-validate rules register pipeline-plan pipeline monitor agent site diagram clean
+.PHONY: help install dev lint format test check fixtures up down smoke load k8s-validate rules register pipeline-plan pipeline monitor agent site reports diagram clean
 
 help:            ## list the commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN {FS=":.*## "}; {printf "  \033[33m%-15s\033[0m %s\n", $$1, $$2}'
@@ -74,6 +74,12 @@ agent:           ## start the MCP server for AI agents (stdio)
 
 site:            ## refresh the website pages and the README results from the saved results
 	python scripts/build_site.py
+
+reports:         ## report pack (every unit + roll-up, all formats), governance pack, site, consistency check
+	python scripts/build_report_pack.py
+	python scripts/build_governance.py
+	python scripts/build_site.py
+	python scripts/check_report_consistency.py
 
 diagram:         ## regenerate the architecture SVG and 3200-px PNG
 	python docs/architecture/build_architecture.py

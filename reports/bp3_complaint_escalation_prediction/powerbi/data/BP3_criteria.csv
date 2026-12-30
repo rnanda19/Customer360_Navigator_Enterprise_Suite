@@ -1,0 +1,9 @@
+id,criterion,threshold,observed,result,documented_in
+BP3-G6-TESTS,Gate 6 test suite passes,0 failed tests,"189 passed, 0 failed",PASS,gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()
+BP3-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS,gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()
+BP3-PERF-ROC_AUC,Registry minimum: held out test roc auc,>= 0.95,0.9762,PASS,src/mlops/governance.py MODEL_PERFORMANCE_THRESHOLDS (registry promotion minimums)
+BP3-PERF-RECALL,Registry minimum: held out test recall,>= 0.90,0.9424,PASS,src/mlops/governance.py MODEL_PERFORMANCE_THRESHOLDS (registry promotion minimums)
+BP3-G4-REPRO,Gate 4 reproduces Gate 3 CV average precision,|diff| <= 1e-4,3e-06,PASS,src/deployment/readiness_verdict.py ACCURACY_TOLERANCE = 1e-4
+BP3-G5-REPRO,Gate 5 reproduces Gate 3 held-out PR-AUC,|diff| <= 1e-4,3.1e-05,PASS,src/deployment/readiness_verdict.py ACCURACY_TOLERANCE = 1e-4
+BP3-G5-GROUND,Every reason code grounded in the model,0 grounding failures,0,PASS,gate5_decision_layer_summary.json reason_code_grounding_failures (Gate 5 rule: must be 0)
+BP3-FAIR-45,Four-fifths rule on the Tags groups,selection-rate ratio >= 0.80,0.139,FAIL,src/reporting/bp3_rollup_helpers.py / bp7_rollup_helpers.py FOUR_FIFTHS_RULE_THRESHOLD = 0.8

@@ -1,0 +1,7 @@
+item,detail
+CFPB extract,"1,048,575 complaint rows x 15 columns"
+CFPB date received,1/10/2026 to 9/9/2026
+CFPB products / companies,"15 / 2,970"
+Banking77,"13,083 messages (10,003 train / 3,080 test), 77 intents"
+Profiled,2026-09-22 (notebooks/01_data_acquisition_profiling)
+Raw data,Not committed - data/ is gitignored; every figure here comes from saved results

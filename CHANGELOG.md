@@ -3,6 +3,41 @@
 Repo-level build history. Per-BP changelogs (model/gate-level detail) live in `reports/<bp>/CHANGELOG.md`.
 Every entry below corresponds to a real milestone logged in `docs/evidence_ledger/EVIDENCE_LEDGER.md`.
 
+## 1.3.0 - 2026-12-30 (Corporate Credit Risk IQ features)
+**Added**
+- Executive report pack (ADR 0009): `src/reporting/exec_report.py` vendored from Corporate Credit Risk IQ (Amber
+  identity, a "Same truth" SHA-256 line on every format, a generic ECharts unit template); `src/reporting/c360_feeds.py`
+  builds one feed per business problem from its saved results only; `scripts/build_report_pack.py` renders BP1-BP8 and
+  the roll-up to Word, Excel (tables + native charts), PowerPoint, PDF, offline interactive HTML (filters, light/dark)
+  and a Power BI pack (empty placeholder `.pbix` + CSVs + build guide) under `reports/<bp>/{html,pdf,word,excel,
+  powerpoint,powerbi,charts}/`; each `reports/<bp>/README.md` links every format live on Pages.
+- `99_Executive_Rollup/`: per-unit `BP*_rollup.json` records, `99_Executive_Rollup_summary.json`, the roll-up in every
+  format; its per-unit figures equal each unit's feed (tested).
+- Scorecard (`src/reporting/c360_criteria.py`): **48 of 49 documented thresholds met** - labelled "documented
+  thresholds", not "frozen", because no criteria were pre-registered; each cites where the threshold is written
+  (registry minimums in `src/mlops/governance.py`, the four-fifths rule, Gate 4/5 reproduction tolerances, Gate 6
+  governance flags, ...). The one miss is the disclosed BP3 adverse impact ratio 0.139. In README, site and roll-up;
+  per unit in `config/business_problems/<bp>_criteria.json`.
+- Governance pack (`scripts/build_governance.py`): model inventory, findings register, evidence ledger, data
+  dictionary, data provenance, policy change log, correction register, DQ rules results + scorecard (14 of 14 pass),
+  environment packages (declared pins; the laptop `pip freeze` is marked pending). Platform `config/`:
+  pipeline config, data contract, DQ rules - all from the profiling and gate artifacts.
+- `src/runtime/` (nb_runtime, temp_monitor, temp_sources) copied unchanged from Corporate, with a README; notebooks
+  were not edited or re-executed.
+- `PROJECT_STRUCTURE.md` (per-unit layout mapping - folders stay locked), README sections "The 8 business problems",
+  end-to-end workflow, "Live reports - every unit in every format", "Data and citation"; site scorecard section.
+- Tests (`tests/shared/test_report_pack.py`) and CI steps: every format written and carrying the same feed hash, the
+  committed pack rendered from today's feeds, roll-up equals units, governance current, thresholds equal the registry.
+
+**Changed**
+- `scripts/check_report_consistency.py` also checks the report pack (HTML, PDF, Word, Excel, PowerPoint, Power BI KPI
+  table) for every BP and the roll-up; an embedded chart library is ignored when matching values; a percentage
+  followed by a full stop is read as a percentage.
+- Superseded Dependabot #37 (isort 9.0.2, ruff 0.17.8, mypy 2.5.0, pyflakes 4.0.3 - lint and blocking mypy re-run
+  clean) and the patch part of #36 (anchore/sbom-action 0.24.4); action major versions are now ignored by Dependabot
+  like Python majors (the release path they change only runs on a tag).
+- Lint/bandit skip `src/runtime/` (owner's files kept byte-identical).
+
 ## 1.2.1 - 2026-12-29 (cross-format consistency)
 - `scripts/check_report_consistency.py`: every BP's headline KPIs are read from the saved results and checked in
   every format (HTML dashboard, Word, Excel, PowerPoint, model card, README, site) and the suite roll-up's per-BP

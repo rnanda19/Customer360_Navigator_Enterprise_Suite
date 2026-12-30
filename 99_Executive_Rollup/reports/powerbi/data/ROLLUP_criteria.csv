@@ -1,0 +1,50 @@
+id,criterion,threshold,observed,result
+BP1-G6-TESTS,Gate 6 test suite passes,0 failed tests,"52 passed, 0 failed",PASS
+BP1-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS
+BP1-PERF-ACCURACY,Registry minimum: held out test accuracy,>= 0.80,0.8224,PASS
+BP1-PERF-F1_MACRO,Registry minimum: held out test f1 macro,>= 0.78,0.8221,PASS
+BP1-G4-REPRO,Gate 4 reproduces Gate 3 CV F1-macro,|diff| <= 1e-4,1.5e-05,PASS
+BP1-G5-REPRO,Gate 5 reproduces Gate 3 test accuracy,|diff| <= 1e-4,3e-06,PASS
+BP1-G5-GROUND,Every reason code grounded in the model,0 grounding failures,0,PASS
+BP2-G6-TESTS,Gate 6 test suite passes,0 failed tests,"105 passed, 0 failed",PASS
+BP2-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS
+BP2-PERF-F1_MACRO,Registry minimum: held out test f1 macro,>= 0.43,0.4559,PASS
+BP2-PERF-ACCURACY,Registry minimum: held out test accuracy,>= 0.72,0.7558,PASS
+BP2-G4-REPRO,Gate 4 reproduces Gate 3 CV F1-macro,|diff| <= 1e-4,3.5e-05,PASS
+BP2-G5-REPRO,Gate 5 reproduces Gate 3 test accuracy,|diff| <= 1e-4,2.7e-05,PASS
+BP2-G5-GROUND,Every reason code grounded in the model,0 grounding failures,0,PASS
+BP3-G6-TESTS,Gate 6 test suite passes,0 failed tests,"189 passed, 0 failed",PASS
+BP3-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS
+BP3-PERF-ROC_AUC,Registry minimum: held out test roc auc,>= 0.95,0.9762,PASS
+BP3-PERF-RECALL,Registry minimum: held out test recall,>= 0.90,0.9424,PASS
+BP3-G4-REPRO,Gate 4 reproduces Gate 3 CV average precision,|diff| <= 1e-4,3e-06,PASS
+BP3-G5-REPRO,Gate 5 reproduces Gate 3 held-out PR-AUC,|diff| <= 1e-4,3.1e-05,PASS
+BP3-G5-GROUND,Every reason code grounded in the model,0 grounding failures,0,PASS
+BP3-FAIR-45,Four-fifths rule on the Tags groups,selection-rate ratio >= 0.80,0.139,FAIL
+BP4-G6-TESTS,Gate 6 test suite passes,0 failed tests,"219 passed, 0 failed",PASS
+BP4-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS
+BP4-G3-CORRECT,Every aggregation candidate returns the reference result,all candidates CORRECT,5 of 5 CORRECT,PASS
+BP4-G5-COVER,Clusters cover every complaint row of Gate 1,rows covered == Gate 1 rows,"1,048,575",PASS
+BP4-G5-GROUND,Every reason code grounded,0 grounding failures,0,PASS
+BP5-G6-TESTS,Gate 6 test suite passes,0 failed tests,"325 passed, 0 failed",PASS
+BP5-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS
+BP5-G4-REPRO-O1,"Gate 4 re-fit reproduces Gate 3 champion, outcome 1",|ROC-AUC diff| <= 0.01,reconfirmed,PASS
+BP5-G4-REPRO-O2,"Gate 4 re-fit reproduces Gate 3 champion, outcome 2",|ROC-AUC diff| <= 0.01,reconfirmed,PASS
+BP5-G3-BAR,Barred (protected-adjacent) fields stay barred,bar never relaxed,not relaxed,PASS
+BP6-G6-TESTS,Gate 6 test suite passes,0 failed tests,"363 passed, 0 failed",PASS
+BP6-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS
+BP6-G2-PII,No PII in the evidence text sent to the model,0 rows flagged,"0 of 13,083",PASS
+BP6-G4-REPRO,Gate 4 independently reproduces Gate 3 coverage,exact match,0.333333,PASS
+BP6-G5-UDAAP,UDAAP language check on generated text,0 failing sentences,0,PASS
+BP6-G5-HITL,Human approval before any recommendation is used,auto_applied == false,PENDING_HUMAN_REVIEW,PASS
+BP6-G6-API,FastAPI self-test returns the saved recommendation,identical,identical,PASS
+BP7-G6-TESTS,Gate 6 test suite passes,0 failed tests,"410 passed, 0 failed",PASS
+BP7-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS
+BP7-FAIR-45,Four-fifths rule on the full scored population,selection-rate ratio >= 0.80,0.908,PASS
+BP7-G5-COVER,Every in-scope complaint receives a decision,coverage 100%,100.0%,PASS
+BP7-G5-REPRO,Gate 5 matches Gate 3/4 on all four cross-checks,4 of 4 match,4 of 4,PASS
+BP7-G4-DECOMP,Score equals the sum of its per-BP contributions,max error within 1e-6,0.0,PASS
+BP7-G6-API,FastAPI self-test passes every check,all checks pass,all passed,PASS
+BP8-G1-UPSTREAM,Every upstream BP reached Gate 6 before aggregation,7 of 7,7 of 7,PASS
+BP8-G2-GOLD,Every Gold table in the manifests is committed,all present,11 of 11,PASS
+BP8-G3-UNTOUCHED,Gate 3 left the Gate 1/2 files unchanged,verified untouched,verified,PASS

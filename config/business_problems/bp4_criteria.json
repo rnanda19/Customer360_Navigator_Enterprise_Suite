@@ -1,0 +1,57 @@
+{
+  "unit": "BP4",
+  "set": "documented thresholds",
+  "note": "Thresholds already documented in the repository (cited per row); observed values come from the unit's saved results. Not pre-registered criteria.",
+  "criteria": [
+    {
+      "unit": "BP4",
+      "id": "BP4-G6-TESTS",
+      "criterion": "Gate 6 test suite passes",
+      "threshold": "0 failed tests",
+      "observed": "219 passed, 0 failed",
+      "result": "PASS",
+      "source": "notebooks/bp4_customer_journey_analytics/artifacts/gate6_governance_summary.json",
+      "documented_in": "gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()"
+    },
+    {
+      "unit": "BP4",
+      "id": "BP4-G6-SYNTAX",
+      "criterion": "Gate 6 notebook syntax audit passes",
+      "threshold": "every notebook parses",
+      "observed": "all passed",
+      "result": "PASS",
+      "source": "notebooks/bp4_customer_journey_analytics/artifacts/gate6_governance_summary.json",
+      "documented_in": "gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()"
+    },
+    {
+      "unit": "BP4",
+      "id": "BP4-G3-CORRECT",
+      "criterion": "Every aggregation candidate returns the reference result",
+      "threshold": "all candidates CORRECT",
+      "observed": "5 of 5 CORRECT",
+      "result": "PASS",
+      "source": "notebooks/bp4_customer_journey_analytics/artifacts/gate3_benchmark_results.csv",
+      "documented_in": "gate3_benchmark_results.csv status column (Gate 3 correctness gate)"
+    },
+    {
+      "unit": "BP4",
+      "id": "BP4-G5-COVER",
+      "criterion": "Clusters cover every complaint row of Gate 1",
+      "threshold": "rows covered == Gate 1 rows",
+      "observed": "1,048,575",
+      "result": "PASS",
+      "source": "notebooks/bp4_customer_journey_analytics/artifacts/gate5_decision_layer_summary.json",
+      "documented_in": "gate5_decision_layer_summary.json total_rows_covered_matches_gate1"
+    },
+    {
+      "unit": "BP4",
+      "id": "BP4-G5-GROUND",
+      "criterion": "Every reason code grounded",
+      "threshold": "0 grounding failures",
+      "observed": "0",
+      "result": "PASS",
+      "source": "notebooks/bp4_customer_journey_analytics/artifacts/gate5_decision_layer_summary.json",
+      "documented_in": "gate5_decision_layer_summary.json reason_code_grounding_failures (Gate 5 rule: must be 0)"
+    }
+  ]
+}

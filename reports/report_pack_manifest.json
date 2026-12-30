@@ -1,0 +1,42 @@
+{
+  "generator": "scripts/build_report_pack.py",
+  "same_truth": "feed_sha256 is printed on every format of that report",
+  "units": {
+    "BP1": {
+      "feed_sha256": "59a3cbcf8a7d9cc6e8e7062f93ca9aaf2c4fccddbf483103707ee4364201a3df",
+      "reports": "reports/bp1_customer_intent_classification"
+    },
+    "BP2": {
+      "feed_sha256": "8f8dc24fab153a24c7bd7fe045dd0129e36b6a94e6df7331eee50156648f50e0",
+      "reports": "reports/bp2_customer_friction_classification"
+    },
+    "BP3": {
+      "feed_sha256": "8d40145e0412967b9708abbe66e963bb7f53b95cf2531bd32f23b175292f3b84",
+      "reports": "reports/bp3_complaint_escalation_prediction"
+    },
+    "BP4": {
+      "feed_sha256": "5a0c0d58f6b1a0a889393f859d9ffe2c36cea93ea85f50139664472550d14502",
+      "reports": "reports/bp4_customer_journey_analytics"
+    },
+    "BP5": {
+      "feed_sha256": "3e16c534c10e28f242c33b4bec08f5a25d28ef04de5282db5fa8c879c3ed843d",
+      "reports": "reports/bp5_root_cause_driver_analytics"
+    },
+    "BP6": {
+      "feed_sha256": "b5398781ae7d3515ffbdb3219ed0e46b46b832d17ab9d3887c90bad70c61d70f",
+      "reports": "reports/bp6_genai_resolution_assistant"
+    },
+    "BP7": {
+      "feed_sha256": "e65790cbbd8e2da8d5509b5a204a62af6ace7c2589860ed157b513c2f254dc74",
+      "reports": "reports/bp7_customer_navigator_decision_engine"
+    },
+    "BP8": {
+      "feed_sha256": "dad44b8d2e073549de834cf492781c886cf65cd5604f3c73704e479327123549",
+      "reports": "reports/bp8_executive_product_analytics"
+    }
+  },
+  "rollup": {
+    "feed_sha256": "a0c4f744f02b5c6a451e84d178a57b358c4cf7009b678729d2f7ec51854f1475",
+    "reports": "99_Executive_Rollup/reports"
+  }
+}

@@ -18,6 +18,11 @@ updates:
     directory: /
     schedule: {interval: monthly}
     open-pull-requests-limit: 1
+    # action majors (e.g. cosign-installer 4 = cosign 3, action-gh-release 3) change the release path, which only a
+    # tagged release exercises - planned as their own change, not merged as a routine monthly update
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       actions:
         patterns: ["*"]

@@ -1,0 +1,4 @@
+model,selection_rate_ratio,fpr_ratio,recall_ratio,adopted
+original champion (kept),0.139,0.132381,0.95621,True
+v1 reweighted,0.1434,0.139087,0.925479,False
+v2 amplified reweighting,0.1517,0.151622,0.861642,False

@@ -1,0 +1,6 @@
+id,criterion,threshold,observed,result,documented_in
+BP5-G6-TESTS,Gate 6 test suite passes,0 failed tests,"325 passed, 0 failed",PASS,gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()
+BP5-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS,gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()
+BP5-G4-REPRO-O1,"Gate 4 re-fit reproduces Gate 3 champion, outcome 1",|ROC-AUC diff| <= 0.01,reconfirmed,PASS,bp5 Gate 4 notebook GATE4_AUC_TOLERANCE = 0.01 (re-fit ROC-AUC must match Gate 3)
+BP5-G4-REPRO-O2,"Gate 4 re-fit reproduces Gate 3 champion, outcome 2",|ROC-AUC diff| <= 0.01,reconfirmed,PASS,bp5 Gate 4 notebook GATE4_AUC_TOLERANCE = 0.01 (re-fit ROC-AUC must match Gate 3)
+BP5-G3-BAR,Barred (protected-adjacent) fields stay barred,bar never relaxed,not relaxed,PASS,bp5 policy.json / gate3_barred_field_diagnostics.json

@@ -1,0 +1,136 @@
+{
+  "source": "notebooks/01_data_acquisition_profiling/artifacts/data_profile_summary.json",
+  "note": "Observed facts from the profiling notebook; the raw files are not committed (data/ is gitignored).",
+  "datasets": {
+    "cfpb_complaints": {
+      "file": "data/raw/cfpb_complaints.csv",
+      "rows": 1048575,
+      "columns": [
+        {
+          "name": "Date received",
+          "observed_nulls": 0,
+          "observed_distinct": 607,
+          "nullable": false,
+          "note": "string M/D/YYYY, observed 1/10/2026 to 9/9/2026"
+        },
+        {
+          "name": "Product",
+          "observed_nulls": 0,
+          "observed_distinct": 15,
+          "nullable": false
+        },
+        {
+          "name": "Sub-product",
+          "observed_nulls": 21,
+          "observed_distinct": 61,
+          "nullable": true
+        },
+        {
+          "name": "Issue",
+          "observed_nulls": 0,
+          "observed_distinct": 96,
+          "nullable": false
+        },
+        {
+          "name": "Sub-issue",
+          "observed_nulls": 25808,
+          "observed_distinct": 222,
+          "nullable": true
+        },
+        {
+          "name": "Company public response",
+          "observed_nulls": 570861,
+          "observed_distinct": 12,
+          "nullable": true
+        },
+        {
+          "name": "Company",
+          "observed_nulls": 0,
+          "observed_distinct": 2970,
+          "nullable": false
+        },
+        {
+          "name": "State",
+          "observed_nulls": 2193,
+          "observed_distinct": 62,
+          "nullable": true
+        },
+        {
+          "name": "ZIP code",
+          "observed_nulls": 382,
+          "observed_distinct": 19031,
+          "nullable": true,
+          "note": "never a BP8 output dimension (BP8 scope_boundaries)"
+        },
+        {
+          "name": "Tags",
+          "observed_nulls": 995094,
+          "observed_distinct": 4,
+          "nullable": true,
+          "note": "demographic-adjacent - used only for disparate-impact audits (BP3, BP7), never a model feature or a BP8 output dimension"
+        },
+        {
+          "name": "Submitted via",
+          "observed_nulls": 0,
+          "observed_distinct": 4,
+          "nullable": false
+        },
+        {
+          "name": "Date sent to company",
+          "observed_nulls": 0,
+          "observed_distinct": 623,
+          "nullable": false
+        },
+        {
+          "name": "Company response to consumer",
+          "observed_nulls": 2,
+          "observed_distinct": 6,
+          "nullable": true,
+          "note": "BP3/BP5 outcome 1 source field"
+        },
+        {
+          "name": "Timely response?",
+          "observed_nulls": 0,
+          "observed_distinct": 2,
+          "nullable": false,
+          "note": "BP2 friction signal / BP5 outcome 2 source field"
+        },
+        {
+          "name": "Complaint ID",
+          "observed_nulls": 0,
+          "observed_distinct": 1048575,
+          "nullable": false,
+          "note": "key - 1:1 with rows (BP4 policy unit_1_complaint_event_journey)"
+        }
+      ]
+    },
+    "banking77": {
+      "files": [
+        "data/external/banking77_train.csv",
+        "data/external/banking77_test.csv"
+      ],
+      "rows": {
+        "train": 10003,
+        "test": 3080,
+        "total": 13083
+      },
+      "columns": [
+        {
+          "name": "text",
+          "observed_nulls": 0,
+          "nullable": false,
+          "observed_length_chars": [
+            13,
+            433
+          ]
+        },
+        {
+          "name": "category",
+          "observed_nulls": 0,
+          "nullable": false,
+          "allowed_values": "77 intents (banking77_categories.json)"
+        }
+      ]
+    }
+  }
+}

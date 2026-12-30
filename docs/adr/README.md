@@ -10,3 +10,4 @@
 | [0006](0006-ai-agents-through-governed-apis.md) | AI agents use read-only tools over the governed APIs; no GenAI write path | Accepted |
 | [0007](0007-synthetic-ci-fixtures-for-gitignored-models.md) | CI uses labelled synthetic fixtures where the real models are gitignored | Accepted |
 | [0008](0008-site-generated-from-saved-results.md) | README results, site and diagram are generated from saved results | Accepted |
+| [0009](0009-one-feed-every-format.md) | One feed per business problem renders every report format (from Corporate Credit Risk IQ) | Accepted |

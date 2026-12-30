@@ -1,0 +1,40 @@
+{
+  "business_problem": "BP3",
+  "title": "Complaint Escalation Prediction",
+  "tier": "CONDITIONAL - GOVERNANCE REVIEW REQUIRED",
+  "kpis": [
+    {
+      "label": "Held-out test PR-AUC",
+      "value": "0.3496"
+    },
+    {
+      "label": "Held-out test recall",
+      "value": "0.9424"
+    },
+    {
+      "label": "Adverse impact ratio (Tags)",
+      "value": "0.139"
+    },
+    {
+      "label": "Brier score",
+      "value": "0.0533"
+    },
+    {
+      "label": "Test complaints scored",
+      "value": "163,091"
+    },
+    {
+      "label": "Documented thresholds met",
+      "value": "7 of 8"
+    }
+  ],
+  "headline_kpi": {
+    "label": "Held-out test PR-AUC",
+    "value": "0.3496"
+  },
+  "champion": "xgboost",
+  "documented_thresholds_met": 7,
+  "documented_thresholds_total": 8,
+  "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp3_complaint_escalation_prediction/html/BP3_Executive_Report.html",
+  "source": "notebooks/bp3_complaint_escalation_prediction/artifacts"
+}

@@ -1,0 +1,7 @@
+indicator,value,note
+Held-out test accuracy,0.8224,"Banking77 test split, 77 intents"
+ROC-AUC (OvR macro),0.9933,"one-vs-rest, macro"
+Held-out test F1-macro,0.8221,bootstrap 95% CI 0.8080 to 0.8334
+5-fold CV F1-macro,0.8040,champion logistic_regression
+Test messages scored,"3,080",150 carry SHAP reason codes
+Documented thresholds met,7 of 7,see the criteria table

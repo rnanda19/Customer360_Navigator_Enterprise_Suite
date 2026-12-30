@@ -1,0 +1,8 @@
+id,criterion,threshold,observed,result,documented_in
+BP6-G6-TESTS,Gate 6 test suite passes,0 failed tests,"363 passed, 0 failed",PASS,gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()
+BP6-G6-SYNTAX,Gate 6 notebook syntax audit passes,every notebook parses,all passed,PASS,gate6_governance_summary.json (pytest_all_passed / notebook_syntax_all_passed) + derive_bp1_bp2_tier()
+BP6-G2-PII,No PII in the evidence text sent to the model,0 rows flagged,"0 of 13,083",PASS,bp6 policy.json GenAI governance policy (PII screen)
+BP6-G4-REPRO,Gate 4 independently reproduces Gate 3 coverage,exact match,0.333333,PASS,gate4_independent_validation_record.json
+BP6-G5-UDAAP,UDAAP language check on generated text,0 failing sentences,0,PASS,bp6 policy.json (UDAAP review)
+BP6-G5-HITL,Human approval before any recommendation is used,auto_applied == false,PENDING_HUMAN_REVIEW,PASS,bp6 policy.json scope_definition.purpose
+BP6-G6-API,FastAPI self-test returns the saved recommendation,identical,identical,PASS,gate6_governance_summary.json fastapi_self_test_identical

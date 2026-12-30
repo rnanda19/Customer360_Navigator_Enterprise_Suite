@@ -1,0 +1,36 @@
+{
+  "business_problem": "BP7",
+  "title": "Customer Navigator Decision Engine",
+  "tier": "RECOMMENDED FOR PRODUCTION",
+  "kpis": [
+    {
+      "label": "Adverse impact ratio",
+      "value": "0.908"
+    },
+    {
+      "label": "Full-population decision records",
+      "value": "1,048,575"
+    },
+    {
+      "label": "Intervention flag rate",
+      "value": "76.84%"
+    },
+    {
+      "label": "Agreement with BP3 alone",
+      "value": "28.59%"
+    },
+    {
+      "label": "Documented thresholds met",
+      "value": "7 of 7"
+    }
+  ],
+  "headline_kpi": {
+    "label": "Adverse impact ratio",
+    "value": "0.908"
+  },
+  "champion": "correlation_aware_plus_lr_diagnostic",
+  "documented_thresholds_met": 7,
+  "documented_thresholds_total": 7,
+  "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp7_customer_navigator_decision_engine/html/BP7_Executive_Report.html",
+  "source": "notebooks/bp7_customer_navigator_decision_engine/artifacts"
+}

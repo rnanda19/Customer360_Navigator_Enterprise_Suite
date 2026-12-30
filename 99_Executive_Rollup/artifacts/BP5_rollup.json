@@ -1,0 +1,36 @@
+{
+  "business_problem": "BP5",
+  "title": "Root-Cause and Driver Analytics",
+  "tier": "Recommended for Decision-Support Use, With Monitoring",
+  "kpis": [
+    {
+      "label": "Held-out ROC-AUC, outcome 1 (intervention)",
+      "value": "0.9705"
+    },
+    {
+      "label": "Held-out ROC-AUC, outcome 2 (untimely response)",
+      "value": "0.9526"
+    },
+    {
+      "label": "Held-out PR-AUC, outcome 1 / 2",
+      "value": "0.2533 / 0.0703"
+    },
+    {
+      "label": "Strongest driver (Cram\u00e9r's V)",
+      "value": "Sub-issue 0.416"
+    },
+    {
+      "label": "Documented thresholds met",
+      "value": "5 of 5"
+    }
+  ],
+  "headline_kpi": {
+    "label": "Held-out ROC-AUC, outcome 1 (intervention)",
+    "value": "0.9705"
+  },
+  "champion": "logistic regression per outcome (association study)",
+  "documented_thresholds_met": 5,
+  "documented_thresholds_total": 5,
+  "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp5_root_cause_driver_analytics/html/BP5_Executive_Report.html",
+  "source": "notebooks/bp5_root_cause_driver_analytics/artifacts"
+}

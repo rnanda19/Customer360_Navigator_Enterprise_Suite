@@ -1,0 +1,36 @@
+{
+  "business_problem": "BP6",
+  "title": "GenAI Resolution Assistant",
+  "tier": "RECOMMENDED FOR PRODUCTION",
+  "kpis": [
+    {
+      "label": "Champion retrieval coverage",
+      "value": "0.333"
+    },
+    {
+      "label": "Rows PII-screened",
+      "value": "13,083"
+    },
+    {
+      "label": "Evidence citations used",
+      "value": "4 of 28"
+    },
+    {
+      "label": "Approval status",
+      "value": "PENDING HUMAN REVIEW"
+    },
+    {
+      "label": "Documented thresholds met",
+      "value": "7 of 7"
+    }
+  ],
+  "headline_kpi": {
+    "label": "Champion retrieval coverage",
+    "value": "0.333"
+  },
+  "champion": "taxonomy_bucket_match",
+  "documented_thresholds_met": 7,
+  "documented_thresholds_total": 7,
+  "live_report": "https://rnanda19.github.io/Customer360_Navigator_Enterprise_Suite/reports/bp6_genai_resolution_assistant/html/BP6_Executive_Report.html",
+  "source": "notebooks/bp6_genai_resolution_assistant/artifacts"
+}

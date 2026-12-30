@@ -1,0 +1,7 @@
+indicator,value,note
+Held-out test PR-AUC,0.3496,bootstrap 95% CI 0.3299 to 0.3709
+Held-out test recall,0.9424,at the 0.5 decision threshold
+Adverse impact ratio (Tags),0.139,below the four-fifths floor - flagged
+Brier score,0.0533,calibration
+Test complaints scored,"163,091",Gate 5
+Documented thresholds met,7 of 8,see the criteria table

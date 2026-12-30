@@ -1,0 +1,18 @@
+dataset,column,observed_nulls,observed_distinct,note
+cfpb,Date received,0,607,"string M/D/YYYY, observed 1/10/2026 to 9/9/2026"
+cfpb,Product,0,15,
+cfpb,Sub-product,21,61,
+cfpb,Issue,0,96,
+cfpb,Sub-issue,25808,222,
+cfpb,Company public response,570861,12,
+cfpb,Company,0,2970,
+cfpb,State,2193,62,
+cfpb,ZIP code,382,19031,never a BP8 output dimension (BP8 scope_boundaries)
+cfpb,Tags,995094,4,"demographic-adjacent - used only for disparate-impact audits (BP3, BP7), never a model feature or a BP8 output dimension"
+cfpb,Submitted via,0,4,
+cfpb,Date sent to company,0,623,
+cfpb,Company response to consumer,2,6,BP3/BP5 outcome 1 source field
+cfpb,Timely response?,0,2,BP2 friction signal / BP5 outcome 2 source field
+cfpb,Complaint ID,0,1048575,key - 1:1 with rows (BP4 policy unit_1_complaint_event_journey)
+banking77,text,0,,customer message (13-433 chars)
+banking77,category,0,77,intent label
